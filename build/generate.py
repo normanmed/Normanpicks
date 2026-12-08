@@ -351,6 +351,8 @@ _ICON_PATHS = {
     "sun": '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
     "moon": '<path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a7 7 0 0 0 11 11Z"/>',
     "printer": '<path d="M6 9V3h12v6"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/>',
+    "tv": '<rect x="3" y="7.5" width="18" height="12.5" rx="2"/><path d="m8.5 3 3.5 4.5L15.5 3"/>',
+    "library": '<path d="M4 4v16"/><path d="M8.5 5.5v14"/><path d="M12.5 5v14"/><path d="m16.8 5.2 3.4 13.5"/>',
 }
 
 
@@ -506,7 +508,7 @@ def nav_links():
     """Mobile-menu links: the four lead categories come from data.json
     (dashboard-editable), the structural links are fixed."""
     cats = [(esc(c.get("menu") or c["name"]), f"/categories/{c['slug']}/") for c in CATS_ORDERED[:4]]
-    return ([("Home", "/"), ("Categories", "/categories/")] + cats +
+    return ([("Home", "/"), ("Categories", "/categories/"), ("Books & Manga", "/books/")] + cats +
             [("Deals", "/deals/"), ("Brands", "/brands/"),
              ("How We Review", "/how-we-review/"), ("Support", "/supporters/")])
 
@@ -581,6 +583,8 @@ def build_search_index(shown_articles, shown_editorial=None):
         idx.append({"t": c["name"], "u": f"/categories/{c['slug']}/", "k": "Category",
                     "kw": " ".join(c.get("subcategories", []))})
     idx.append({"t": "All Categories", "u": "/categories/", "k": "Index"})
+    idx.append({"t": "Books, Manga & Comics Hub", "u": "/books/", "k": "Hub",
+                "kw": "books manga comics light novels graphic novels reading shelf box sets"})
     idx.append({"t": "Deals & Price Drops", "u": "/deals/", "k": "Deals"})
     idx.append({"t": "Brands We Cover", "u": "/brands/", "k": "Brands"})
     idx.append({"t": "How We Review", "u": "/how-we-review/", "k": "About"})
@@ -680,6 +684,7 @@ def page(title, desc, path, body, draft=False, noindex=False, head_extra="", og_
 <li><a href="/categories/home-office/">Home &amp; Office</a></li>
 <li><a href="/categories/sleep-bedding/">Sleep &amp; Bedding</a></li>
 <li><a href="/categories/">All Categories</a></li>
+<li><a href="/books/">Books &amp; Manga</a></li>
 </ul></div>
 <div class="footer-col"><h5>Standards</h5><ul>
 <li><a href="/how-we-review/">How We Review</a></li>
@@ -1181,8 +1186,19 @@ def build_category(c, shown_articles, shown_editorial=None):
     topics = " &middot; ".join(esc(x) for x in c["subcategories"])
     crumbs = (f'<a href="/">Home</a><span class="sep">/</span>'
               f'<a href="/categories/">Categories</a><span class="sep">/</span>{esc(c["name"])}')
+    # The Books, Manga & Comics category page carries a prominent entry
+    # band to its featured hub at /books/ (the hub itself is built by
+    # build_books_hub; the category page keeps the full plain listing).
+    hub_banner = ""
+    if c["slug"] == BOOKS_CAT:
+        hub_banner = (f'<div class="hub-banner">{icon("library")}<div>'
+                      f'<b>The Books, Manga &amp; Comics Hub</b>'
+                      f'<span>Our featured section for the reading shelf — the featured guide, '
+                      f'shelves for Books, Manga and Comics, and the latest articles.</span></div>'
+                      f'<a class="btn" href="/books/">Visit the hub</a></div>')
     body = f"""{light_head(crumbs, c['name'], c['description'])}
 <div class="wrap">
+{hub_banner}
 <p class="topics-line"><b>Covered topics</b>{topics}</p>
 <section class="block"><div class="section-head"><h2>Guides</h2></div>{listing}</section>
 {articles_section}
@@ -1243,6 +1259,107 @@ def build_articles_index(shown_editorial):
           page(f"Articles | {S['siteName']}",
                "NormanPicks articles: explainers, buying advice and background reading.",
                "/articles/", body, draft=has_draft))
+
+
+# ---------------------------------------------------------------- books hub
+# /books/ — the featured hub for the Books, Manga & Comics category,
+# modelled on ShinobuTech's /anime/ hub. HUB RULE (implemented here and
+# nowhere else): an item appears on the hub iff ALL of these hold —
+#   1. its categorySlug is "books-manga-comics",
+#   2. its hubBooks flag is true (dashboard: "Show in Books hub" switch
+#      in the editors, or the Books Hub manager section),
+#   3. it is visible in this build (published; drafts only in preview).
+# The featured slot shows the hub item flagged hubFeatured (the dashboard
+# manager keeps that flag on at most one item); with no flagged item it
+# falls back to the most recently updated hub item. Shelves group hub
+# items by subcategory: Light Novels shelve under Manga and Graphic
+# Novels under Comics; items with any other subcategory of the category
+# appear in the full hub list only.
+BOOKS_CAT = "books-manga-comics"
+BOOKS_SHELVES = [("Books", ["Books"]),
+                 ("Manga", ["Manga", "Light Novels"]),
+                 ("Comics", ["Comics", "Graphic Novels"])]
+
+
+def hub_items(shown_articles, shown_editorial):
+    items = [a for a in list(shown_articles) + list(shown_editorial or [])
+             if a.get("categorySlug") == BOOKS_CAT and a.get("hubBooks")]
+    return sorted(items, key=lambda a: last_updated(a), reverse=True)
+
+
+def hub_row(a):
+    return article_row(a) if is_article(a) else guide_card(a)
+
+
+def hub_featured_html(a):
+    """The hub's featured slot: the homepage featured-grid pattern,
+    branched for guides (/reviews/) and articles (/articles/)."""
+    cat = CATEGORIES.get(a["categorySlug"])
+    ic = cat.get("iconName", "book-open") if cat else "book-open"
+    cov = article_cover(a)
+    plate_html = (f'<img src="{esc(cov)}" alt="" style="width:100%;height:100%;object-fit:cover">'
+                  if cov else plate("icon", "", "Featured in the Hub", icon_name=ic,
+                                    ratio="ratio-4x3", icon_bound=64))
+    url = item_url(a)
+    cta = "Read the article" if is_article(a) else "Read the guide"
+    return f"""<section class="featured"><div class="wrap"><div class="featured-grid">
+<a href="{url}">{plate_html}</a>
+<div class="featured-copy">
+<div class="meta-row"><span class="eyebrow"><b>Featured</b><span class="dot">&bull;</span>{esc(a.get('subcategory') or a['category'])}</span>{state_tag(a)}</div>
+<h2><a href="{url}">{esc(a['title'])}</a></h2>
+<p class="excerpt">{esc(a['excerpt'])}</p>
+<div class="byline-strip"><div class="who"><b>By {author_link_html(a)}</b><span>{a['readTimeMinutes']} min read &middot; Updated {fmt_date(last_updated(a))}</span></div>
+<a class="btn" href="{url}">{cta}</a></div>
+</div></div></div></section>"""
+
+
+def build_books_hub(shown_articles, shown_editorial=None):
+    cat = CATEGORIES.get(BOOKS_CAT)
+    items = hub_items(shown_articles, shown_editorial)
+    feat = next((a for a in items if a.get("hubFeatured")), None) or (items[0] if items else None)
+    chips = "".join(f'<a href="#shelf-{slugify(name)}">{esc(name)}</a>' for name, _ in BOOKS_SHELVES)
+    hero = f"""<div class="hub-hero"><div class="wrap">
+<p class="crumbs"><a href="/">Home</a><span class="sep">/</span><a href="/categories/{BOOKS_CAT}/">Books, Manga &amp; Comics</a><span class="sep">/</span>The Hub</p>
+<span class="eyebrow"><b>{esc(S['siteName'])}</b><span class="dot">&bull;</span>Featured Section</span>
+<h1>Books, Manga &amp; Comics</h1>
+<p class="lede">{esc(cat['description']) if cat else ''}</p>
+<div class="hub-chips">{chips}<a href="/categories/{BOOKS_CAT}/">Full category &rarr;</a></div>
+</div></div>"""
+    parts = [hero]
+    if feat:
+        parts.append(hub_featured_html(feat))
+    if items:
+        for name, subs in BOOKS_SHELVES:
+            shelf = [a for a in items if (a.get("subcategory") or "") in subs]
+            if not shelf:
+                continue
+            rows = "".join(hub_row(a) for a in shelf)
+            parts.append(f"""<section class="block"><div class="wrap">
+<div class="section-head"><h2 id="shelf-{slugify(name)}">{esc(name)}</h2><a class="view-all" href="/categories/{BOOKS_CAT}/">All {esc(cat['name']) if cat else 'Books, Manga &amp; Comics'} &rarr;</a></div>
+<div class="guide-list">{rows}</div>
+</div></section>""")
+        editorial = [a for a in items if is_article(a)]
+        if editorial:
+            rows = "".join(article_row(a) for a in editorial[:4])
+            parts.append(f"""<section class="block"><div class="wrap">
+<div class="section-head"><h2>Latest articles</h2><a class="view-all" href="/articles/">All articles &rarr;</a></div>
+<div class="guide-list">{rows}</div>
+</div></section>""")
+        rows = "".join(hub_row(a) for a in items)
+        parts.append(f"""<section class="block"><div class="wrap">
+<div class="section-head"><h2>Everything in the hub</h2></div>
+<div class="guide-list">{rows}</div>
+</div></section>""")
+    else:
+        parts.append(f"""<div class="wrap"><section class="block">
+<div class="empty-state">{icon('library', 'ic ic-32')}<strong>The reading shelf is being built.</strong>
+<p>Our first books, manga and comics guides are being researched now — on publisher data, edition contents and verified reader feedback. Nothing appears here until it is researched, checked and published.</p></div>
+</section></div>""")
+    has_draft = any(a["status"] != "published" for a in items)
+    write("books/index.html",
+          page(f"Books, Manga & Comics Hub | {S['siteName']}",
+               "The NormanPicks hub for books, manga and comics: featured guides, shelf by shelf — box sets, collected editions and the reading shelf.",
+               "/books/", "\n".join(parts), draft=has_draft))
 
 
 def generated_comparison(a):
@@ -2424,7 +2541,7 @@ def build_go(affiliates):
 
 
 def build_sitemap(published_articles, published_editorial=None):
-    urls = ["/", "/categories/", "/articles/", "/deals/", "/brands/", "/supporters/"]
+    urls = ["/", "/categories/", "/articles/", "/books/", "/deals/", "/brands/", "/supporters/"]
     urls += [f"/brands/{b['slug']}/" for b in DATA["brands"]]
     if DATA.get("authors"):
         urls.append("/team/")
@@ -2537,6 +2654,7 @@ def main():
     build_home(published, shown_articles, published_editorial)
     build_categories_index()
     build_articles_index(shown_editorial)
+    build_books_hub(shown_articles, shown_editorial)
     for c in DATA["categories"]:
         build_category(c, shown_articles, shown_editorial)
     for a in shown_articles:

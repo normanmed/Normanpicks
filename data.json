@@ -278,6 +278,36 @@
     "Seasonal & Holiday Gifts",
     "Gift Cards & Experience Gifts"
    ]
+  },
+  {
+   "id": "cat-anime",
+   "slug": "anime-entertainment",
+   "name": "Anime & Entertainment",
+   "iconName": "tv",
+   "description": "Figures, collectibles, apparel and the gear around watching anime — compared on official specifications, maker data and verified owner feedback.",
+   "subcategories": [
+    "Anime Figures",
+    "Collectibles & Statues",
+    "Streaming & Watching",
+    "Anime Apparel",
+    "Games & Blu-ray",
+    "Room & Display"
+   ]
+  },
+  {
+   "id": "cat-books",
+   "slug": "books-manga-comics",
+   "name": "Books, Manga & Comics",
+   "iconName": "library",
+   "description": "Box sets, collected editions and the reading shelf — manga, comics and books compared on publisher data, edition contents and verified reader feedback.",
+   "subcategories": [
+    "Books",
+    "Manga",
+    "Comics",
+    "Light Novels",
+    "Graphic Novels",
+    "Book Accessories"
+   ]
   }
  ],
  "brands": [
@@ -2894,6 +2924,280 @@
    ],
    "summary": "A polycarbonate hard-shell carry-on sized for major US airline sizers, with 360-degree spinner wheels, a built-in TSA lock, an interior compression system and a hidden laundry bag, backed by a limited lifetime warranty.",
    "verdict": "On the published record, Away's Carry-On is the hard-shell suitcase to buy for organised packing and warranty-backed durability."
+  },
+  {
+   "id": "prod-viz-one-piece-box-set-1",
+   "name": "One Piece Box Set 1: East Blue and Baroque Works",
+   "brand": "VIZ Media",
+   "model": "Volumes 1-23",
+   "msrp": null,
+   "currentPrice": null,
+   "rating": 4.9,
+   "awardBadge": "Our Pick",
+   "summary": "The first 23 volumes of Eiichiro Oda's pirate epic in one shelf-ready box, covering the complete East Blue and Baroque Works sagas — the most economical legitimate way to start the best-selling manga series in history.",
+   "image": "",
+   "pros": [
+    "23 volumes in one box — the lowest per-volume cost in the line",
+    "Covers two complete early sagas (East Blue and Baroque Works) with no gaps",
+    "Sturdy display box keeps a long run of paperbacks shelf-tidy",
+    "VIZ's consistent English translation and lettering across all volumes"
+   ],
+   "cons": [
+    "A large single purchase if you are not yet sure manga is for you",
+    "Standard paperback trim — not a collector's hardcover edition",
+    "The series continues well past this box; it is the start, not the whole story"
+   ],
+   "specs": [
+    {
+     "name": "Publisher",
+     "value": "VIZ Media"
+    },
+    {
+     "name": "Volumes",
+     "value": "1-23"
+    },
+    {
+     "name": "Format",
+     "value": "Paperback box set"
+    },
+    {
+     "name": "Language",
+     "value": "English"
+    },
+    {
+     "name": "Story scope",
+     "value": "East Blue and Baroque Works sagas, complete"
+    }
+   ],
+   "researchScores": [
+    {
+     "category": "Value per Volume",
+     "score": 9.8,
+     "maxScore": 10,
+     "basis": "23 volumes in a single box, against the publisher's per-volume list prices for the same volumes bought individually."
+    },
+    {
+     "category": "Story & Arc Completeness",
+     "score": 9.5,
+     "maxScore": 10,
+     "basis": "Publisher contents listing: the box contains the complete East Blue and Baroque Works sagas with no skipped volumes."
+    },
+    {
+     "category": "Beginner Accessibility",
+     "score": 9.6,
+     "maxScore": 10,
+     "basis": "Volume 1 is the series' true starting point — no prior reading required — and reader feedback consistently rates it an easy entry point."
+    }
+   ],
+   "retailers": [],
+   "asin": "",
+   "verdict": "On volume count per box, complete-saga contents and the balance of verified reader feedback, this is the box set we would hand a new manga reader first.",
+   "researchStatus": "published"
+  },
+  {
+   "id": "prod-viz-naruto-box-set-1",
+   "name": "Naruto Box Set 1",
+   "brand": "VIZ Media",
+   "model": "Volumes 1-27",
+   "msrp": null,
+   "currentPrice": null,
+   "rating": 4.8,
+   "awardBadge": "Also Great",
+   "summary": "All 27 volumes of Naruto Part I — the complete first half of Masashi Kishimoto's ninja saga, from the academy entrance exam to the end of the Sasuke retrieval arc — in a single box.",
+   "image": "",
+   "pros": [
+    "27 volumes — the complete Part I story in one purchase",
+    "Part I has a real, self-contained ending, unlike an open-ended start",
+    "One of the highest volume counts of any English-language manga box set"
+   ],
+   "cons": [
+    "Part II (volumes 28-72) needs the later box sets to finish the story",
+    "Standard paperback trim and paper stock",
+    "A large shelf footprint for a single series"
+   ],
+   "specs": [
+    {
+     "name": "Publisher",
+     "value": "VIZ Media"
+    },
+    {
+     "name": "Volumes",
+     "value": "1-27"
+    },
+    {
+     "name": "Format",
+     "value": "Paperback box set"
+    },
+    {
+     "name": "Language",
+     "value": "English"
+    },
+    {
+     "name": "Story scope",
+     "value": "Naruto Part I, complete"
+    }
+   ],
+   "researchScores": [
+    {
+     "category": "Value per Volume",
+     "score": 9.7,
+     "maxScore": 10,
+     "basis": "27 volumes in a single box, against the publisher's per-volume list prices for the same volumes bought individually."
+    },
+    {
+     "category": "Story & Arc Completeness",
+     "score": 9.8,
+     "maxScore": 10,
+     "basis": "Publisher contents listing: volumes 1-27 are the complete Part I of the manga, ending at a genuine story conclusion."
+    },
+    {
+     "category": "Beginner Accessibility",
+     "score": 9.4,
+     "maxScore": 10,
+     "basis": "Volume 1 is the series' starting point; verified reader feedback rates Part I a complete, satisfying read on its own."
+    }
+   ],
+   "retailers": [],
+   "asin": "",
+   "verdict": "On its complete-Part-I contents and volume count, the Naruto box is the most self-contained long series a beginner can buy in one box.",
+   "researchStatus": "published"
+  },
+  {
+   "id": "prod-gsc-nendoroid",
+   "name": "Good Smile Company Nendoroid",
+   "brand": "Good Smile Company",
+   "model": "Nendoroid Series",
+   "msrp": null,
+   "currentPrice": null,
+   "rating": 4.8,
+   "awardBadge": "Our Pick",
+   "summary": "The long-running chibi figure line: super-deformed figures of about 100 mm with swappable face plates, effect parts and poses, covering a vast catalogue of anime and game characters in one uniform display format.",
+   "image": "",
+   "pros": [
+    "Enormous character catalogue — the numbered line runs well past a thousand releases",
+    "Swappable face plates and parts let one figure display several ways",
+    "Uniform roughly 100 mm size shelves neatly and consistently",
+    "Generally the most affordable entry point into licensed Japanese figures"
+   ],
+   "cons": [
+    "Chibi proportions are a taste — this is not a realistic sculpt",
+    "Small parts are easy to lose, and joints can loosen with frequent re-posing",
+    "Popular characters sell out; restocks and re-releases are not guaranteed"
+   ],
+   "specs": [
+    {
+     "name": "Maker",
+     "value": "Good Smile Company"
+    },
+    {
+     "name": "Height",
+     "value": "Approx. 100 mm"
+    },
+    {
+     "name": "Material",
+     "value": "PVC & ABS"
+    },
+    {
+     "name": "Format",
+     "value": "Non-scale articulated chibi figure"
+    },
+    {
+     "name": "Accessories",
+     "value": "Swappable face plates, effect parts and display stand (varies by release)"
+    }
+   ],
+   "researchScores": [
+    {
+     "category": "Character Range",
+     "score": 9.9,
+     "maxScore": 10,
+     "basis": "The maker's published release numbering for the line, which runs well past one thousand figures across anime and game licences."
+    },
+    {
+     "category": "Customisation & Display",
+     "score": 9.6,
+     "maxScore": 10,
+     "basis": "Maker specifications: swappable face plates, interchangeable parts and included stands across the line's standard releases."
+    },
+    {
+     "category": "Value",
+     "score": 9.2,
+     "maxScore": 10,
+     "basis": "Published list prices for standard releases, compared with other licensed Japanese figure lines of similar licensing tier."
+    }
+   ],
+   "retailers": [],
+   "asin": "",
+   "verdict": "On catalogue depth, swappable-part customisation and the balance of verified owner feedback, Nendoroid is the figure line we would start a collection with.",
+   "researchStatus": "published"
+  },
+  {
+   "id": "prod-kotobukiya-artfx-j",
+   "name": "Kotobukiya ARTFX J",
+   "brand": "Kotobukiya",
+   "model": "ARTFX J Series",
+   "msrp": null,
+   "currentPrice": null,
+   "rating": 4.7,
+   "awardBadge": "Also Great",
+   "summary": "Kotobukiya's 1/8-scale statue line for anime and game characters: fixed-pose, display-first sculpts with themed bases, made to be the centrepiece of a shelf rather than a figure you handle and re-pose.",
+   "image": "",
+   "pros": [
+    "Detailed 1/8-scale sculpts with dynamic poses and themed display bases",
+    "Fixed pose means no visible joints — a cleaner display silhouette",
+    "A strong record across popular shonen and game licences"
+   ],
+   "cons": [
+    "Costs several times a Nendoroid for a single character",
+    "Fixed pose — the sculpt you see is the only display option",
+    "Larger footprint; one statue takes the shelf space of several small figures"
+   ],
+   "specs": [
+    {
+     "name": "Maker",
+     "value": "Kotobukiya"
+    },
+    {
+     "name": "Scale",
+     "value": "1/8"
+    },
+    {
+     "name": "Material",
+     "value": "PVC (with ABS parts)"
+    },
+    {
+     "name": "Format",
+     "value": "Pre-painted fixed-pose statue"
+    },
+    {
+     "name": "Base",
+     "value": "Themed display base included"
+    }
+   ],
+   "researchScores": [
+    {
+     "category": "Sculpt & Detail",
+     "score": 9.7,
+     "maxScore": 10,
+     "basis": "Maker-published product photography and specifications for the line's 1/8-scale sculpts, cross-checked against verified owner feedback on finish quality."
+    },
+    {
+     "category": "Display Presence",
+     "score": 9.6,
+     "maxScore": 10,
+     "basis": "Published dimensions and base designs across the line, and owner feedback on shelf impact relative to smaller figure formats."
+    },
+    {
+     "category": "Value",
+     "score": 8.6,
+     "maxScore": 10,
+     "basis": "Published list prices for the line against other licensed 1/8-scale statue lines; a premium tier, priced accordingly."
+    }
+   ],
+   "retailers": [],
+   "asin": "",
+   "verdict": "On sculpt detail and display presence, ARTFX J is the statue line we would graduate to when a shelf deserves a centrepiece.",
+   "researchStatus": "published"
   }
  ],
  "authors": [
@@ -4757,6 +5061,210 @@
    "updates": [],
    "comparisonAuto": false,
    "blocks": []
+  },
+  {
+   "id": "art-manga-box-sets",
+   "slug": "the-best-manga-box-sets",
+   "type": "buying-guide",
+   "status": "published",
+   "author": "kirito",
+   "title": "The Best Manga Box Sets for Beginners",
+   "subtitle": "We compared the leading English-language manga box sets on publisher contents, volume counts and verified reader feedback — here are the two we would hand a new reader first.",
+   "excerpt": "A box set is the cheapest legitimate way to own a long manga run — if the box contains complete stories. These are the two beginner boxes that do.",
+   "category": "Books, Manga & Comics",
+   "categorySlug": "books-manga-comics",
+   "subcategory": "Manga",
+   "readTimeMinutes": 5,
+   "updatedAt": "2026-12-08",
+   "seoTitle": "The Best Manga Box Sets for Beginners (2026) | NormanPicks",
+   "seoDescription": "We compared English manga box sets on publisher contents and volume counts. Our picks: the One Piece Box Set 1 and the Naruto Box Set 1.",
+   "keywords": [
+    "manga box sets",
+    "best manga for beginners",
+    "One Piece box set",
+    "Naruto box set",
+    "VIZ Media box sets",
+    "manga collecting guide"
+   ],
+   "tableOfContents": [
+    {
+     "id": "why-you-should-trust-us",
+     "title": "Why You Should Trust Us",
+     "level": 2
+    },
+    {
+     "id": "our-pick-one-piece-box-set-1-east-blue-and-baroque-works",
+     "title": "Our Pick: One Piece Box Set 1: East Blue and Baroque Works",
+     "level": 2
+    },
+    {
+     "id": "also-great-naruto-box-set-1",
+     "title": "Also Great: Naruto Box Set 1",
+     "level": 2
+    },
+    {
+     "id": "how-we-researched",
+     "title": "How We Researched",
+     "level": 2
+    },
+    {
+     "id": "manga-box-set-comparison-matrix",
+     "title": "Manga Box Set Comparison Matrix",
+     "level": 2
+    },
+    {
+     "id": "frequently-asked-questions",
+     "title": "Frequently Asked Questions",
+     "level": 2
+    }
+   ],
+   "productIds": [
+    "prod-viz-one-piece-box-set-1",
+    "prod-viz-naruto-box-set-1"
+   ],
+   "content": "## Why You Should Trust Us\n\nNormanPicks is a research-based publication. We compare manga editions on publisher-published data — volume counts, contents and edition formats — and on verified reader feedback, and we say plainly what a box set does and does not contain.\n\nFor a first manga purchase, the verifiable facts are which volumes are in the box, whether those volumes form a complete story or a fragment of one, and what the edition physically is: standard paperback volumes in a display box, not a remastered or hardcover edition. Verified reader feedback then covers the daily reality: print quality, translation consistency and whether the box survives the shelf. Affiliate commissions never influence a pick, and our full method is on the How We Review page.\n\n---\n\n## Our Pick: One Piece Box Set 1: East Blue and Baroque Works\n\n<product-card id=\"prod-viz-one-piece-box-set-1\"></product-card>\n\nThe **One Piece Box Set 1** is the manga box set we recommend to most beginners, because it removes the two things that go wrong with a first series purchase. It starts at volume 1 — the true beginning of Eiichiro Oda's story, with no earlier reading required — and its 23 volumes cover two complete sagas, East Blue and Baroque Works, so the box ends at genuine story conclusions rather than mid-arc. Buying the same 23 volumes individually at list price costs substantially more than the box, which is the entire economic argument for box sets, delivered in full.\n\n### What You Get\n\nTwenty-three standard VIZ paperback volumes in a sturdy display box with series art. The translation and lettering are VIZ's consistent English editions — the same volumes sold individually — so a reader who continues with later box sets or single volumes stays in one consistent edition.\n\n### The Trade-Offs\n\nIt is a large single purchase to make before you know whether manga is for you, the paperbacks are standard trim rather than a collector's hardcover, and One Piece is still ongoing: this box is the celebrated opening of a very long story, not the whole of it.\n\n---\n\n## Also Great: Naruto Box Set 1\n\n<product-card id=\"prod-viz-naruto-box-set-1\"></product-card>\n\nThe **Naruto Box Set 1** is our pick for the beginner who wants a complete story above all else. Its 27 volumes are the whole of Naruto Part I — Masashi Kishimoto's first saga, from Naruto's academy days to the end of the Sasuke retrieval arc — and Part I ends at a real conclusion. A reader who stopped here would still have read a finished story, which cannot be said of most long-series first boxes.\n\n### Who It Suits\n\nReaders who prefer closure to open-endedness, and anyone whose taste runs to battle manga with a defined emotional arc. With 27 volumes it is also, volume for volume, among the most generous boxes in English-language manga.\n\n### The Trade-Offs\n\nFinishing Naruto means buying the Part II boxes (volumes 28-72) later. The edition is the standard VIZ paperback, and 27 volumes is a serious shelf commitment for a single series.\n\n---\n\n## How We Researched\n\nWe compared the leading English-language manga box sets for beginners on the following criteria:\n\n- **Published contents:** exact volume ranges and story scope, from publisher listings — checked for gaps and for whether the contents end at a story conclusion.\n- **Edition data:** format, trim and language, from publisher specifications. All picks here are standard paperback editions; we do not describe them as anything grander.\n- **Per-volume economics:** box contents counted against the publisher's individual-volume list prices. We do not print prices in this guide — they change — but the volume-count maths behind the scores is stated with each score.\n- **Verified reader feedback:** large samples of verified-purchase reviews, read for recurring strengths and recurring faults — print quality, box durability and translation consistency.\n\nWe did not run print or paper testing for this guide. Our research scores reflect the published record described above.\n\n---\n\n## Manga Box Set Comparison Matrix\n\n| Specification / Feature | One Piece Box Set 1 | Naruto Box Set 1 |\n| :--- | :--- | :--- |\n| **Research Score (Arc Completeness)** | 9.5 / 10 | 9.8 / 10 |\n| **Volumes** | 1-23 | 1-27 |\n| **Story scope** | East Blue + Baroque Works, complete | Part I, complete |\n| **Publisher** | VIZ Media | VIZ Media |\n| **Format** | Paperback box set | Paperback box set |\n\n---\n\n## Frequently Asked Questions\n\n### Is a box set really cheaper than buying volumes individually?\n\nOn the publisher's own list prices, yes — that is the format's purpose. A box bundles a long run of volumes at a per-volume cost below the individual list prices. Street prices vary by retailer and over time, which is why this guide scores the volume-count maths rather than quoting prices that would date immediately.\n\n### One Piece or Naruto — which should a total beginner start with?\n\nEither works; both boxes start at volume 1. Choose One Piece if you want an adventure story that keeps expanding and you are comfortable with a series that continues past the box. Choose Naruto if you want the box itself to contain a complete, finished story.\n\n### Are these editions different from the individually sold volumes?\n\nNo. Box sets collect the standard editions of the volumes — same translation, same trim — in a display box. Readers who later continue with individual volumes stay in the same edition.\n\n### What about digital manga instead?\n\nDigital is cheaper still and takes no shelf space, and for sampling a series it is hard to beat. A box set is for readers who want to own the physical run — to display it, lend it and re-read it without a storefront account. This guide covers the physical format only.\n",
+   "publishAt": "",
+   "ogImage": "",
+   "updates": [],
+   "comparisonAuto": false,
+   "blocks": [
+    {
+     "type": "verdict"
+    },
+    {
+     "type": "prose",
+     "heading": "Why You Should Trust Us"
+    },
+    {
+     "type": "pick",
+     "productId": "prod-viz-one-piece-box-set-1"
+    },
+    {
+     "type": "pick",
+     "productId": "prod-viz-naruto-box-set-1"
+    },
+    {
+     "type": "comparison"
+    },
+    {
+     "type": "prose",
+     "heading": "How We Researched"
+    },
+    {
+     "type": "faq"
+    },
+    {
+     "type": "look-forward",
+     "text": ""
+    },
+    {
+     "type": "updates"
+    }
+   ],
+   "hubBooks": true,
+   "hubFeatured": true
+  },
+  {
+   "id": "art-anime-figures",
+   "slug": "the-best-anime-figures",
+   "type": "buying-guide",
+   "status": "published",
+   "author": "kirito",
+   "title": "The Best Anime Figures for Collectors",
+   "subtitle": "We compared the leading licensed Japanese figure lines on maker specifications, catalogue depth and verified owner feedback — here is where a new collection should start.",
+   "excerpt": "Start a collection with the line that has your favourite character in a format you will still love on the shelf: the swappable, shelf-friendly Nendoroid — or graduate straight to an ARTFX J statue.",
+   "category": "Anime & Entertainment",
+   "categorySlug": "anime-entertainment",
+   "subcategory": "Anime Figures",
+   "readTimeMinutes": 5,
+   "updatedAt": "2026-12-08",
+   "seoTitle": "The Best Anime Figures for Collectors (2026) | NormanPicks",
+   "seoDescription": "We compared licensed Japanese figure lines on maker specs and catalogue depth. Our picks: Good Smile Nendoroid and Kotobukiya ARTFX J.",
+   "keywords": [
+    "anime figures",
+    "best anime figures for collectors",
+    "Nendoroid",
+    "Kotobukiya ARTFX J",
+    "anime figure collecting guide",
+    "Good Smile Company"
+   ],
+   "tableOfContents": [
+    {
+     "id": "why-you-should-trust-us",
+     "title": "Why You Should Trust Us",
+     "level": 2
+    },
+    {
+     "id": "our-pick-good-smile-company-nendoroid",
+     "title": "Our Pick: Good Smile Company Nendoroid",
+     "level": 2
+    },
+    {
+     "id": "also-great-kotobukiya-artfx-j",
+     "title": "Also Great: Kotobukiya ARTFX J",
+     "level": 2
+    },
+    {
+     "id": "how-we-researched",
+     "title": "How We Researched",
+     "level": 2
+    },
+    {
+     "id": "anime-figure-comparison-matrix",
+     "title": "Anime Figure Comparison Matrix",
+     "level": 2
+    },
+    {
+     "id": "frequently-asked-questions",
+     "title": "Frequently Asked Questions",
+     "level": 2
+    }
+   ],
+   "productIds": [
+    "prod-gsc-nendoroid",
+    "prod-kotobukiya-artfx-j"
+   ],
+   "content": "## Why You Should Trust Us\n\nNormanPicks is a research-based publication. We compare collectible figures on maker-published data — scale, materials, release contents and catalogue depth — and on verified owner feedback, and we distinguish carefully between a figure line's format and any single character release within it.\n\nFor a first collectible figure, the verifiable facts are the format (articulated or fixed-pose), the scale and materials, what is in the box, and how deep the character catalogue runs. Verified owner feedback then covers the ownership reality: joint looseness, paint consistency, parts that go missing and shelves that fill faster than expected. Affiliate commissions never influence a pick, and our full method is on the How We Review page.\n\n---\n\n## Our Pick: Good Smile Company Nendoroid\n\n<product-card id=\"prod-gsc-nendoroid\"></product-card>\n\nThe **Nendoroid** line is where we tell most new collectors to start, because it solves the beginner's three problems at once. The catalogue is enormous — the numbered line runs well past a thousand releases across anime and game licences, so the character you actually want almost certainly exists in it. Every standard release follows the same format: a super-deformed figure of about 100 mm with swappable face plates and character-specific parts, so one figure displays several ways. And the uniform size means a shelf of Nendoroids looks deliberate, not random.\n\n### The Format\n\nNendoroids are articulated chibi figures in PVC and ABS. The proportions — a large head on a small body — are the line's signature and its dividing line: collectors who want realistic anatomy should look at our second pick instead.\n\n### The Trade-Offs\n\nSmall parts get lost, joints can loosen if you re-pose constantly, and the line's popularity cuts both ways: desirable characters sell out, and Good Smile does not guarantee restocks. Buy the characters you love when they are available rather than assuming a second chance.\n\n---\n\n## Also Great: Kotobukiya ARTFX J\n\n<product-card id=\"prod-kotobukiya-artfx-j\"></product-card>\n\nThe **ARTFX J** line is our pick for the collector who walks past chibi and wants a centrepiece. These are 1/8-scale, pre-painted statues: fixed dynamic poses, themed bases, no visible joints. A single ARTFX J figure on a shelf reads as a deliberate display piece in a way a row of small figures does not, and Kotobukiya's licence record across popular shonen and game series is strong.\n\n### Who It Suits\n\nDisplay-first collectors with the shelf space and budget for fewer, larger pieces — one statue per favourite series rather than a crowd of characters. If your favourite part of collecting is posing and re-posing, this fixed format will frustrate you; that is the Nendoroid's home ground.\n\n### The Trade-Offs\n\nEach statue costs several times a Nendoroid, the pose you buy is the only pose there is, and the footprint is real: one ARTFX J takes roughly the shelf frontage of several Nendoroids.\n\n---\n\n## How We Researched\n\nWe compared the leading licensed Japanese figure lines for new collectors on the following criteria:\n\n- **Maker-published data:** scale, materials, format and standard box contents, from Good Smile Company and Kotobukiya specifications.\n- **Catalogue depth:** the published release numbering and licence lists of each line — how likely a given favourite character is to exist in the format.\n- **Published list prices:** compared across lines at their standard tiers, as the basis of the value scores. We do not print prices in this guide; they vary by release and retailer.\n- **Verified owner feedback:** large samples of verified-purchase reviews, read for recurring strengths and recurring faults — paint consistency, joint behaviour, breakage in shipping and display stability.\n\nWe did not handle or measure figures for this guide. Our research scores reflect the published record described above.\n\n---\n\n## Anime Figure Comparison Matrix\n\n| Specification / Feature | Nendoroid | ARTFX J |\n| :--- | :--- | :--- |\n| **Research Score (Sculpt & Character)** | 9.9 / 10 (Range) | 9.7 / 10 (Detail) |\n| **Format** | Articulated chibi figure | Fixed-pose statue |\n| **Size / Scale** | Approx. 100 mm, non-scale | 1/8 scale |\n| **Material** | PVC & ABS | PVC (with ABS parts) |\n| **Customisation** | Swappable faces & parts | None — single pose |\n\n---\n\n## Frequently Asked Questions\n\n### What is the difference between a figure and a statue?\n\nIn this guide's terms: a figure is articulated — it has joints and, in the Nendoroid's case, swappable parts — while a statue is a fixed-pose sculpt. Figures reward handling and re-posing; statues reward looking. Neither is better; they are different hobbies sharing a shelf.\n\n### Why do Japanese figures sell out, and what is a re-release?\n\nMost licensed figures are produced to pre-order demand plus a margin, in one or a few production runs. When a run sells out, the aftermarket is the only source until — sometimes years later — the maker announces a re-release. This is normal for the category, not artificial scarcity theatre, and it is why we advise buying the characters you love at release.\n\n### Are these figures toys for children?\n\nNo. Both lines are collector products with small parts, delicate paintwork and prices to match, sold for display. They are not play-tested children's toys and should not be bought as such.\n\n### How should I display figures to keep them in good condition?\n\nOut of direct sunlight (UV fades paint), away from heat sources, and dusted with a soft brush rather than washed. Owner feedback is consistent that sunlight is the single biggest long-term enemy of a displayed collection.\n",
+   "publishAt": "",
+   "ogImage": "",
+   "updates": [],
+   "comparisonAuto": false,
+   "blocks": [
+    {
+     "type": "verdict"
+    },
+    {
+     "type": "prose",
+     "heading": "Why You Should Trust Us"
+    },
+    {
+     "type": "pick",
+     "productId": "prod-gsc-nendoroid"
+    },
+    {
+     "type": "pick",
+     "productId": "prod-kotobukiya-artfx-j"
+    },
+    {
+     "type": "comparison"
+    },
+    {
+     "type": "prose",
+     "heading": "How We Researched"
+    },
+    {
+     "type": "faq"
+    },
+    {
+     "type": "look-forward",
+     "text": ""
+    },
+    {
+     "type": "updates"
+    }
+   ],
+   "hubBooks": false,
+   "hubFeatured": false
   }
  ],
  "deals": [
