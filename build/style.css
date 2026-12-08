@@ -601,3 +601,37 @@ td.c,th.c{text-align:center}
   .mobile-pick-bar button .ic{width:15px;height:15px}
   .glance-scores{margin-left:0}
 }
+
+/* ---------- audit pass additions: wired components ---------- */
+.pick-photo{width:100%;height:auto;display:block;border-radius:var(--radius);
+  border:1px solid var(--line)}
+.price-checked{font-size:.85rem;color:var(--muted);font-family:var(--sans);margin:6px 0 0}
+.article-body img{max-width:100%;height:auto;border-radius:var(--radius)}
+.guide-support{border-top:3px solid var(--ink);margin-top:38px;padding-top:20px}
+.guide-support h2{font-size:1.3rem;font-weight:800;margin:0 0 8px}
+.guide-support p{font-family:var(--serif);color:var(--ink-soft)}
+.comments{border-top:1px solid var(--line);margin-top:34px;padding-top:22px}
+.comments h2{font-size:1.3rem;font-weight:800;margin:0 0 6px}
+.comments-note{font-size:.9rem;color:var(--muted);font-family:var(--sans)}
+.comment{border-top:1px solid var(--line);padding:14px 0}
+.comment-meta{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;margin:0 0 4px}
+.comment-meta span{color:var(--muted);font-size:.85rem}
+.comment-body{font-family:var(--serif);color:var(--ink-soft);margin:0}
+.verified-badge{background:var(--accent-tint);color:var(--accent-dark);
+  font-size:.72rem;font-weight:700;padding:2px 8px;border-radius:999px;
+  font-family:var(--sans);white-space:nowrap}
+.official-reply{background:var(--fill-2);border-radius:var(--radius);
+  padding:12px 14px;margin-top:10px}
+.official-reply p{margin:6px 0 0;font-family:var(--serif);color:var(--ink-soft)}
+.or-badge{font-size:.75rem;font-weight:700;color:var(--accent-dark);
+  text-transform:uppercase;letter-spacing:.04em;font-family:var(--sans)}
+.wall-tier{background:var(--btn-bg);color:var(--btn-fg);font-size:.72rem;
+  font-weight:700;padding:2px 8px;border-radius:999px;font-family:var(--sans)}
+.wall-date{color:var(--muted);font-size:.85rem}
+.wall li{margin-bottom:6px}
+@media print{
+  .site-header,.finder-zone,.disclosure-line,.article-side,.share-row,
+  .mobile-pick-bar,.site-footer,.toc-bar,.draft-banner{display:none !important}
+  .article-layout{display:block}
+  body{background:#fff;color:#000}
+}

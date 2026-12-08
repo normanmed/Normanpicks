@@ -666,7 +666,7 @@ ar:{
   del_aff_t:"حذف هاد الرابط؟", del_aff_b:"صفحة /go/ ديالو غادي تختفي في البناء الجاي. كيتمسح نهائياً ملي تحفظ وتنشر.",
   sup_intro:"حائط الداعمين في الموقع العام كيبين الأسماء من هاد اللائحة. زيد داعم غير ملي تأكد من الدعم بنفسك (مثلاً في لوحة Ko-fi ديالك). الدعم ما كيأثرش أبداً على التوصيات.",
   new_supporter:"＋ زيد داعماً", sup_empty:"لا داعمين بعد — الحائط العام كيبين حالتو الخاوية بصدق.",
-  verified_badge:"داعم موثّق", f_sup_name:"الاسم (عام، على الحائط)", f_amount:"المبلغ (اختياري، ما كيظهرش على الحائط)",
+  verified_badge:"داعم موثّق", f_sup_name:"الاسم (عام، على الحائط)", f_tier:"المستوى (اختياري، يظهر على الحائط)", f_amount:"المبلغ (اختياري، ما كيظهرش على الحائط)",
   f_date:"التاريخ", verified_l:"موثّق — أكدت هاد الدعم بنفسي",
   del_sup_t:"حذف هاد الداعم؟", del_sup_b:"غادي يتحذف من الحائط. كيتمسح نهائياً ملي تحفظ وتنشر.",
   wall_name:"الاسم (على الحائط)", amount_w:"المبلغ", date_w:"التاريخ",
@@ -722,7 +722,7 @@ ar:{
   adv_raw_t:"متقدم: Markdown الخام الكامل", adv_raw_hint:"إلا عدّلتي هنا وحفظتي، الكتل كتعاود الاشتقاق من هاد النص (كتلة النظرة لقدّام وسجل التحديثات كيبقاو كما هما).",
   preview_btn:"معاينة", pv_t:"معاينة كما يراها القارئ", seo_panel_t:"SEO والمشاركة",
   f_og_image:"صورة المشاركة (OG)", pick_btn:"اختيار", upload_btn:"رفع", clear_btn:"مسح",
-  f_publish_at:"موعد النشر", publish_at_hint:"كيظهر غير ملي تكون الحالة «مجدولة». الدليل كيولي مستحق النشر ملي يوصل الموعد.",
+  f_publish_at:"موعد النشر", f_featured:"دليل مميز — يظهر في خانة المميز بالصفحة الرئيسية", publish_at_hint:"كيظهر غير ملي تكون الحالة «مجدولة». الدليل كيولي مستحق النشر ملي يوصل الموعد.",
   draft_saved_ind:"مسودة محلية محفوظة", draft_t:"كاينة مسودة محلية أحدث",
   draft_b1:"لقينا مسودة محلية لهاد الدليل محفوظة في هاد المتصفح بتاريخ ", draft_b2:". تسترجعها؟ (غادي تبدّل النسخة اللي على الشاشة.)",
   draft_ok:"استرجاع المسودة", draft_done:"تسترجعات المسودة المحلية.",
@@ -876,7 +876,7 @@ en:{
   del_aff_t:"Delete this registry entry?", del_aff_b:"Its /go/ page will disappear on the next build. It is deleted for good once you Save & Publish.",
   sup_intro:"The supporter wall on the public site lists names from this list. Add a supporter only after you have confirmed the support yourself (e.g. in your Ko-fi dashboard). Support never influences recommendations — ever.",
   new_supporter:"＋ Add supporter", sup_empty:"No supporters yet — the public wall shows its honest empty state.",
-  verified_badge:"Verified supporter", f_sup_name:"Name (public, on the wall)", f_amount:"Amount (optional, not shown on the wall)",
+  verified_badge:"Verified supporter", f_sup_name:"Name (public, on the wall)", f_tier:"Tier / level (optional, shown on the wall)", f_amount:"Amount (optional, not shown on the wall)",
   f_date:"Date", verified_l:"Verified — I confirmed this support myself",
   del_sup_t:"Remove this supporter?", del_sup_b:"They are removed from the wall, for good once you Save & Publish.",
   wall_name:"Name (shown on the wall)", amount_w:"Amount", date_w:"Date",
@@ -932,7 +932,7 @@ en:{
   adv_raw_t:"Advanced: full raw Markdown", adv_raw_hint:"If you edit here and save, the blocks are re-derived from this text (the looking-forward and updates blocks are preserved as they are).",
   preview_btn:"Preview", pv_t:"Preview — as readers see it", seo_panel_t:"SEO & sharing",
   f_og_image:"Share image (OG)", pick_btn:"Pick", upload_btn:"Upload", clear_btn:"Clear",
-  f_publish_at:"Publish at", publish_at_hint:"Shown only while the status is Scheduled. The guide becomes due once the time arrives.",
+  f_publish_at:"Publish at", f_featured:"Featured guide — shown in the homepage featured slot", publish_at_hint:"Shown only while the status is Scheduled. The guide becomes due once the time arrives.",
   draft_saved_ind:"Local draft saved", draft_t:"A newer local draft exists",
   draft_b1:"We found a local draft of this guide saved in this browser on ", draft_b2:". Restore it? (It replaces what is on screen.)",
   draft_ok:"Restore draft", draft_done:"Local draft restored.",
@@ -1492,7 +1492,9 @@ function gbChunk(gb){
     out = "## " + (type ? type + ": " : "") + name + "\n\n<product-card id=\"" + gb.productId + "\"></product-card>";
     if (String(gb.body || "").trim()) out += "\n\n" + String(gb.body).trim();
   } else if (gb.type === "comparison"){
-    if (gbComparisonAuto) return "";
+    /* comparisonAuto only changes what the SITE renders (the generator
+       prefers its auto table); the manual body is preserved in content
+       so toggling auto off never loses it. */
     if (String(gb.body || "").trim() || gb.heading) out = "## " + (gb.heading || "Comparison") + (String(gb.body || "").trim() ? "\n\n" + String(gb.body).trim() : "");
   } else if (gb.type === "faq"){
     out = "## " + (gb.heading || "Frequently Asked Questions") + (String(gb.body || "").trim() ? "\n\n" + String(gb.body).trim() : "");
@@ -1572,7 +1574,7 @@ function renderArticles(c){
   $("#fQ").addEventListener("input", e => { artFilter.q = e.target.value; draw(); });
   $("#fStatus").addEventListener("change", e => { artFilter.status = e.target.value; draw(); });
   $("#btnNew").addEventListener("click", () => {
-    const a = { id: "art-" + Date.now().toString(36), slug: "", type: "buying-guide", status: "draft", author: "NormanPicks Research Team", title: "", subtitle: "", excerpt: "", category: "", categorySlug: "", subcategory: "", readTimeMinutes: 10, updatedAt: today(), seoTitle: "", seoDescription: "", keywords: [], tableOfContents: [], productIds: [], content: "", blocks: [{ type: "verdict" }, { type: "prose", heading: "" }, { type: "updates" }], updates: [], publishAt: "", ogImage: "", comparisonAuto: false };
+    const a = { id: "art-" + Date.now().toString(36), slug: "", type: "buying-guide", status: "draft", author: "NormanPicks Research Team", title: "", subtitle: "", excerpt: "", category: "", categorySlug: "", subcategory: "", readTimeMinutes: 10, updatedAt: today(), seoTitle: "", seoDescription: "", keywords: [], tableOfContents: [], productIds: [], content: "", blocks: [{ type: "verdict" }, { type: "prose", heading: "" }, { type: "updates" }], updates: [], publishAt: "", ogImage: "", comparisonAuto: false, featured: false };
     DATA.articles.unshift(a); editingArticleId = a.id; setDirty(true); section = "ed_article"; render();
   });
 }
@@ -1785,6 +1787,7 @@ function renderArticleEditor(c){
     "<div class='status-banner dft' id='statusBanner'><span class='sb-txt' id='bannerTxt'></span>" +
     "<span class='seg' id='statusSeg'>" + GUIDE_STATUSES.map(st => segBtn(st, t(st))).join("") + "</span></div>" +
     "<div class='field' id='pubAtRow' style='margin-top:12px'><label class='fl'>" + esc(t("f_publish_at")) + "</label><input class='inp' id='f-publishAt' type='datetime-local' value='" + esc(toLocalInput(a.publishAt)) + "' style='max-width:280px'><div class='hint'>" + esc(t("publish_at_hint")) + "</div></div>" +
+    "<label class='checkline' style='margin-top:10px'><span class='switch'><input type='checkbox' id='f-featured' " + (a.featured ? "checked" : "") + "><span class='tr'></span></span>" + esc(t("f_featured")) + "</label>" +
     "<div class='ed-grid'>" +
     "<div class='ed-panel'><h3>" + esc(t("guide_w")) + "</h3>" +
     "<div class='field'><label class='fl'>" + esc(t("f_title")) + "</label><input class='inp' id='f-title' value='" + esc(a.title) + "'></div>" +
@@ -1872,6 +1875,7 @@ function collectArticle(a){
   a.seoDescription = $("#f-seoDesc").value.trim();
   const og = $("#ogUrl"); a.ogImage = og ? og.value.trim() : (a.ogImage || "");
   const pa = $("#f-publishAt"); if (pa) a.publishAt = fromLocalInput(pa.value);
+  const fd = $("#f-featured"); if (fd) a.featured = fd.checked;
   syncGBFromDOM();
   a.updates = gbUpdates.slice();
   a.comparisonAuto = gbComparisonAuto;
@@ -2123,7 +2127,7 @@ function renderDealEditor(c){
   if (!d){ editingDealId = null; section = "deals"; render(); return; }
   const catOpts = DATA.categories.map(x => "<option " + (d.category === x.name ? "selected" : "") + ">" + esc(x.name) + "</option>").join("");
   const affOpts = "<option value=''>" + esc(t("badge_none2")) + "</option>" + DATA.affiliates.map(a => "<option value='" + esc(a.slug) + "' " + (d.affiliateSlug === a.slug ? "selected" : "") + ">" + esc(a.slug) + " (" + esc(a.name || a.network || "") + ")</option>").join("");
-  const prodOpts = "<option value=''>" + esc(t("pick_product_ph")) + "</option>" + DATA.products.map(p => "<option value='" + esc(p.id) + "' " + (d.productName === p.name ? "selected" : "") + ">" + esc(p.name) + "</option>").join("");
+  const prodOpts = "<option value=''>" + esc(t("pick_product_ph")) + "</option>" + DATA.products.map(p => "<option value='" + esc(p.id) + "' " + ((d.productId ? d.productId === p.id : d.productName === p.name) ? "selected" : "") + ">" + esc(p.name) + "</option>").join("");
   const segBtn = (val, lbl) => "<button type='button' data-st='" + val + "' class='" + (d.status === val ? "on" : "") + "'>" + esc(lbl) + "</button>";
   c.innerHTML =
     "<div class='toolbar'><button class='btn sm' id='backBtn'>← " + esc(t("sec_deals")) + "</button></div>" +
@@ -2163,6 +2167,7 @@ function collectDeal(d){
   d.originalPrice = num($("#d-orig").value); d.salePrice = num($("#d-sale").value);
   d.discountPercentage = d.originalPrice > 0 ? Math.round((1 - d.salePrice / d.originalPrice) * 100) : num($("#d-disc").value);
   d.category = $("#d-cat").value; d.affiliateSlug = $("#d-aff").value; d.verifiedAt = $("#d-verified").value || today();
+  const dp = $("#d-prod"); d.productId = dp ? dp.value : (d.productId || "");
   d.description = $("#d-desc").value.trim(); d.isHistoricalLow = $("#d-hist").checked; d.staffPick = $("#d-staff").checked;
 }
 
@@ -2195,7 +2200,7 @@ function renderCategoryEditor(c){
     "<div class='ed-panel'><h3>" + esc(t("f_name")) + "</h3>" +
     "<div class='grid2'><div class='field'><label class='fl'>" + esc(t("f_name")) + "</label><input class='inp' id='c-name' value='" + esc(x.name) + "'></div>" +
     "<div class='field'><label class='fl'>" + esc(t("f_slug")) + "</label><input class='inp' id='c-slug' dir='ltr' value='" + esc(x.slug) + "'><div class='hint'>" + esc(t("cat_slug_hint")) + "</div></div></div>" +
-    "<div class='field'><label class='fl'>" + esc(t("f_icon")) + "</label><input class='inp' id='c-icon' value='" + esc(x.iconName || "") + "'><div class='hint'>" + esc(t("icon_hint")) + "</div></div>" +
+    "<div class='field'><label class='fl'>" + esc(t("f_icon")) + "</label><input class='inp' id='c-icon' value='" + esc(x.iconName || "") + "' list='iconList'><datalist id='iconList'>" + ["headphones","chef-hat","briefcase","bed-double","washing-machine","sofa","sparkles","bath","heart-pulse","shirt","sprout","luggage","paw-print","baby","wrench","gift","shield-check","coffee","book-open","scale","users","calendar","clock","award","tag","flame"].map(n => "<option value='" + n + "'>").join("") + "</datalist><div class='hint'>" + esc(t("icon_hint")) + "</div></div>" +
     "<div class='field'><label class='fl'>" + esc(t("f_description")) + "</label><textarea class='inp' id='c-desc'>" + esc(x.description) + "</textarea></div>" +
     "<label class='fl'>" + esc(t("subcats_l")) + "</label>" + sublistHTML("strings", "cat-subs", x.subcategories || [], t("add_subcat")) +
     "</div>";
@@ -2319,11 +2324,11 @@ function renderSupporters(c){
     "<div class='toolbar'><span class='grow'></span><button class='btn primary' id='btnNew'>" + esc(t("new_supporter")) + "</button></div>" +
     (DATA.supporters.length ? DATA.supporters.map(s =>
       artRow(plateText(s.name), s.name,
-        (s.verified ? "<span class='chip pub'>" + esc(t("verified_badge")) + "</span>" : "") + "<span>" + (s.amount ? "$" + esc(s.amount) : "—") + "</span><span>" + esc(s.date || "") + "</span>",
+        (s.verified ? "<span class='chip pub'>" + esc(t("verified_badge")) + "</span>" : "") + (s.tier ? "<span class='chip cat'>" + esc(s.tier) + "</span>" : "") + "<span>" + (s.amount ? "$" + esc(s.amount) : "—") + "</span><span>" + esc(s.date || "") + "</span>",
         editDelBtns(s.id || s.name), "")
     ).join("") : "<div class='empty'>" + esc(t("sup_empty")) + "</div>");
   $("#btnNew").addEventListener("click", () => {
-    const s = { id: "sup-" + Date.now().toString(36), name: "", amount: "", date: today(), verified: false };
+    const s = { id: "sup-" + Date.now().toString(36), name: "", amount: "", date: today(), verified: false, tier: "" };
     DATA.supporters.push(s); editingSupporterId = s.id; setDirty(true); section = "ed_supporter"; render();
   });
   $$("[data-edit]", c).forEach(b => b.addEventListener("click", () => { editingSupporterId = b.dataset.edit; section = "ed_supporter"; render(); }));
@@ -2341,6 +2346,7 @@ function renderSupporterEditor(c){
     "<div class='grid3'><div class='field'><label class='fl'>" + esc(t("f_sup_name")) + "</label><input class='inp' id='s-name' value='" + esc(s.name) + "'></div>" +
     "<div class='field'><label class='fl'>" + esc(t("f_amount")) + "</label><input class='inp' id='s-amount' type='number' step='0.01' value='" + esc(s.amount || "") + "'></div>" +
     "<div class='field'><label class='fl'>" + esc(t("f_date")) + "</label><input class='inp' id='s-date' type='date' value='" + esc(s.date || "") + "'></div></div>" +
+    "<div class='field'><label class='fl'>" + esc(t("f_tier")) + "</label><input class='inp' id='s-tier' value='" + esc(s.tier || "") + "' placeholder='Coffee · Silver · Gold…'></div>" +
     "<label class='checkline'><span class='switch'><input type='checkbox' id='s-verified' " + (s.verified ? "checked" : "") + "><span class='tr'></span></span>" + esc(t("verified_l")) + "</label>" +
     "</div>";
   $("#backBtn").addEventListener("click", () => { collectSupporter(s); editingSupporterId = null; go("supporters"); });
@@ -2349,12 +2355,15 @@ function renderSupporterEditor(c){
 function collectSupporter(s){
   s.name = $("#s-name").value.trim(); s.amount = $("#s-amount").value === "" ? "" : num($("#s-amount").value);
   s.date = $("#s-date").value; s.verified = $("#s-verified").checked;
+  const st = $("#s-tier"); s.tier = st ? st.value.trim() : (s.tier || "");
 }
 
 /* ---------------- Comments (moderation queue) ---------------- */
 let commentFilter = "pending";
 function renderComments(c){
   const all = DATA.comments;
+  const supVerified = new Set((DATA.supporters || []).filter(x => x.verified).map(x => (x.name || "").trim().toLowerCase()));
+  const isVerified = x => !!x.verifiedSupporter || supVerified.has((x.name || "").trim().toLowerCase());
   const counts = { pending: 0, approved: 0, rejected: 0 };
   all.forEach(x => { if (counts[x.status] !== undefined) counts[x.status]++; });
   const shown = all.filter(x => commentFilter === "all" || x.status === commentFilter);
@@ -2363,7 +2372,7 @@ function renderComments(c){
     "<div class='tabs'>" + ["pending", "approved", "rejected", "all"].map(f => "<button data-f='" + f + "' class='" + (commentFilter === f ? "on" : "") + "'>" + esc(t(f)) + " (" + (f === "all" ? all.length : counts[f]) + ")</button>").join("") + "</div>" +
     (shown.length ? shown.map(x =>
       "<div class='task-row cmt' data-cid='" + esc(x.id) + "'><div><strong>" + esc(x.name) + "</strong> " +
-      (x.verifiedSupporter ? "<span class='chip pub'>" + esc(t("verified_badge")) + "</span> " : "") + statusChip(x.status) + "</div>" +
+      (isVerified(x) ? "<span class='chip pub'>" + esc(t("verified_badge")) + "</span> " : "") + statusChip(x.status) + "</div>" +
       "<div class='meta'>" + esc(x.email || "") + " " + esc(t("private_note")) + " · " + esc(t("on_w")) + " /reviews/" + esc(x.articleSlug || "") + "/ · " + esc(x.createdAt || "") + "</div>" +
       "<div class='body'>" + esc(x.body) + "</div>" +
       (x.officialReply ? "<div class='pv-lf' style='margin:6px 0 0'><span class='chip cat'>" + esc(t("off_badge")) + "</span><div style='margin-top:6px;white-space:pre-wrap'>" + esc(x.officialReply) + "</div><div class='meta'>" + esc(x.officialReplyAt || "") + " · " + esc(t("off_on")) + "</div></div>" : "") +
