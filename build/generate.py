@@ -884,11 +884,12 @@ def product_mini_card(pid, retailer=None):
     inserted into prose (articles, guide prose, pages) — pick sections
     keep the full product_card above.
 
-    The buy block (store badge + 'View at' link) comes from ONE
-    retailer: the token's retailer="..." choice when it names a live
-    retailer, else the first live retailer. The price FIGURE renders
-    only when that retailer carries a real price — never invented;
-    with no live retailer at all the card is image + name + verdict."""
+    The buy block (store badge + price + the 'Buy now from here'
+    button) comes from ONE retailer: the token's retailer="..."
+    choice when it names a live retailer, else the first live
+    retailer. The price FIGURE renders only when that retailer
+    carries a real price — never invented; with no live retailer at
+    all the card is image + name + verdict."""
     p = PRODUCTS.get(pid)
     if not p:
         return ""
@@ -931,7 +932,7 @@ def product_mini_card(pid, retailer=None):
                f'{price_html}'
                f'<a class="mc-view" href="{esc(retailer_href(chosen))}" '
                f'rel="{rel}" target="_blank">'
-               f'View at {store} &rarr;</a></div>')
+               f'Buy now from here</a></div>')
     return (f'<aside class="mini-card">{media}'
             f'<div class="mc-body">{brand_html}'
             f'<p class="mc-name">{esc(p["name"])}</p>{verdict_html}</div>'

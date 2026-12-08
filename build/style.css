@@ -402,9 +402,29 @@ td.c,th.c{text-align:center}
 
 /* compact in-content product card (inserted <product-card> tokens):
    image/plate + brand + name + one-line verdict + one price block.
-   Theme-var colours only, so it works in dark mode unchanged. */
+   Eye-catching but still newspaper-form: a 2px crimson-accent border,
+   a soft shadow, a filled crimson "Buy now from here" button and a
+   gentle shine sweep. Theme-var colours only (button via the stable
+   --btn-accent-* tokens), so it reads correctly in dark mode too.
+   All motion is subtle and fully disabled under
+   prefers-reduced-motion. */
 .mini-card{display:flex;gap:14px;align-items:center;background:var(--surface);
-  border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:24px 0}
+  border:2px solid var(--accent-tint);
+  border-color:color-mix(in srgb,var(--accent) 45%,transparent);
+  border-radius:14px;padding:14px 16px;margin:24px 0;position:relative;
+  overflow:hidden;box-shadow:0 10px 28px rgba(20,10,8,.10),0 2px 6px rgba(20,10,8,.06);
+  transition:transform .25s ease,box-shadow .25s ease}
+.mini-card::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(115deg,transparent 32%,rgba(255,255,255,.22) 48%,
+  rgba(255,255,255,.05) 56%,transparent 72%);
+  transform:translateX(-130%) skewX(-10deg);
+  animation:mc-shine 5.5s ease-in-out infinite}
+@keyframes mc-shine{
+  0%{transform:translateX(-130%) skewX(-10deg)}
+  22%{transform:translateX(130%) skewX(-10deg)}
+  100%{transform:translateX(130%) skewX(-10deg)}}
+.mini-card:hover{transform:translateY(-2px);
+  box-shadow:0 16px 36px rgba(20,10,8,.16),0 4px 10px rgba(20,10,8,.08)}
 .mc-media{flex:0 0 96px;width:96px;height:96px}
 .mc-media img{width:96px;height:96px;object-fit:cover;border-radius:10px}
 .mc-media .plate{width:96px;height:96px;border-radius:10px}
@@ -418,13 +438,28 @@ td.c,th.c{text-align:center}
   color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;
   -webkit-box-orient:vertical;overflow:hidden}
 .mc-buy{flex:0 0 auto;display:flex;flex-direction:column;align-items:flex-end;
-  gap:5px;text-align:right}
-.mc-store{display:inline-flex;align-items:center;gap:5px;background:var(--fill);
-  border:1px solid var(--line);border-radius:999px;padding:2px 9px 2px 7px;
-  font-family:var(--sans);font-size:.74rem;font-weight:700;color:var(--ink-soft)}
+  gap:7px;text-align:right}
+.mc-store{display:inline-flex;align-items:center;gap:5px;background:var(--accent-tint);
+  border:1px solid color-mix(in srgb,var(--accent) 32%,transparent);
+  border-radius:999px;padding:3px 10px 3px 8px;
+  font-family:var(--sans);font-size:.74rem;font-weight:700;color:var(--ink)}
 .mc-store .ic{width:13px;height:13px}
-.mc-price{font-family:var(--sans);font-weight:800;font-size:1.3rem;line-height:1.1;color:var(--ink)}
-.mc-view{font-family:var(--sans);font-weight:700;font-size:.88rem;color:var(--accent)}
+.mc-price{font-family:var(--sans);font-weight:900;font-size:1.55rem;line-height:1.05;color:var(--ink)}
+.mc-view{display:inline-flex;align-items:center;justify-content:center;
+  background:var(--btn-accent-bg);color:#fff;border-radius:999px;
+  padding:9px 16px;font-family:var(--sans);font-weight:800;font-size:.9rem;
+  line-height:1.2;white-space:nowrap;
+  animation:mc-pulse 2.4s ease-out infinite}
+.mc-view:hover{background:var(--btn-accent-hover);color:#fff;text-decoration:none}
+@keyframes mc-pulse{
+  0%{box-shadow:0 0 0 0 rgba(176,42,33,.40)}
+  70%{box-shadow:0 0 0 9px rgba(176,42,33,0)}
+  100%{box-shadow:0 0 0 0 rgba(176,42,33,0)}}
+@media (prefers-reduced-motion:reduce){
+  .mini-card{transition:none}
+  .mini-card::after{display:none;animation:none}
+  .mini-card:hover{transform:none}
+  .mc-view{animation:none}}
 @media (max-width:600px){
   .mini-card{flex-wrap:wrap}
   .mc-buy{flex-direction:row;align-items:center;flex-wrap:wrap;width:100%;

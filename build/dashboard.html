@@ -430,7 +430,10 @@ details.pick summary .hint{font-weight:400}
 .pv-pickrow .pn{font-weight:700;flex:1;min-width:160px}
 .pv-prod{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:12px 0;background:var(--card)}
 /* product-card picker: live mini preview of the site's compact card */
-.pcard-prev{display:flex;gap:12px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--card);margin:0 0 10px}
+.pcard-prev{display:flex;gap:12px;align-items:center;border:2px solid #FAECEA;border-color:color-mix(in srgb,var(--indigo) 45%,transparent);border-radius:12px;padding:10px 12px;background:var(--card);margin:0 0 10px;position:relative;overflow:hidden;box-shadow:0 10px 28px rgba(20,10,8,.10),0 2px 6px rgba(20,10,8,.06);transition:transform .25s ease,box-shadow .25s ease}
+.pcard-prev::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 32%,rgba(255,255,255,.22) 48%,rgba(255,255,255,.05) 56%,transparent 72%);transform:translateX(-130%) skewX(-10deg);animation:pcp-shine 5.5s ease-in-out infinite}
+@keyframes pcp-shine{0%{transform:translateX(-130%) skewX(-10deg)}22%{transform:translateX(130%) skewX(-10deg)}100%{transform:translateX(130%) skewX(-10deg)}}
+.pcard-prev:hover{transform:translateY(-2px);box-shadow:0 16px 36px rgba(20,10,8,.16),0 4px 10px rgba(20,10,8,.08)}
 .pcp-media{flex:0 0 64px;width:64px;height:64px}
 .pcp-media img{width:64px;height:64px;object-fit:cover;border-radius:8px}
 .pcp-plate{display:flex;width:64px;height:64px;border-radius:8px;background:var(--paper2);border:1px solid var(--line2);align-items:center;justify-content:center;font-weight:800;font-size:20px;color:var(--ink2)}
@@ -438,11 +441,14 @@ details.pick summary .hint{font-weight:400}
 .pcp-brand{display:block;font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink2)}
 .pcp-name{display:block;font-weight:800;font-size:14.5px;line-height:1.3}
 .pcp-verdict{display:block;font-size:12.5px;color:var(--ink2);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.pcp-buy{flex:0 0 auto;display:flex;flex-direction:column;align-items:flex-end;gap:3px;text-align:right}
-.pcp-store{display:inline-flex;align-items:center;gap:4px;background:var(--paper2);border:1px solid var(--line);border-radius:999px;padding:1px 8px;font-size:11px;font-weight:700}
+.pcp-buy{flex:0 0 auto;display:flex;flex-direction:column;align-items:flex-end;gap:5px;text-align:right}
+.pcp-store{display:inline-flex;align-items:center;gap:4px;background:color-mix(in srgb,var(--indigo) 12%,var(--card));border:1px solid color-mix(in srgb,var(--indigo) 32%,transparent);border-radius:999px;padding:2px 9px;font-size:11px;font-weight:700;color:var(--ink)}
 .pcp-store svg{width:12px;height:12px}
-.pcp-price{font-weight:800;font-size:17px;line-height:1.1}
-.pcp-view{font-size:12px;font-weight:700;color:var(--indigo)}
+.pcp-price{font-weight:900;font-size:20px;line-height:1.05}
+.pcp-view{display:inline-flex;align-items:center;justify-content:center;background:var(--indigo);color:#fff;border-radius:999px;padding:7px 13px;font-size:12.5px;font-weight:800;line-height:1.2;white-space:nowrap;animation:pcp-pulse 2.4s ease-out infinite}
+@keyframes pcp-pulse{0%{box-shadow:0 0 0 0 rgba(176,42,33,.40)}70%{box-shadow:0 0 0 9px rgba(176,42,33,0)}100%{box-shadow:0 0 0 0 rgba(176,42,33,0)}}
+[data-theme="dark"] .pcp-view{background:#8C1D16;color:#fff}
+@media (prefers-reduced-motion:reduce){.pcard-prev{transition:none}.pcard-prev::after{display:none;animation:none}.pcard-prev:hover{transform:none}.pcp-view{animation:none}}
 .tag-row.sel{border-color:var(--indigo);box-shadow:0 0 0 1px var(--indigo)}
 .pv-prod .ph{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
 .pv-prod ul{margin:4px 0 8px;padding-inline-start:20px}
@@ -2371,10 +2377,11 @@ function miniCardPreviewHTML(p, retailerName){
   const media = img ? "<img src='" + esc(img) + "' alt=''>" : "<span class='pcp-plate'>" + esc(ini) + "</span>";
   const verdict = String(p.verdict || p.summary || "").replace(/\s+/g, " ").trim();
   let buy = "";
-  if (chosen && retailerPriceJs(chosen) !== null){
+  if (chosen){
+    const pr = retailerPriceJs(chosen);
     buy = "<span class='pcp-buy'><span class='pcp-store'>" + PCARD_BAG + esc(chosen.storeName) + "</span>" +
-      "<span class='pcp-price'>" + esc(money0Js(chosen.price)) + "</span>" +
-      "<span class='pcp-view'>View at " + esc(chosen.storeName) + " &rarr;</span></span>";
+      (pr !== null ? "<span class='pcp-price'>" + esc(money0Js(chosen.price)) + "</span>" : "") +
+      "<span class='pcp-view'>Buy now from here</span></span>";
   }
   return "<span class='pcp-media'>" + media + "</span><span class='pcp-body'>" +
     (p.brand ? "<span class='pcp-brand'>" + esc(p.brand) + "</span>" : "") +
