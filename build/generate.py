@@ -1074,7 +1074,7 @@ def build_home(published, shown_articles, published_editorial=None):
     if published_editorial:
         rows = "".join(article_row(a) for a in published_editorial[:5])
         latest_articles = f"""<section class="block"><div class="wrap">
-<div class="section-head"><h2>Latest articles</h2></div>
+<div class="section-head"><h2>Latest articles</h2><a class="view-all" href="/articles/">All articles &rarr;</a></div>
 <div class="guide-list">{rows}</div>
 </div></section>"""
     # --- daily deals strip
@@ -1217,6 +1217,30 @@ def build_categories_index():
                "All NormanPicks buying-guide categories, with the honest state of each.",
                "/categories/", body,
                head_extra=f'<script type="application/ld+json">{il_ld}</script>'))
+
+
+def build_articles_index(shown_editorial):
+    """The /articles/ index: every shown ordinary article as a ruled
+    article row — the same listing style the category pages use."""
+    if shown_editorial:
+        listing = ('<div class="guide-list">'
+                   + "".join(article_row(a) for a in shown_editorial) + "</div>")
+    else:
+        listing = ('<div class="empty-state">' + icon("book-open", "ic ic-32") +
+                   '<strong>No articles published yet.</strong>'
+                   '<p>Our first articles are being written now. This page fills as '
+                   'articles are edited, checked and published.</p></div>')
+    has_draft = any(a["status"] != "published" for a in shown_editorial)
+    crumbs = '<a href="/">Home</a><span class="sep">/</span>Articles'
+    body = f"""{light_head(crumbs, "Articles",
+               "Explainers, buying advice and background reading from the NormanPicks team — the reading around the guides.")}
+<div class="wrap">
+<section class="block">{listing}</section>
+</div>"""
+    write("articles/index.html",
+          page(f"Articles | {S['siteName']}",
+               "NormanPicks articles: explainers, buying advice and background reading.",
+               "/articles/", body, draft=has_draft))
 
 
 def generated_comparison(a):
@@ -1798,7 +1822,8 @@ def build_article_page(a):
 <a class="share-btn" href="mailto:?subject={q_title}&amp;body={q_url}" aria-label="Share by email">{icon("mail")}</a>
 <button class="share-btn" onclick="window.print()" aria-label="Print this article">{icon("printer")}</button>
 </div>"""
-    crumbs = (f'<a href="/">Home</a><span class="sep">/</span>Articles'
+    crumbs = (f'<a href="/">Home</a><span class="sep">/</span>'
+              f'<a href="/articles/">Articles</a>'
               f'<span class="sep">/</span>'
               f'<a href="/categories/{esc(a["categorySlug"])}/">{esc(a["category"])}</a>')
     kw = ""
@@ -2303,7 +2328,7 @@ def build_go(affiliates):
 
 
 def build_sitemap(published_articles, published_editorial=None):
-    urls = ["/", "/categories/", "/deals/", "/brands/", "/supporters/"]
+    urls = ["/", "/categories/", "/articles/", "/deals/", "/brands/", "/supporters/"]
     urls += [f"/brands/{b['slug']}/" for b in DATA["brands"]]
     if DATA.get("authors"):
         urls.append("/team/")
@@ -2415,6 +2440,7 @@ def main():
 
     build_home(published, shown_articles, published_editorial)
     build_categories_index()
+    build_articles_index(shown_editorial)
     for c in DATA["categories"]:
         build_category(c, shown_articles, shown_editorial)
     for a in shown_articles:
