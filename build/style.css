@@ -159,6 +159,9 @@ h2[id],h3[id],section[id],article[id]{scroll-margin-top:calc(var(--finder-h) + 1
 .plate.ratio-16x10{aspect-ratio:16/10}
 .plate.ratio-16x9{aspect-ratio:16/9}
 .plate.ratio-4x3{aspect-ratio:4/3}
+/* featured empty-state plate: bounded icon, shallower panel */
+.plate.plate-empty{aspect-ratio:16/9}
+.plate.plate-empty .plate-ic{width:64px;height:64px;max-width:64px}
 .plate-caption{font-size:.78rem;color:var(--muted);text-align:center;margin-top:8px;font-family:var(--sans)}
 
 /* ---------- sections ---------- */
@@ -505,9 +508,18 @@ td.c,th.c{text-align:center}
   .cat-row .cr-state{display:none}
   .cat-row .cat-ic{width:36px;height:36px;flex-basis:36px;border-radius:10px}
   .deals-note{padding:22px}
-  .footer-cols{grid-template-columns:1fr 1fr;gap:20px}
-  .footer-main .wrap{padding-top:24px}
-  .footer-trust{gap:8px 18px;padding:12px 0;margin-top:16px}
+  .footer-cols{grid-template-columns:1fr 1fr;gap:14px 18px;padding:16px 0 0}
+  .footer-main .wrap{padding-top:18px}
+  .footer-brand .wordmark{font-size:1.55rem}
+  .footer-desc{font-size:.92rem;line-height:1.45;margin-top:8px}
+  .footer-trust{gap:6px 14px;padding:10px 0;margin-top:12px}
+  .ft-item{font-size:.78rem;gap:6px}
+  .ft-item .ic{width:15px;height:15px}
+  .ft-tail{display:none}
+  .footer-col h5{margin-bottom:6px}
+  .footer-col li{margin-bottom:3px;line-height:1.35}
+  .footer-col a{font-size:.86rem}
+  .footer-bottom{padding:10px 0 14px;margin-top:10px;font-size:.72rem}
   .article-head{padding-top:20px}
   .meta-bar{flex-direction:column;align-items:flex-start}
   table{min-width:480px}

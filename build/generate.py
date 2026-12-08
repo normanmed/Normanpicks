@@ -166,7 +166,7 @@ def initials(name):
     return str(name)[:2].upper()
 
 
-def plate(kind, label, sub="", icon_name=None, ratio="ratio-16x10"):
+def plate(kind, label, sub="", icon_name=None, ratio="ratio-16x10", cls=""):
     """Designed image slot in Wirecutter's image areas — rounded, no
     external photos, no fake product imagery."""
     if kind == "brand":
@@ -176,7 +176,8 @@ def plate(kind, label, sub="", icon_name=None, ratio="ratio-16x10"):
     else:
         inner = f'<span class="plate-brand">{esc(label)}<span>.</span></span>'
     chip = f'<span class="plate-chip">{esc(sub)}</span>' if sub else ""
-    return f'<div class="plate {ratio}" aria-hidden="true">{inner}{chip}</div>'
+    extra = f' {cls}' if cls else ""
+    return f'<div class="plate {ratio}{extra}" aria-hidden="true">{inner}{chip}</div>'
 
 
 # ---------------------------------------------------------------- markdown
@@ -297,8 +298,16 @@ function escHtml(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;');}
 function render(){
   var q=inp.value.trim().toLowerCase();
   if(q.length<2){box.hidden=true;box.innerHTML='';return;}
-  var hits=IDX.filter(function(e){return e.t.toLowerCase().indexOf(q)>-1;}).slice(0,8);
-  if(!hits.length){box.hidden=true;box.innerHTML='';return;}
+  var words=q.split(/\\s+/);
+  var hits=IDX.filter(function(e){
+    var h=(e.t+' '+(e.kw||'')).toLowerCase();
+    if(h.indexOf(q)>-1)return true;
+    return words.every(function(w){return h.indexOf(w)>-1;});
+  }).slice(0,8);
+  if(!hits.length){
+    box.innerHTML='<a class="fr-row" href="/categories/"><span class="fr-title">No matches — browse all categories</span><span class="fr-kind">Index</span></a>';
+    box.hidden=false;return;
+  }
   box.innerHTML=hits.map(function(e){return '<a class="fr-row" href="'+e.u+'"><span class="fr-title">'+escHtml(e.t)+'</span><span class="fr-kind">'+escHtml(e.k)+'</span></a>';}).join('');
   box.hidden=false;
 }
@@ -319,7 +328,8 @@ def build_search_index(shown_articles):
     idx = []
     by_id = {}
     for a in shown_articles:
-        idx.append({"t": a["title"], "u": f"/reviews/{a['slug']}/", "k": "Guide"})
+        idx.append({"t": a["title"], "u": f"/reviews/{a['slug']}/", "k": "Guide",
+                    "kw": a.get("category", "")})
         by_id[a["id"]] = a
     art_by_product = {}
     for a in shown_articles:
@@ -328,9 +338,11 @@ def build_search_index(shown_articles):
     for p in DATA["products"]:
         a = art_by_product.get(p["id"])
         if a:
-            idx.append({"t": p["name"], "u": f"/reviews/{a['slug']}/#pick-{p['id']}", "k": "Product"})
+            idx.append({"t": p["name"], "u": f"/reviews/{a['slug']}/#pick-{p['id']}",
+                        "k": "Product", "kw": p.get("brand", "")})
     for c in DATA["categories"]:
-        idx.append({"t": c["name"], "u": f"/categories/{c['slug']}/", "k": "Category"})
+        idx.append({"t": c["name"], "u": f"/categories/{c['slug']}/", "k": "Category",
+                    "kw": " ".join(c.get("subcategories", []))})
     idx.append({"t": "All Categories", "u": "/categories/", "k": "Index"})
     idx.append({"t": "Deals & Price Drops", "u": "/deals/", "k": "Deals"})
     idx.append({"t": "Brands We Cover", "u": "/brands/", "k": "Brands"})
@@ -374,7 +386,7 @@ def page(title, desc, path, body, draft=False, noindex=False):
 <form class="finder" id="finderForm" action="/categories/" method="get" role="search">
 {icon("search")}
 <input id="finderInput" type="search" name="q" autocomplete="off"
-  placeholder="Ask Norman — search guides, products and categories"
+  placeholder="Ask Norman — search guides and products"
   aria-label="Search guides, products and categories">
 <div class="finder-results" id="finderResults" hidden></div>
 </form>
@@ -385,12 +397,12 @@ def page(title, desc, path, body, draft=False, noindex=False):
 <div class="footer-main"><div class="wrap">
 <div class="footer-brand">
 <a class="wordmark" href="/">Norman<span>Picks</span></a>
-<p class="footer-desc">{esc(S['description'])}</p>
+<p class="footer-desc">NormanPicks is an independent, reader-supported buying guide — we research the published record, show our work, and never let a sponsor move a pick.</p>
 </div>
 <div class="footer-trust">
-<span class="ft-item">{icon("shield-check")}<span><b>Research-based &amp; independent</b> — every score states its basis</span></span>
-<span class="ft-item">{icon("book-open")}<span><b>No lab claims</b> — we never present research as hands-on measurement</span></span>
-<span class="ft-item">{icon("award")}<span><b>Reader supported</b> — support never influences a recommendation</span></span>
+<span class="ft-item">{icon("shield-check")}<span><b>Research-based &amp; independent</b><span class="ft-tail"> — every score states its basis</span></span></span>
+<span class="ft-item">{icon("book-open")}<span><b>No lab claims</b><span class="ft-tail"> — we never present research as hands-on measurement</span></span></span>
+<span class="ft-item">{icon("award")}<span><b>Reader supported</b><span class="ft-tail"> — support never influences a recommendation</span></span></span>
 </div>
 <div class="footer-cols">
 <div class="footer-col"><h5>Categories</h5><ul>
@@ -565,7 +577,7 @@ def cat_state_text(c):
         return f"{published_n} published {'guide' if published_n == 1 else 'guides'}"
     if PREVIEW and draft_n:
         return f"In research — {draft_n} draft {'guide' if draft_n == 1 else 'guides'} (preview)"
-    return "Guides in research"
+    return "In research"
 
 
 def build_home(published, shown_articles):
@@ -590,11 +602,11 @@ def build_home(published, shown_articles):
 </div></div></div></section>"""
     else:
         featured = f"""<section class="featured"><div class="wrap"><div class="featured-grid">
-{plate("icon", "", "First Guides In Research", icon_name="shield-check", ratio="ratio-4x3")}
+{plate("icon", "", "Featured Guide", icon_name="shield-check", ratio="ratio-4x3", cls="plate-empty")}
 <div class="featured-copy">
 <div class="meta-row"><span class="eyebrow"><b>Featured Guide</b><span class="dot">&bull;</span>In Research</span></div>
-<h2>Our first guides are being researched now.</h2>
-<p class="excerpt">Nothing is featured here until a guide is researched, cross-checked and ready. We would rather show you an empty shelf than a filled one we cannot stand behind.</p>
+<h2>Nothing featured yet.</h2>
+<p class="excerpt">This spot is earned, not filled — it stays empty until a finished guide deserves it.</p>
 <div class="byline-strip"><div class="who"><b>{esc(S['siteName'])} Research Team</b><span>Published Record First, Always</span></div>
 <a class="btn" href="/how-we-review/">How we review</a></div>
 </div></div></div></section>"""
@@ -685,7 +697,7 @@ def build_category(c, shown_articles):
                    + "".join(guide_card(a) for a in arts) + "</div>")
     else:
         listing = ('<div class="empty-state">' + icon(c.get("iconName", "book-open"), "ic ic-32") +
-                   '<strong>Guides in research.</strong>'
+                   '<strong>Nothing published here yet.</strong>'
                    '<p>No guides have been published in this category yet. The first guides here are '
                    'being researched now — on official specifications, manufacturer data and verified '
                    'owner feedback, the way every NormanPicks guide is made. This page fills as guides '
