@@ -10,6 +10,17 @@
      GET  /reactions?slug=<slug>
      POST /subscribe  {email, company_website?}
      POST /contact    {name, email, subject, body, company_website?}
+     POST /amazon     {url|asin, accessKey, secretKey, partnerTag,
+                      marketplace?} — dashboard PA-API import: signed
+                      Amazon Product Advertising API 5.0 GetItems call.
+                      Credentials arrive per-request from the dashboard
+                      and are NEVER stored or logged by this Worker.
+     POST /resolve    {url} — dashboard "Import from link": follows the
+                      redirects and identifies the product. Amazon pages
+                      are walled to automated fetches, so for Amazon only
+                      the final URL is read (ASIN + title from the URL
+                      slug — the page HTML is never parsed). Non-Amazon
+                      pages get a best-effort OG-metadata read.
    Legacy tolerance: POST / with {type:"comment"|"reaction", articleSlug,
    ...} routes to the same handlers (older cached pages).
 
@@ -171,6 +182,205 @@ async function handleContact(req, env, body) {
   return json(req, { ok: true });
 }
 
+/* ---------------- link resolver (dashboard product import) ----------------
+   Follows a pasted product link (short links included) to its final URL.
+   Amazon blocks automated page reads, so an Amazon result is derived
+   from the final URL alone: the ASIN and the readable slug title.
+   Anything else gets a light OG-metadata read of the final page. */
+
+const KNOWN_STORES = { "bestbuy.com": "Best Buy", "walmart.com": "Walmart", "target.com": "Target" };
+function isAmazonHost(host) { return /(^|\.)amazon\.[a-z.]{2,}$/i.test(host || ""); }
+function decodeEntities(s) {
+  return String(s || "")
+    .replace(/&amp;/g, "&").replace(/&quot;/g, '"').replace(/&#0?39;|&apos;/g, "'")
+    .replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&#(\d+);/g, (m, n) => String.fromCharCode(parseInt(n, 10)));
+}
+function metaContent(html, key) {
+  const esc = key.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const pats = [
+    new RegExp("<meta[^>]+(?:property|name)=[\"']" + esc + "[\"'][^>]*content=[\"']([^\"']*)[\"']", "i"),
+    new RegExp("<meta[^>]+content=[\"']([^\"']*)[\"'][^>]*(?:property|name)=[\"']" + esc + "[\"']", "i"),
+  ];
+  for (const p of pats) { const m = html.match(p); if (m) return decodeEntities(m[1]).trim(); }
+  return "";
+}
+function amazonAsin(pathname) {
+  const m = String(pathname || "").match(/\/(?:dp|gp\/product)\/([A-Z0-9]{10})(?:[/?]|$)/i);
+  return m ? m[1].toUpperCase() : "";
+}
+function amazonSlugTitle(pathname) {
+  const segs = String(pathname || "").split("/").filter(s => s !== "");
+  let idx = segs.findIndex(s => s.toLowerCase() === "dp");
+  if (idx < 0) {
+    const g = segs.findIndex((s, i) => s.toLowerCase() === "gp" && (segs[i + 1] || "").toLowerCase() === "product");
+    idx = g < 0 ? -1 : g;
+  }
+  if (idx <= 0) return "";
+  let slug = segs[idx - 1] || "";
+  try { slug = decodeURIComponent(slug); } catch (e) { /* keep raw */ }
+  return slug.replace(/[-_]+/g, " ").replace(/\s+/g, " ").trim().slice(0, 200);
+}
+async function handleResolve(req, env, body) {
+  const raw = clean(body && body.url, 2000);
+  let u = null;
+  try { u = new URL(raw); } catch (e) { /* handled below */ }
+  if (!u || (u.protocol !== "http:" && u.protocol !== "https:")) return fail(req, "bad_url");
+  let finalUrl = "";
+  try {
+    const res = await fetch(u.toString(), {
+      redirect: "follow",
+      headers: { "User-Agent": "Mozilla/5.0 (compatible; NormanPicks link resolver)", "Accept": "text/html,application/xhtml+xml" },
+    });
+    finalUrl = res.url || u.toString();
+    let fu = null;
+    try { fu = new URL(finalUrl); } catch (e) { /* handled below */ }
+    if (!fu) return json(req, { ok: false, error: "resolve_failed", finalUrl: finalUrl });
+    if (isAmazonHost(fu.hostname)) {
+      /* Never parse the (walled) Amazon page — URL data only. */
+      try { if (res.body) res.body.cancel(); } catch (e) { /* ignore */ }
+      return json(req, {
+        ok: true, finalUrl: finalUrl, store: "Amazon",
+        asin: amazonAsin(fu.pathname), title: amazonSlugTitle(fu.pathname),
+      });
+    }
+    let html = "";
+    try { html = (await res.text()).slice(0, 200000); } catch (e) { html = ""; }
+    const host = fu.hostname.replace(/^www\./i, "").toLowerCase();
+    return json(req, {
+      ok: true, finalUrl: finalUrl,
+      store: KNOWN_STORES[host] || host,
+      title: metaContent(html, "og:title") || metaContent(html, "twitter:title"),
+      image: metaContent(html, "og:image"),
+    });
+  } catch (e) {
+    return json(req, { ok: false, error: "resolve_failed", finalUrl: finalUrl });
+  }
+}
+
+/* ---------------- Amazon PA-API 5.0 (dashboard import, full details) ----
+   The only legitimate full-extraction route for Amazon: the owner's own
+   Product Advertising API credentials, sent per-request by the
+   dashboard, used to sign ONE GetItems call, then forgotten. Signing is
+   AWS Signature Version 4 over WebCrypto — zero dependencies. */
+
+const PAAPI_RESOURCES = [
+  "ItemInfo.Title", "ItemInfo.ByLineInfo", "ItemInfo.Features",
+  "ItemInfo.ProductInfo", "Images.Primary.Large", "Offers.Listings.Price",
+];
+async function sha256Hex(str) {
+  const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(str));
+  return Array.from(new Uint8Array(buf), b => b.toString(16).padStart(2, "0")).join("");
+}
+async function hmacBytes(keyBytes, msg) {
+  const key = await crypto.subtle.importKey("raw", keyBytes, { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+  const sig = await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(msg));
+  return new Uint8Array(sig);
+}
+function bytesToHex(bytes) {
+  return Array.from(bytes, b => b.toString(16).padStart(2, "0")).join("");
+}
+async function paapiSign(secretKey, region, service, amzDate, dateStamp, canonicalRequest) {
+  const scope = dateStamp + "/" + region + "/" + service + "/aws4_request";
+  const stringToSign = "AWS4-HMAC-SHA256\n" + amzDate + "\n" + scope + "\n" + (await sha256Hex(canonicalRequest));
+  let k = await hmacBytes(new TextEncoder().encode("AWS4" + secretKey), dateStamp);
+  k = await hmacBytes(k, region);
+  k = await hmacBytes(k, service);
+  k = await hmacBytes(k, "aws4_request");
+  return { scope: scope, signature: bytesToHex(await hmacBytes(k, stringToSign)) };
+}
+async function handleAmazon(req, env, body) {
+  const accessKey = clean(body && body.accessKey, 128);
+  const secretKey = String((body && body.secretKey) || "").trim().slice(0, 256);
+  const partnerTag = clean(body && body.partnerTag, 64);
+  const marketplace = clean(body && body.marketplace, 60) || "www.amazon.com";
+  if (!accessKey || !secretKey || !partnerTag) return fail(req, "paapi_credentials_required");
+  /* ASIN: direct field, else from the URL (path first, redirect-follow
+     for short links — the same URL-only reading as /resolve). */
+  let asin = clean(body && body.asin, 10).toUpperCase();
+  if (!asin && body && body.url) {
+    const raw = clean(body.url, 2000);
+    let u = null;
+    try { u = new URL(raw); } catch (e) { /* handled below */ }
+    if (!u || (u.protocol !== "http:" && u.protocol !== "https:")) return fail(req, "bad_url");
+    asin = amazonAsin(u.pathname);
+    if (!asin) {
+      try {
+        const res = await fetch(u.toString(), {
+          redirect: "follow",
+          headers: { "User-Agent": "Mozilla/5.0 (compatible; NormanPicks link resolver)", "Accept": "text/html,application/xhtml+xml" },
+        });
+        try { if (res.body) res.body.cancel(); } catch (e) { /* ignore */ }
+        asin = amazonAsin(new URL(res.url || "").pathname);
+      } catch (e) {
+        return json(req, { ok: false, error: "resolve_failed" });
+      }
+    }
+  }
+  if (!/^[A-Z0-9]{10}$/.test(asin)) return fail(req, "asin_not_found");
+
+  const host = marketplace.replace(/^www\./i, "webservices.");
+  const region = "us-east-1";
+  const service = "ProductAdvertisingAPI";
+  const target = "com.amazon.paapi5.v1.ProductAdvertisingAPIv1.GetItems";
+  const payload = JSON.stringify({
+    ItemIds: [asin],
+    ItemIdType: "ASIN",
+    Marketplace: marketplace,
+    PartnerTag: partnerTag,
+    PartnerType: "Associates",
+    Resources: PAAPI_RESOURCES,
+  });
+  const now = new Date();
+  const amzDate = now.toISOString().replace(/[:-]|\.\d{3}/g, "");
+  const dateStamp = amzDate.slice(0, 8);
+  const headers = {
+    "content-type": "application/json; charset=utf-8",
+    "host": host,
+    "x-amz-date": amzDate,
+    "x-amz-target": target,
+  };
+  const signedHeaders = Object.keys(headers).sort().join(";");
+  const canonicalHeaders = Object.keys(headers).sort().map(k => k + ":" + headers[k] + "\n").join("");
+  const canonicalRequest = "POST\n/paapi5/getitems\n\n" + canonicalHeaders + "\n" + signedHeaders + "\n" + (await sha256Hex(payload));
+  const signed = await paapiSign(secretKey, region, service, amzDate, dateStamp, canonicalRequest);
+  const authorization = "AWS4-HMAC-SHA256 Credential=" + accessKey + "/" + signed.scope +
+    ", SignedHeaders=" + signedHeaders + ", Signature=" + signed.signature;
+
+  let data = null;
+  try {
+    const res = await fetch("https://" + host + "/paapi5/getitems", {
+      method: "POST",
+      headers: Object.assign({}, headers, { "Authorization": authorization }),
+      body: payload,
+    });
+    try { data = await res.json(); } catch (e) { data = null; }
+    if (!data) return json(req, { ok: false, error: "paapi_http_" + res.status });
+  } catch (e) {
+    return json(req, { ok: false, error: "paapi_request_failed" });
+  }
+  const errs = (data.Errors || []).filter(Boolean);
+  if (errs.length) {
+    const e0 = errs[0] || {};
+    return json(req, { ok: false, error: String(e0.Code || "PAAPIError") + ": " + String(e0.Message || "") });
+  }
+  const item = data.ItemsResult && data.ItemsResult.Items && data.ItemsResult.Items[0];
+  if (!item) return json(req, { ok: false, error: "paapi_item_not_found" });
+  const info = item.ItemInfo || {};
+  const byline = info.ByLineInfo || {};
+  const listing = item.Offers && item.Offers.Listings && item.Offers.Listings[0];
+  const price = listing && listing.Price ? listing.Price : null;
+  return json(req, {
+    ok: true,
+    asin: item.ASIN || asin,
+    title: (info.Title && info.Title.DisplayValue) || "",
+    brand: (byline.Brand && byline.Brand.DisplayValue) || (byline.Manufacturer && byline.Manufacturer.DisplayValue) || "",
+    features: (info.Features && Array.isArray(info.Features.DisplayValues)) ? info.Features.DisplayValues.slice(0, 12) : [],
+    image: (item.Images && item.Images.Primary && item.Images.Primary.Large && item.Images.Primary.Large.URL) || "",
+    price: price && typeof price.Amount === "number" ? price.Amount : null,
+    currency: (price && price.Currency) || "",
+  });
+}
+
 /* ---------------- admin handlers ---------------- */
 
 function adminOk(req, env) {
@@ -280,6 +490,8 @@ export default {
         if (path === "/react") return await handleReact(req, env, body);
         if (path === "/subscribe") return await handleSubscribe(req, env, body);
         if (path === "/contact") return await handleContact(req, env, body);
+        if (path === "/resolve") return await handleResolve(req, env, body);
+        if (path === "/amazon") return await handleAmazon(req, env, body);
         if (path === "/") {
           /* legacy single-endpoint style used by older cached pages */
           if (body.type === "comment") return await handleComment(req, env, body);
