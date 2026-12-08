@@ -24,6 +24,13 @@
   --plate-1:#F1F1ED;
   --plate-2:#E9E9E4;
   --chip-bg:#FFFFFF;
+  /* Button tokens: theme-STABLE pairs. A pill's background must never be a
+     token that flips with the theme (--ink, --accent) while its text stays
+     #fff — that pairing inverts to white-on-white in dark mode. */
+  --btn-bg:#16181D;
+  --btn-fg:#FFFFFF;
+  --btn-accent-bg:#B02A21;
+  --btn-accent-hover:#8C1D16;
   --radius:16px;
   --finder-h:96px;
   --serif:Georgia,"Times New Roman",Times,serif;
@@ -50,6 +57,9 @@
   --plate-1:#24262A;
   --plate-2:#1E2023;
   --chip-bg:#26282D;
+  /* dark pills stay dark (near-black grey) with white text in dark mode too;
+     --btn-accent-* intentionally NOT overridden: brand crimson in both themes */
+  --btn-bg:#2E3138;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -83,12 +93,12 @@ h2[id],h3[id],section[id],article[id]{scroll-margin-top:calc(var(--finder-h) + 1
 .ic-32{width:32px;height:32px}
 
 /* ---------- buttons ---------- */
-.btn{display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:#fff;
-  font-weight:700;font-size:.92rem;padding:11px 20px;border:1px solid var(--ink);
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--btn-bg);color:var(--btn-fg);
+  font-weight:700;font-size:.92rem;padding:11px 20px;border:1px solid var(--btn-bg);
   border-radius:999px;cursor:pointer;font-family:var(--sans)}
-.btn:hover{background:#000;color:#fff;text-decoration:none}
-.btn.accent{background:var(--accent);border-color:var(--accent)}
-.btn.accent:hover{background:var(--accent-dark);color:#fff}
+.btn:hover{background:#000;border-color:#000;color:#fff;text-decoration:none}
+.btn.accent{background:var(--btn-accent-bg);border-color:var(--btn-accent-bg);color:#fff}
+.btn.accent:hover{background:var(--btn-accent-hover);border-color:var(--btn-accent-hover);color:#fff}
 .btn.ghost{background:var(--surface);color:var(--ink);border-color:var(--ink)}
 .btn.ghost:hover{background:var(--fill);color:var(--ink)}
 .btn.small{padding:8px 15px;font-size:.85rem}
@@ -137,7 +147,7 @@ h2[id],h3[id],section[id],article[id]{scroll-margin-top:calc(var(--finder-h) + 1
 .disclosure-line a{color:var(--muted);text-decoration:underline}
 
 /* draft banner */
-.draft-banner{background:var(--accent-dark);color:#fff;text-align:center;font-weight:700;
+.draft-banner{background:var(--btn-accent-hover);color:#fff;text-align:center;font-weight:700;
   padding:9px 16px;font-size:.85rem;letter-spacing:.04em}
 
 /* ---------- hero ---------- */
@@ -422,7 +432,7 @@ td.c,th.c{text-align:center}
 
 /* sidebar widgets */
 .side-widget{border:1px solid var(--line);border-radius:var(--radius);margin-bottom:20px;
-  background:#fff;padding:18px}
+  background:var(--surface);padding:18px}
 .side-widget.fill{background:var(--fill-2)}
 .side-widget h3{margin:0 0 10px;font-size:1rem;font-weight:800;display:flex;gap:8px;align-items:center}
 .side-widget h3 .ic{color:var(--accent);width:19px;height:19px}
