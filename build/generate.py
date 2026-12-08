@@ -507,6 +507,14 @@ def main():
     with open(os.path.join(OUT, "style.css"), "w", encoding="utf-8") as f:
         f.write(css)
 
+    # Admin dashboard (single self-contained page, copied through verbatim).
+    # It carries its own noindex meta and is never added to the sitemap.
+    dash_src = os.path.join(ROOT, "build", "dashboard.html")
+    if os.path.isfile(dash_src):
+        with open(dash_src, encoding="utf-8") as f:
+            dash = f.read()
+        write("uramon/index.html", dash)
+
     published = [a for a in DATA["articles"] if a["status"] == "published"]
     shown_articles = [a for a in DATA["articles"] if visible(a)]
     shown_deals = [d for d in DATA["deals"] if visible(d)]

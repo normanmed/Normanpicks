@@ -13,6 +13,9 @@ data.json          Single source of truth: settings, categories, brands,
                    products, articles, deals, affiliates, supporters, pages.
 build/generate.py  Python stdlib-only static generator.
 build/style.css    The whole design. No external assets, no CDN, no trackers.
+build/dashboard.html  The Phase 2 admin dashboard (single self-contained
+                   page). The generator copies it verbatim to
+                   uramon/index.html in both builds.
 deploy/            Default build output (generated, git-ignored).
 deploy-preview/    Preview build output (generated, git-ignored).
 ```
@@ -29,6 +32,12 @@ PREVIEW=1 python3 build/generate.py    # -> deploy-preview/  (drafts too)
 - The **preview build** also renders draft articles and deals. Every draft page carries a visible red "DRAFT — NOT PUBLISHED" banner, and preview pages are `noindex`.
 - `sitemap.xml` only ever lists published and structural URLs — never drafts, in either build.
 - Affiliate redirect pages under `/go/<slug>/` are generated from the `affiliates` registry in `data.json` (active entries only). The registry starts empty, so no `/go/` pages exist yet.
+
+## Dashboard (Phase 2)
+
+- **Where:** the dashboard is a single self-contained page, `build/dashboard.html`, copied by the generator to **`/uramon/`** in both builds (`deploy/uramon/index.html`, `deploy-preview/uramon/index.html`). It carries a `noindex` meta and never appears in the sitemap. It is a separate, standalone dashboard for this site only — adapted from ShinobuTech's `/uramon/` admin code, not linked to it.
+- **Token model:** sign-in is the owner's GitHub **fine-grained personal access token**, scoped to **this repository only** with **Contents: Read and write**. The token is stored only in the browser's local storage and is sent only to `api.github.com`. There are no keys or credentials in the code. The dashboard loads `data.json` through the GitHub Contents API, edits it in memory (unknown fields are preserved verbatim), and saves it back as a commit with a descriptive message; a changed file on GitHub (SHA conflict) produces a clear reload warning instead of overwriting.
+- **Sections:** Overview (real counts + site-health checks), Articles (full review editor: status with banner, picks with pick types, per-pick verdict / pros / cons / research scores with basis, table of contents, Markdown body with section templates), Products (prices, editorial rating, image URL, last price check, specs, scores, retailers), Deals, Categories (incl. `iconName` and subcategories), Brands, Affiliate & CPA Registry (drives `/go/<slug>/`; active entries only), Supporters (drives the public supporter wall), Comments (moderation queue over a `comments` array in `data.json` — approve/reject and verified-supporter marking; live submissions arrive with the Phase 3 Worker), Pages (the 8 policy/support pages), Settings (site identity, Ko-fi URL, Amazon tag, VPN protection mode), Backup (export `data.json`; restore with an automatic pre-restore snapshot kept in the browser), Activity log (local to the browser).
 
 ## Content rules (non-negotiable)
 
@@ -50,6 +59,6 @@ Clean editorial layout in the Wirecutter manner: white `#FFFFFF`, ink `#16181D`,
 ## Phase plan
 
 1. **Phase 1 — skeleton + generator + pages** (this build), sample content as cleaned drafts.
-2. **Phase 2 — dashboard**: a standalone admin adapted from ShinobuTech's dashboard code, saving to this repo's `data.json` via the GitHub Contents API.
+2. **Phase 2 — dashboard** (built): a standalone admin at `/uramon/`, adapted from ShinobuTech's dashboard code, saving to this repo's `data.json` via the GitHub Contents API. See the Dashboard section above.
 3. **Phase 3 — live systems**: internal pre-moderated comments (ShinobuTech model), newsletter collection, and the VPN/proxy click-protection layer on `/go/` links (free Cloudflare layers only; click protection by default, full-block mode switchable from the dashboard).
 4. **Phase 4 — deploy + real content**: Cloudflare Pages project, live verification, then the first real researched guides — each approved by the owner before publication.

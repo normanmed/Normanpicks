@@ -1,0 +1,1054 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>NormanPicks Dashboard</title>
+<style>
+:root{
+  --ink:#16181D; --green:#0E7A4F; --green-dark:#0A5C3C; --amber:#D97706;
+  --bg:#FFFFFF; --soft:#F4F5F3; --line:#E3E5E1; --muted:#5C625C;
+  --red:#B3261E; --red-bg:#FDECEA; --amber-bg:#FEF3C7; --blue-bg:#E3EDFB;
+  --green-bg:#E2F2E9; --radius:10px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,"Helvetica Neue",Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.5}
+a{color:var(--green)}
+button{font:inherit;cursor:pointer}
+input,select,textarea{font:inherit;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px 10px;width:100%}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--green);outline-offset:0;border-color:var(--green)}
+textarea{min-height:90px;resize:vertical}
+textarea.md{min-height:340px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;line-height:1.55}
+label.flabel{display:block;font-weight:600;font-size:13px;margin:14px 0 5px}
+.hint{font-size:12.5px;color:var(--muted);margin-top:4px}
+.btn{display:inline-block;background:var(--green);color:#fff;border:1px solid var(--green);border-radius:8px;padding:8px 16px;font-weight:600;text-decoration:none}
+.btn:hover{background:var(--green-dark)}
+.btn.ghost{background:#fff;color:var(--ink);border-color:var(--line)}
+.btn.ghost:hover{border-color:var(--ink)}
+.btn.danger{background:#fff;color:var(--red);border-color:var(--red)}
+.btn.danger:hover{background:var(--red-bg)}
+.btn.small{padding:4px 10px;font-size:13px;border-radius:7px}
+.btn:disabled{opacity:.5;cursor:default}
+/* connect screen */
+#connectScreen{max-width:560px;margin:8vh auto;padding:0 20px}
+#connectScreen .card{border:1px solid var(--line);border-radius:14px;padding:28px;background:#fff}
+#connectScreen h1{font-size:26px;margin:0 0 4px}
+#connectScreen .tag{color:var(--green);font-weight:700;margin:0 0 18px}
+#connectScreen ul{margin:10px 0;padding-left:20px;color:var(--muted);font-size:14px}
+.err{background:var(--red-bg);color:var(--red);border:1px solid var(--red);border-radius:8px;padding:10px 12px;margin-top:14px;display:none}
+/* app layout */
+#app{display:none;min-height:100vh}
+.layout{display:flex;min-height:100vh}
+aside{width:232px;flex:0 0 232px;border-right:1px solid var(--line);background:var(--soft);padding:18px 12px;position:sticky;top:0;height:100vh;overflow:auto}
+aside .brand{font-weight:800;font-size:19px;padding:2px 10px}
+aside .brand span{color:var(--green)}
+aside .sub{font-size:12px;color:var(--muted);padding:0 10px 12px}
+nav button{display:flex;justify-content:space-between;align-items:center;width:100%;text-align:left;background:none;border:none;padding:8px 10px;border-radius:8px;font-size:14.5px;color:var(--ink)}
+nav button:hover{background:#E9EBE7}
+nav button.active{background:var(--green);color:#fff;font-weight:700}
+nav button .cnt{background:var(--ink);color:#fff;border-radius:20px;font-size:11.5px;padding:0 7px}
+nav button.active .cnt{background:#fff;color:var(--green)}
+aside .foot{margin-top:22px;padding:0 10px;font-size:12.5px;color:var(--muted)}
+main{flex:1;min-width:0;padding:22px 28px 60px;max-width:1060px}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.topbar h2{margin:0;font-size:23px}
+.topbar .actions{display:flex;gap:8px;align-items:center}
+#dirtyDot{font-size:12.5px;color:var(--muted)}
+h3.sec{margin:26px 0 10px;font-size:17px}
+/* cards, tables, pills */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;margin:14px 0}
+.stat{border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;background:#fff}
+.stat .n{font-size:27px;font-weight:800;line-height:1.1}
+.stat .l{font-size:13px;color:var(--muted)}
+.checks{border:1px solid var(--line);border-radius:var(--radius);padding:6px 16px;background:#fff}
+.checks li{margin:9px 0}
+.checks .warn{color:var(--amber);font-weight:700}
+.checks .bad{color:var(--red);font-weight:700}
+.checks .ok{color:var(--green);font-weight:700}
+table.list{width:100%;border-collapse:collapse;margin-top:10px}
+table.list th,table.list td{border-bottom:1px solid var(--line);padding:9px 8px;text-align:left;vertical-align:top;font-size:14px}
+table.list th{font-size:12.5px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.pill{display:inline-block;border-radius:20px;padding:1px 9px;font-size:12px;font-weight:700}
+.pill.draft{background:var(--amber-bg);color:#7C4A03}
+.pill.scheduled{background:var(--blue-bg);color:#1D4E9E}
+.pill.published,.pill.active{background:var(--green-bg);color:var(--green-dark)}
+.pill.paused,.pill.rejected{background:var(--red-bg);color:var(--red)}
+.pill.pending{background:var(--amber-bg);color:#7C4A03}
+.pill.approved{background:var(--green-bg);color:var(--green-dark)}
+.rowbtns{white-space:nowrap}
+.rowbtns .btn{margin-left:5px}
+/* editor */
+.banner{border-radius:var(--radius);padding:13px 16px;font-weight:800;font-size:16px;margin:14px 0;border:1.5px solid}
+.banner.draft{background:var(--amber-bg);border-color:var(--amber);color:#7C4A03}
+.banner.scheduled{background:var(--blue-bg);border-color:#1D4E9E;color:#1D4E9E}
+.banner.published{background:var(--green-bg);border-color:var(--green);color:var(--green-dark)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0 14px}
+@media(max-width:760px){.grid2,.grid3{grid-template-columns:1fr}.layout{flex-direction:column}aside{width:100%;flex:none;height:auto;position:static}}
+.sublist{border:1px solid var(--line);border-radius:var(--radius);padding:10px 12px;margin-top:6px;background:var(--soft)}
+.sublist .row{display:flex;gap:8px;margin-bottom:8px;align-items:flex-start}
+.sublist .row input,.sublist .row select,.sublist .row textarea{flex:1}
+.sublist .row textarea{min-height:44px}
+.sublist .x{flex:0 0 auto}
+details.pick{border:1px solid var(--line);border-radius:var(--radius);padding:10px 14px;margin:10px 0;background:#fff}
+details.pick summary{cursor:pointer;font-weight:700}
+.checkline{display:flex;gap:8px;align-items:center;margin-top:12px}
+.checkline input{width:auto}
+.radio-line{display:flex;gap:16px;margin-top:6px}
+.radio-line label{display:flex;gap:6px;align-items:center;font-weight:400}
+.radio-line input{width:auto}
+.savebar{display:flex;gap:10px;align-items:center;margin:22px 0 4px;padding-top:16px;border-top:1px solid var(--line);flex-wrap:wrap}
+#conflictBar{display:none;background:var(--red-bg);border:1.5px solid var(--red);color:var(--red);border-radius:var(--radius);padding:12px 16px;font-weight:600;margin-bottom:14px}
+#conflictBar .btn{margin-left:10px}
+.comment{border:1px solid var(--line);border-radius:var(--radius);padding:12px 16px;margin:10px 0;background:#fff}
+.comment .meta{font-size:12.5px;color:var(--muted)}
+.comment .body{white-space:pre-wrap;margin:6px 0}
+.badge-verified{display:inline-block;background:var(--green);color:#fff;border-radius:20px;font-size:11.5px;font-weight:700;padding:1px 8px;margin-left:6px}
+.tabs{display:flex;gap:8px;margin:12px 0;flex-wrap:wrap}
+.tabs button{background:#fff;border:1px solid var(--line);border-radius:20px;padding:5px 14px}
+.tabs button.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+#toasts{position:fixed;right:16px;bottom:16px;z-index:99;display:flex;flex-direction:column;gap:8px}
+.toast{background:var(--ink);color:#fff;border-radius:9px;padding:11px 16px;font-size:14px;max-width:360px;box-shadow:0 4px 18px rgba(0,0,0,.25)}
+.toast.ok{background:var(--green)}
+.toast.err{background:var(--red)}
+.loglist{font-size:13.5px}
+.loglist li{margin:6px 0;border-bottom:1px solid var(--line);padding-bottom:6px}
+.loglist .ts{color:var(--muted);font-size:12.5px}
+.empty-note{border:1px dashed var(--line);border-radius:var(--radius);padding:16px;color:var(--muted);margin:12px 0;background:var(--soft)}
+</style>
+</head>
+<body>
+
+<div id="connectScreen">
+  <div class="card">
+    <h1>NormanPicks</h1>
+    <p class="tag">Dashboard — owner sign-in</p>
+    <p>This dashboard edits the site's single source of truth, <strong>data.json</strong>, in the
+    <strong>normanmed/NormanPicks</strong> GitHub repository. It connects with a GitHub
+    <strong>fine-grained personal access token</strong>.</p>
+    <ul>
+      <li>Create the token at GitHub &rarr; Settings &rarr; Developer settings &rarr; Personal access tokens &rarr; Fine-grained tokens.</li>
+      <li>Repository access: <strong>Only select repositories &rarr; NormanPicks</strong> (this repo only).</li>
+      <li>Repository permission: <strong>Contents &rarr; Read and write</strong>. Nothing else.</li>
+      <li>The token is stored only in this browser's local storage and is sent only to GitHub's API. It is never written into the site or the repository.</li>
+    </ul>
+    <label class="flabel" for="tokenInput">GitHub fine-grained token</label>
+    <input type="password" id="tokenInput" autocomplete="off" placeholder="Paste your token">
+    <div style="margin-top:16px"><button class="btn" id="connectBtn">Connect</button></div>
+    <div class="err" id="connectErr"></div>
+  </div>
+</div>
+
+<div id="app">
+  <div class="layout">
+    <aside>
+      <div class="brand">Norman<span>Picks</span></div>
+      <div class="sub">Dashboard &middot; data.json</div>
+      <nav id="sideNav"></nav>
+      <div class="foot">
+        <p>Repo: normanmed/NormanPicks<br>Branch: main &middot; File: data.json</p>
+        <p><button class="btn ghost small" id="disconnectBtn">Disconnect (forget token)</button></p>
+      </div>
+    </aside>
+    <main>
+      <div id="conflictBar"></div>
+      <div id="view"></div>
+    </main>
+  </div>
+</div>
+
+<div id="toasts"></div>
+
+<script>
+"use strict";
+/* =====================================================================
+   NormanPicks dashboard — single-file admin for data.json.
+   Model adapted from ShinobuTech's /uramon/ dashboard: the owner's
+   fine-grained GitHub token lives ONLY in this browser's localStorage
+   and is sent ONLY to api.github.com. No keys in code, no analytics,
+   no external assets.
+   ===================================================================== */
+const REPO = "normanmed/NormanPicks";
+const BRANCH = "main";
+const API = "https://api.github.com";
+const DATA_PATH = "data.json";
+const LS_TOKEN = "np_admin_token";
+const LS_LOG = "np_admin_log";
+const LS_SNAP = "np_admin_snapshot";
+
+let token = "";
+let DATA = null;
+let dataSha = "";
+let view = "overview";
+let dirty = false;
+
+const $ = (s, r) => (r || document).querySelector(s);
+const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+function esc(x){ return String(x == null ? "" : x).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+function slugify(t){ return String(t || "").toLowerCase().trim().replace(/[^a-z0-9\s-]/g, "").replace(/[\s_]+/g, "-").replace(/-+/g, "-").replace(/^-|-$/g, "") || "item"; }
+function b64enc(str){ const b = new TextEncoder().encode(str); let s = ""; b.forEach(x => { s += String.fromCharCode(x); }); return btoa(s); }
+function b64dec(b64){ const bin = atob(String(b64).replace(/\s/g, "")); const b = Uint8Array.from(bin, c => c.charCodeAt(0)); return new TextDecoder().decode(b); }
+function today(){ const d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
+function num(v, dflt){ const n = parseFloat(v); return isNaN(n) ? (dflt || 0) : n; }
+function byId(arr, id){ return (arr || []).find(x => x.id === id); }
+
+function toast(msg, kind){
+  const t = document.createElement("div");
+  t.className = "toast" + (kind ? " " + kind : "");
+  t.textContent = msg;
+  $("#toasts").appendChild(t);
+  setTimeout(() => t.remove(), 5200);
+}
+function logAction(action){
+  let log = [];
+  try { log = JSON.parse(localStorage.getItem(LS_LOG) || "[]"); } catch (e) { log = []; }
+  log.unshift({ ts: new Date().toISOString(), action: action });
+  try { localStorage.setItem(LS_LOG, JSON.stringify(log.slice(0, 200))); } catch (e) {}
+}
+function setDirty(d){
+  dirty = d;
+  const el = $("#dirtyDot");
+  if (el) el.textContent = d ? "Unsaved changes in this editor — press Save to commit to GitHub." : "All changes saved to GitHub.";
+}
+function markDirty(){ setDirty(true); }
+
+/* ---------------- GitHub Contents API ---------------- */
+async function gh(path, opts){
+  opts = opts || {};
+  const r = await fetch(API + path, Object.assign({}, opts, { headers: Object.assign({ "Authorization": "Bearer " + token, "Accept": "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28" }, opts.headers || {}) }));
+  let body = null; try { body = await r.json(); } catch (e) {}
+  if (!r.ok){ const err = new Error((body && body.message) || ("HTTP " + r.status)); err.status = r.status; throw err; }
+  return body;
+}
+async function loadData(){
+  const f = await gh("/repos/" + REPO + "/contents/" + DATA_PATH + "?ref=" + BRANCH);
+  dataSha = f.sha;
+  DATA = JSON.parse(b64dec(f.content));
+  /* Ensure the collections this dashboard manages exist in memory.
+     Unknown top-level fields are left untouched and are written back
+     verbatim on save, so the round-trip preserves the whole file. */
+  DATA.settings = DATA.settings || {};
+  DATA.settings.vpnProtection = DATA.settings.vpnProtection || { enabled: false, mode: "clicks" };
+  ["categories", "brands", "products", "articles", "deals", "affiliates", "supporters", "comments"].forEach(k => { if (!Array.isArray(DATA[k])) DATA[k] = []; });
+  DATA.pages = DATA.pages || {};
+  /* Note: if data.json had no "comments" key, it now exists in memory and
+     will be created (empty) in the file on the first save. */
+}
+async function commitData(message){
+  const payload = { message: message, branch: BRANCH, sha: dataSha, content: b64enc(JSON.stringify(DATA, null, 2)) };
+  try {
+    const r = await gh("/repos/" + REPO + "/contents/" + DATA_PATH, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
+    dataSha = r.content.sha;
+    setDirty(false);
+    hideConflict();
+    logAction("Saved: " + message);
+    toast("Saved to GitHub: " + message, "ok");
+    return true;
+  } catch (e) {
+    if (e.status === 409 || e.status === 422) { showConflict(); }
+    else { toast("Save failed: " + e.message, "err"); }
+    return false;
+  }
+}
+function showConflict(){
+  const bar = $("#conflictBar");
+  bar.style.display = "block";
+  bar.innerHTML = "This file changed on GitHub since you loaded it (someone or something else saved first). Your on-screen edits are NOT saved. Reload the latest data before saving again. <button class='btn small' id='conflictReload'>Reload data from GitHub</button>";
+  $("#conflictReload").addEventListener("click", async () => { await reloadAll(); });
+}
+function hideConflict(){ $("#conflictBar").style.display = "none"; }
+async function reloadAll(){
+  try { await loadData(); hideConflict(); setDirty(false); render(); toast("Data reloaded from GitHub.", "ok"); }
+  catch (e) { toast("Reload failed: " + e.message, "err"); }
+}
+
+/* ---------------- navigation ---------------- */
+const SECTIONS = [
+  ["overview", "Overview"], ["articles", "Articles"], ["products", "Products"],
+  ["deals", "Deals"], ["categories", "Categories"], ["brands", "Brands"],
+  ["affiliates", "Affiliate & CPA Registry"], ["supporters", "Supporters"],
+  ["comments", "Comments"], ["pages", "Pages"], ["settings", "Settings"],
+  ["backup", "Backup"], ["activity", "Activity log"]
+];
+function sectionCount(key){
+  if (!DATA) return "";
+  if (key === "articles") return DATA.articles.length;
+  if (key === "products") return DATA.products.length;
+  if (key === "deals") return DATA.deals.length;
+  if (key === "categories") return DATA.categories.length;
+  if (key === "brands") return DATA.brands.length;
+  if (key === "affiliates") return DATA.affiliates.length;
+  if (key === "supporters") return DATA.supporters.length;
+  if (key === "comments") { const n = DATA.comments.filter(c => c.status === "pending").length; return n ? n + " pending" : DATA.comments.length; }
+  return "";
+}
+function renderNav(){
+  $("#sideNav").innerHTML = SECTIONS.map(s =>
+    "<button data-view='" + s[0] + "' class='" + (view === s[0] ? "active" : "") + "'><span>" + s[1] + "</span><span class='cnt'>" + esc(sectionCount(s[0])) + "</span></button>"
+  ).join("");
+  $$("#sideNav button").forEach(b => b.addEventListener("click", () => { view = b.dataset.view; setDirty(false); render(); }));
+}
+function topbar(title, extra){
+  return "<div class='topbar'><h2>" + esc(title) + "</h2><div class='actions'><span id='dirtyDot'></span>" +
+    (extra || "") + "<button class='btn ghost small' id='reloadBtn'>Reload data</button></div></div>";
+}
+function bindTopbar(){ const b = $("#reloadBtn"); if (b) b.addEventListener("click", reloadAll); }
+function render(){
+  renderNav();
+  const v = $("#view");
+  if (view === "overview") renderOverview(v);
+  else if (view === "articles") renderArticles(v);
+  else if (view === "products") renderProducts(v);
+  else if (view === "deals") renderDeals(v);
+  else if (view === "categories") renderCategories(v);
+  else if (view === "brands") renderBrands(v);
+  else if (view === "affiliates") renderAffiliates(v);
+  else if (view === "supporters") renderSupporters(v);
+  else if (view === "comments") renderComments(v);
+  else if (view === "pages") renderPages(v);
+  else if (view === "settings") renderSettings(v);
+  else if (view === "backup") renderBackup(v);
+  else if (view === "activity") renderActivity(v);
+  bindTopbar();
+  $$("input,textarea,select", v).forEach(el => el.addEventListener("input", markDirty));
+}
+</script>
+<script>
+"use strict";
+/* ---------------- shared dynamic row editors ----------------
+   Containers: <div class="sublist" data-kind="..." id="...">
+     <div class="rows">…rows…</div><button class="add-row">…</button></div>
+   Kinds: strings | specs | scores | retailers | toc            */
+function blankRow(kind){
+  if (kind === "strings") return "";
+  if (kind === "specs") return { name: "", value: "" };
+  if (kind === "scores") return { category: "", score: "", maxScore: 10, basis: "" };
+  if (kind === "retailers") return { storeName: "", url: "", price: "", originalPrice: "", inStock: true, isAffiliate: true };
+  if (kind === "toc") return { id: "", title: "", level: 2 };
+  return {};
+}
+function rowHTML(kind, r){
+  if (kind === "strings")
+    return "<div class='row'><input class='f-v' value='" + esc(r) + "'><button type='button' class='btn danger small x rm-row'>&times;</button></div>";
+  if (kind === "specs")
+    return "<div class='row'><input class='f-name' placeholder='Spec name' value='" + esc(r.name) + "'><input class='f-value' placeholder='Value' value='" + esc(r.value) + "'><button type='button' class='btn danger small x rm-row'>&times;</button></div>";
+  if (kind === "scores")
+    return "<div class='row'><input class='f-category' placeholder='Area (e.g. Sound Quality)' value='" + esc(r.category) + "'><input class='f-score' type='number' step='0.1' placeholder='Score' value='" + esc(r.score) + "' style='flex:0 0 76px'><input class='f-maxScore' type='number' step='0.5' placeholder='Max' value='" + esc(r.maxScore) + "' style='flex:0 0 66px'><textarea class='f-basis' placeholder='Basis — what this score rests on'>" + esc(r.basis) + "</textarea><button type='button' class='btn danger small x rm-row'>&times;</button></div>";
+  if (kind === "retailers")
+    return "<div class='row'><input class='f-storeName' placeholder='Store' value='" + esc(r.storeName) + "'><input class='f-url' placeholder='Destination URL' value='" + esc(r.url) + "'><input class='f-price' type='number' step='0.01' placeholder='Price' value='" + esc(r.price) + "' style='flex:0 0 92px'><input class='f-originalPrice' type='number' step='0.01' placeholder='Was' value='" + esc(r.originalPrice) + "' style='flex:0 0 92px'><label class='hint' style='flex:0 0 auto'>Stock <input type='checkbox' class='f-inStock' " + (r.inStock ? "checked" : "") + " style='width:auto'></label><label class='hint' style='flex:0 0 auto'>Affiliate <input type='checkbox' class='f-isAffiliate' " + (r.isAffiliate ? "checked" : "") + " style='width:auto'></label><button type='button' class='btn danger small x rm-row'>&times;</button></div>";
+  if (kind === "toc")
+    return "<div class='row'><input class='f-id' placeholder='anchor-id' value='" + esc(r.id) + "'><input class='f-title' placeholder='Section title' value='" + esc(r.title) + "'><select class='f-level' style='flex:0 0 90px'><option value='2' " + (String(r.level) === "2" ? "selected" : "") + ">H2</option><option value='3' " + (String(r.level) === "3" ? "selected" : "") + ">H3</option></select><button type='button' class='btn danger small x rm-row'>&times;</button></div>";
+  return "";
+}
+function rowsHTML(kind, rows){ return (rows || []).map(r => rowHTML(kind, r)).join(""); }
+function collectRows(kind, container){
+  const rows = $$(".rows > .row", container);
+  if (kind === "strings") return rows.map(r => $(".f-v", r).value.trim()).filter(Boolean);
+  if (kind === "specs") return rows.map(r => ({ name: $(".f-name", r).value.trim(), value: $(".f-value", r).value.trim() })).filter(x => x.name || x.value);
+  if (kind === "scores") return rows.map(r => ({ category: $(".f-category", r).value.trim(), score: num($(".f-score", r).value), maxScore: num($(".f-maxScore", r).value, 10), basis: $(".f-basis", r).value.trim() })).filter(x => x.category);
+  if (kind === "retailers") return rows.map(r => ({ storeName: $(".f-storeName", r).value.trim(), url: $(".f-url", r).value.trim(), price: num($(".f-price", r).value), originalPrice: num($(".f-originalPrice", r).value), inStock: $(".f-inStock", r).checked, isAffiliate: $(".f-isAffiliate", r).checked })).filter(x => x.storeName);
+  if (kind === "toc") return rows.map(r => ({ id: $(".f-id", r).value.trim(), title: $(".f-title", r).value.trim(), level: num($(".f-level", r).value, 2) })).filter(x => x.title);
+  return [];
+}
+function sublistHTML(kind, id, rows, addLabel){
+  return "<div class='sublist' data-kind='" + kind + "' id='" + id + "'><div class='rows'>" + rowsHTML(kind, rows) +
+    "</div><button type='button' class='btn ghost small add-row'>+ " + esc(addLabel || "Add row") + "</button></div>";
+}
+function bindSublist(container){
+  if (!container) return;
+  const kind = container.dataset.kind;
+  $(".add-row", container).addEventListener("click", () => {
+    const rows = collectRows(kind, container);
+    rows.push(blankRow(kind));
+    $(".rows", container).innerHTML = rowsHTML(kind, rows);
+    bindSublist(container); markDirty();
+  });
+  $$(".rm-row", container).forEach((b, i) => b.addEventListener("click", () => {
+    const rows = collectRows(kind, container);
+    rows.splice(i, 1);
+    $(".rows", container).innerHTML = rowsHTML(kind, rows);
+    bindSublist(container); markDirty();
+  }));
+}
+function bindAllSublists(scope){ $$(".sublist", scope).forEach(bindSublist); }
+function collectSublist(id){ const c = document.getElementById(id); return c ? collectRows(c.dataset.kind, c) : []; }
+
+/* ---------------- Overview ---------------- */
+function renderOverview(v){
+  const A = DATA.articles, P = DATA.products, D = DATA.deals, C = DATA.categories,
+        B = DATA.brands, AF = DATA.affiliates, SU = DATA.supporters, CM = DATA.comments;
+  const byStatus = s => A.filter(a => a.status === s).length;
+  const checks = [];
+  if (!AF.length) checks.push(["warn", "Affiliate & CPA registry is empty — no /go/ redirect pages are generated and no commission links exist yet. Add entries under Affiliate & CPA Registry."]);
+  else checks.push(["ok", "Affiliate registry: " + AF.filter(a => a.status === "active").length + " active of " + AF.length + " entries."]);
+  const draftA = byStatus("draft"), draftD = D.filter(d => d.status === "draft").length;
+  if (draftA || draftD) checks.push(["warn", draftA + " article(s) and " + draftD + " deal(s) are still drafts — they do not appear on the public site until published."]);
+  else checks.push(["ok", "No drafts waiting — everything in the file is published."]);
+  const noImg = P.filter(p => !p.image).length;
+  if (noImg) checks.push(["warn", noImg + " product(s) have no image URL. (Product cards currently render typographic plates; real images belong here.)"]);
+  else checks.push(["ok", "Every product has an image URL."]);
+  const noRetail = P.filter(p => !(p.retailers || []).some(r => r.url)).length;
+  if (noRetail) checks.push(["warn", noRetail + " product(s) have no retailer destination URL filled in — their store names render as plain text, not links."]);
+  const dealNoSlug = D.filter(d => !d.affiliateSlug).length;
+  if (dealNoSlug) checks.push(["warn", dealNoSlug + " deal(s) have no affiliate slug linked."]);
+  const pend = CM.filter(c => c.status === "pending").length;
+  if (pend) checks.push(["warn", pend + " comment(s) are waiting in the moderation queue."]);
+  if (!DATA.settings.kofiUrl) checks.push(["warn", "Ko-fi URL is empty — the Support button does not appear on the supporters page."]);
+  if (!DATA.settings.amazonTag) checks.push(["warn", "Amazon Associates tag is empty in Settings."]);
+  if (!DATA.settings.contactEmail) checks.push(["warn", "Contact email is empty — the contact page shows no email address."]);
+  v.innerHTML = topbar("Overview") +
+    "<p class='hint'>Live counts from the data.json loaded from GitHub — nothing here is hard-coded.</p>" +
+    "<div class='cards'>" +
+    [["Articles", A.length], ["Published", byStatus("published")], ["Scheduled", byStatus("scheduled")], ["Drafts", byStatus("draft")],
+     ["Products", P.length], ["Deals", D.length], ["Categories", C.length], ["Brands", B.length],
+     ["Registry entries", AF.length], ["Supporters", SU.length], ["Comments pending", pend]
+    ].map(x => "<div class='stat'><div class='n'>" + x[1] + "</div><div class='l'>" + x[0] + "</div></div>").join("") +
+    "</div>" +
+    "<h3 class='sec'>Site health</h3><ul class='checks'>" +
+    checks.map(c => "<li><span class='" + c[0] + "'>" + (c[0] === "ok" ? "OK — " : "Check — ") + "</span>" + esc(c[1]) + "</li>").join("") +
+    "</ul>" +
+    "<h3 class='sec'>How publishing works</h3><p class='hint'>Every Save in this dashboard commits data.json to GitHub. Cloudflare Pages rebuilds the site from that commit. Drafts render only in the preview build; the public site shows published items only.</p>";
+  bindTopbar();
+}
+
+/* ---------------- Articles ---------------- */
+let editingArticleId = null;
+const PICK_TYPES = ["Our Pick", "Upgrade Pick", "Budget Pick", "Also Great", ""];
+function statusPill(s){ return "<span class='pill " + esc(s) + "'>" + esc(s) + "</span>"; }
+function renderArticles(v){
+  if (editingArticleId !== null){ renderArticleEditor(v); return; }
+  const rows = DATA.articles.map(a =>
+    "<tr><td><strong>" + esc(a.title) + "</strong><br><span class='hint'>/reviews/" + esc(a.slug) + "/ &middot; " + esc(a.category) + " &middot; updated " + esc(a.updatedAt) + "</span></td>" +
+    "<td>" + statusPill(a.status) + "</td><td>" + (a.productIds || []).length + " picks</td>" +
+    "<td class='rowbtns'><button class='btn ghost small' data-edit='" + esc(a.id) + "'>Edit</button><button class='btn danger small' data-del='" + esc(a.id) + "'>Delete</button></td></tr>").join("");
+  v.innerHTML = topbar("Articles", "<button class='btn small' id='newArt'>+ New article</button>") +
+    "<table class='list'><tr><th>Guide</th><th>Status</th><th>Picks</th><th></th></tr>" + rows + "</table>";
+  bindTopbar();
+  $("#newArt").addEventListener("click", () => {
+    const a = { id: "art-" + Date.now().toString(36), slug: "", type: "buying-guide", status: "draft", author: "NormanPicks Research Team", title: "", subtitle: "", excerpt: "", category: "", categorySlug: "", subcategory: "", readTimeMinutes: 10, updatedAt: today(), seoTitle: "", seoDescription: "", keywords: [], tableOfContents: [], productIds: [], content: "" };
+    DATA.articles.unshift(a); editingArticleId = a.id; render();
+  });
+  $$("[data-edit]", v).forEach(b => b.addEventListener("click", () => { editingArticleId = b.dataset.edit; render(); }));
+  $$("[data-del]", v).forEach(b => b.addEventListener("click", async () => {
+    const a = byId(DATA.articles, b.dataset.del);
+    if (!confirm("Delete article '" + a.title + "' and commit?")) return;
+    DATA.articles = DATA.articles.filter(x => x.id !== a.id);
+    if (await commitData("Delete article: " + a.title)) render();
+  }));
+}
+function pickRowHTML(pid){
+  const p = byId(DATA.products, pid);
+  if (!p) return "";
+  const typeOpts = PICK_TYPES.map(t => "<option value='" + esc(t) + "' " + ((p.awardBadge || "") === t ? "selected" : "") + ">" + (t || "— no pick label —") + "</option>").join("");
+  return "<details class='pick' data-pick='" + esc(pid) + "'><summary>" + esc(p.name) + " <span class='hint'>(" + esc(p.brand) + ")</span></summary>" +
+    "<div class='grid2'><div><label class='flabel'>Pick type (stored on the product as its badge)</label><select class='pick-type'>" + typeOpts + "</select></div>" +
+    "<div><label class='flabel'>&nbsp;</label><button type='button' class='btn danger small rm-pick'>Remove from this guide</button> <button type='button' class='btn ghost small mv-pick'>Move down</button></div></div>" +
+    "<label class='flabel'>Verdict for this product</label><textarea class='pick-verdict'>" + esc(p.verdict || "") + "</textarea>" +
+    "<label class='flabel'>What we like (pros)</label>" + sublistHTML("strings", "pick-pros-" + pid, p.pros || [], "Add pro") +
+    "<label class='flabel'>What we don't (cons)</label>" + sublistHTML("strings", "pick-cons-" + pid, p.cons || [], "Add con") +
+    "<label class='flabel'>Research scores — every score needs its basis</label>" + sublistHTML("scores", "pick-scores-" + pid, p.researchScores || [], "Add score") +
+    "</details>";
+}
+function renderArticleEditor(v){
+  const a = byId(DATA.articles, editingArticleId);
+  if (!a){ editingArticleId = null; renderArticles(v); return; }
+  const catOpts = DATA.categories.map(c => "<option value='" + esc(c.slug) + "' " + (a.categorySlug === c.slug ? "selected" : "") + ">" + esc(c.name) + "</option>").join("");
+  const statusOpts = ["draft", "scheduled", "published"].map(s => "<option " + (a.status === s ? "selected" : "") + ">" + s + "</option>").join("");
+  const prodOpts = DATA.products.map(p => "<option value='" + esc(p.id) + "'>" + esc(p.name) + "</option>").join("");
+  v.innerHTML = topbar("Edit article", "<button class='btn ghost small' id='backBtn'>&larr; All articles</button>") +
+    "<div class='banner " + esc(a.status) + "' id='statusBanner'></div>" +
+    "<div class='grid2'><div><label class='flabel'>Title</label><input id='f-title' value='" + esc(a.title) + "'></div>" +
+    "<div><label class='flabel'>Slug</label><input id='f-slug' value='" + esc(a.slug) + "'><p class='hint'>Public URL: /reviews/&lt;slug&gt;/</p></div></div>" +
+    "<div class='grid3'><div><label class='flabel'>Status</label><select id='f-status'>" + statusOpts + "</select></div>" +
+    "<div><label class='flabel'>Type</label><select id='f-type'>" + ["buying-guide", "review", "comparison", "news"].map(t => "<option " + (a.type === t ? "selected" : "") + ">" + t + "</option>").join("") + "</select></div>" +
+    "<div><label class='flabel'>Author (byline)</label><input id='f-author' value='" + esc(a.author) + "'></div></div>" +
+    "<label class='flabel'>Subtitle</label><input id='f-subtitle' value='" + esc(a.subtitle) + "'>" +
+    "<label class='flabel'>Excerpt (cards + listings)</label><textarea id='f-excerpt'>" + esc(a.excerpt) + "</textarea>" +
+    "<div class='grid3'><div><label class='flabel'>Category</label><select id='f-category'>" + catOpts + "</select></div>" +
+    "<div><label class='flabel'>Subcategory</label><input id='f-subcategory' value='" + esc(a.subcategory) + "' list='subcatList'><datalist id='subcatList'></datalist></div>" +
+    "<div><label class='flabel'>Read time (minutes)</label><input id='f-read' type='number' value='" + esc(a.readTimeMinutes) + "'></div></div>" +
+    "<div class='grid2'><div><label class='flabel'>Updated date</label><input id='f-updated' type='date' value='" + esc(a.updatedAt) + "'></div>" +
+    "<div><label class='flabel'>Keywords (comma-separated)</label><input id='f-keywords' value='" + esc((a.keywords || []).join(", ")) + "'></div></div>" +
+    "<label class='flabel'>SEO title</label><input id='f-seoTitle' value='" + esc(a.seoTitle) + "'>" +
+    "<label class='flabel'>SEO description</label><textarea id='f-seoDesc'>" + esc(a.seoDescription) + "</textarea>" +
+    "<h3 class='sec'>Picks in this guide</h3>" +
+    "<p class='hint'>Pick details (badge, verdict, pros/cons, research scores) are stored on the product and shared wherever that product appears. The guide body shows a product card where you insert its &lt;product-card&gt; tag.</p>" +
+    "<div id='pickList'>" + (a.productIds || []).map(pickRowHTML).join("") + "</div>" +
+    "<div style='display:flex;gap:8px;margin-top:8px'><select id='addPickSel' style='flex:1'>" + prodOpts + "</select><button type='button' class='btn ghost small' id='addPickBtn'>+ Add pick</button></div>" +
+    "<h3 class='sec'>Table of contents</h3>" + sublistHTML("toc", "art-toc", a.tableOfContents || [], "Add TOC entry") +
+    "<h3 class='sec'>Body (Markdown)</h3>" +
+    "<div style='display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px'>" +
+    "<button type='button' class='btn ghost small' data-ins='trust'>Insert: Why You Should Trust Us</button>" +
+    "<button type='button' class='btn ghost small' data-ins='researched'>Insert: How We Researched</button>" +
+    "<button type='button' class='btn ghost small' data-ins='faq'>Insert: FAQ section</button>" +
+    "<button type='button' class='btn ghost small' data-ins='cards'>Insert product cards for all picks</button></div>" +
+    "<textarea class='md' id='f-content'>" + esc(a.content) + "</textarea>" +
+    "<div class='savebar'><button class='btn' id='saveArt'>Save article to GitHub</button>" +
+    "<button class='btn ghost' id='saveArtBack'>Save &amp; back to list</button></div>";
+  bindTopbar();
+  const banner = () => { const s = $("#f-status").value; const b = $("#statusBanner"); b.className = "banner " + s; b.textContent = s === "published" ? "STATUS: PUBLISHED — this guide is live on the public site." : s === "scheduled" ? "STATUS: SCHEDULED — not live yet; it renders like a draft until published." : "STATUS: DRAFT — not on the public site. Visible only in the preview build."; };
+  $("#f-status").addEventListener("change", banner); banner();
+  const fillSubs = () => { const c = DATA.categories.find(x => x.slug === $("#f-category").value); $("#subcatList").innerHTML = c ? c.subcategories.map(s => "<option value='" + esc(s) + "'>").join("") : ""; };
+  $("#f-category").addEventListener("change", fillSubs); fillSubs();
+  bindAllSublists(v);
+  const bindPicks = () => {
+    $$("#pickList .pick").forEach(d => {
+      $(".rm-pick", d).addEventListener("click", () => { collectPicks(a); a.productIds = a.productIds.filter(x => x !== d.dataset.pick); $("#pickList").innerHTML = a.productIds.map(pickRowHTML).join(""); bindPicks(); bindAllSublists($("#pickList")); markDirty(); });
+      $(".mv-pick", d).addEventListener("click", () => { collectPicks(a); const i = a.productIds.indexOf(d.dataset.pick); if (i < a.productIds.length - 1){ const t = a.productIds[i]; a.productIds[i] = a.productIds[i + 1]; a.productIds[i + 1] = t; } $("#pickList").innerHTML = a.productIds.map(pickRowHTML).join(""); bindPicks(); bindAllSublists($("#pickList")); markDirty(); });
+    });
+  };
+  bindPicks();
+  $("#addPickBtn").addEventListener("click", () => { const pid = $("#addPickSel").value; if (pid && !a.productIds.includes(pid)){ collectPicks(a); a.productIds.push(pid); $("#pickList").innerHTML = a.productIds.map(pickRowHTML).join(""); bindPicks(); bindAllSublists($("#pickList")); markDirty(); } });
+  $$("[data-ins]", v).forEach(b => b.addEventListener("click", () => {
+    const ta = $("#f-content"); const kind = b.dataset.ins;
+    let ins = "";
+    if (kind === "trust") ins = "\n\n## Why You Should Trust Us\n\nNormanPicks is a research-based publication. We do not operate a testing laboratory, and we do not claim hands-on measurements we have not taken. Every guide is built from official specifications and manuals, manufacturer-published data, independent published reviews and large samples of verified owner feedback, cross-checked against each other. Affiliate commissions never influence our picks, our scores, or the order products appear in.\n";
+    if (kind === "researched") ins = "\n\n## How We Researched\n\nDescribe the sources compared for this guide: which specifications, which published measurements, how much owner feedback, and what would change the pick.\n";
+    if (kind === "faq") ins = "\n\n## Frequently Asked Questions\n\n### Question one?\n\nAnswer.\n\n### Question two?\n\nAnswer.\n";
+    if (kind === "cards") ins = (a.productIds || []).map(pid => "\n\n<product-card id=\"" + pid + "\"></product-card>").join("");
+    if (kind !== "cards" && ta.value.includes(ins.trim().slice(0, 40))){ toast("That section already exists in the body.", "err"); return; }
+    ta.value += ins; markDirty(); ta.focus();
+  }));
+  $("#backBtn").addEventListener("click", () => { editingArticleId = null; render(); });
+  const save = async back => { collectArticle(a); if (await commitData("Update article: " + (a.title || a.slug))) { if (back){ editingArticleId = null; } render(); } };
+  $("#saveArt").addEventListener("click", () => save(false));
+  $("#saveArtBack").addEventListener("click", () => save(true));
+}
+function collectPicks(a){
+  $$("#pickList .pick").forEach(d => {
+    const p = byId(DATA.products, d.dataset.pick);
+    if (!p) return;
+    p.awardBadge = $(".pick-type", d).value;
+    p.verdict = $(".pick-verdict", d).value.trim();
+    p.pros = collectSublist("pick-pros-" + p.id);
+    p.cons = collectSublist("pick-cons-" + p.id);
+    p.researchScores = collectSublist("pick-scores-" + p.id);
+  });
+}
+function collectArticle(a){
+  a.title = $("#f-title").value.trim();
+  a.slug = slugify($("#f-slug").value || a.title);
+  a.status = $("#f-status").value;
+  a.type = $("#f-type").value;
+  a.author = $("#f-author").value.trim();
+  a.subtitle = $("#f-subtitle").value.trim();
+  a.excerpt = $("#f-excerpt").value.trim();
+  const cat = DATA.categories.find(x => x.slug === $("#f-category").value);
+  if (cat){ a.categorySlug = cat.slug; a.category = cat.name; }
+  a.subcategory = $("#f-subcategory").value.trim();
+  a.readTimeMinutes = num($("#f-read").value, 10);
+  a.updatedAt = $("#f-updated").value || today();
+  a.keywords = $("#f-keywords").value.split(",").map(s => s.trim()).filter(Boolean);
+  a.seoTitle = $("#f-seoTitle").value.trim();
+  a.seoDescription = $("#f-seoDesc").value.trim();
+  collectPicks(a);
+  a.tableOfContents = collectSublist("art-toc");
+  a.content = $("#f-content").value;
+}
+</script>
+<script>
+"use strict";
+/* ---------------- Products ---------------- */
+let editingProductId = null;
+function renderProducts(v){
+  if (editingProductId !== null){ renderProductEditor(v); return; }
+  const rows = DATA.products.map(p =>
+    "<tr><td><strong>" + esc(p.name) + "</strong><br><span class='hint'>" + esc(p.brand) + " &middot; " + esc(p.model) + (p.awardBadge ? " &middot; " + esc(p.awardBadge) : "") + "</span></td>" +
+    "<td>$" + esc(p.currentPrice) + " <span class='hint'>/ $" + esc(p.msrp) + "</span></td><td>" + esc(p.rating) + " / 5</td>" +
+    "<td class='rowbtns'><button class='btn ghost small' data-edit='" + esc(p.id) + "'>Edit</button><button class='btn danger small' data-del='" + esc(p.id) + "'>Delete</button></td></tr>").join("");
+  v.innerHTML = topbar("Products", "<button class='btn small' id='newProd'>+ New product</button>") +
+    "<table class='list'><tr><th>Product</th><th>Price now / MSRP</th><th>Editorial rating</th><th></th></tr>" + rows + "</table>";
+  bindTopbar();
+  $("#newProd").addEventListener("click", () => {
+    const p = { id: "prod-" + Date.now().toString(36), name: "", brand: "", model: "", msrp: 0, currentPrice: 0, rating: 0, awardBadge: "", summary: "", image: "", priceCheckedAt: "", pros: [], cons: [], specs: [], researchScores: [], retailers: [], asin: "", verdict: "" };
+    DATA.products.unshift(p); editingProductId = p.id; render();
+  });
+  $$("[data-edit]", v).forEach(b => b.addEventListener("click", () => { editingProductId = b.dataset.edit; render(); }));
+  $$("[data-del]", v).forEach(b => b.addEventListener("click", async () => {
+    const p = byId(DATA.products, b.dataset.del);
+    if (!confirm("Delete product '" + p.name + "' and commit? Guides referencing it will lose the pick.")) return;
+    DATA.products = DATA.products.filter(x => x.id !== p.id);
+    if (await commitData("Delete product: " + p.name)) render();
+  }));
+}
+function renderProductEditor(v){
+  const p = byId(DATA.products, editingProductId);
+  if (!p){ editingProductId = null; renderProducts(v); return; }
+  const brandOpts = DATA.brands.map(b => "<option " + (p.brand === b.name ? "selected" : "") + ">" + esc(b.name) + "</option>").join("");
+  const badgeOpts = PICK_TYPES.map(t => "<option value='" + esc(t) + "' " + ((p.awardBadge || "") === t ? "selected" : "") + ">" + (t || "— none —") + "</option>").join("");
+  v.innerHTML = topbar("Edit product", "<button class='btn ghost small' id='backBtn'>&larr; All products</button>") +
+    "<div class='grid2'><div><label class='flabel'>Name</label><input id='p-name' value='" + esc(p.name) + "'></div>" +
+    "<div><label class='flabel'>Brand</label><input id='p-brand' value='" + esc(p.brand) + "' list='brandList'><datalist id='brandList'>" + brandOpts + "</datalist></div></div>" +
+    "<div class='grid3'><div><label class='flabel'>Model</label><input id='p-model' value='" + esc(p.model) + "'></div>" +
+    "<div><label class='flabel'>Pick badge</label><select id='p-badge'>" + badgeOpts + "</select></div>" +
+    "<div><label class='flabel'>ASIN (optional)</label><input id='p-asin' value='" + esc(p.asin || "") + "'></div></div>" +
+    "<div class='grid3'><div><label class='flabel'>MSRP ($)</label><input id='p-msrp' type='number' step='0.01' value='" + esc(p.msrp) + "'></div>" +
+    "<div><label class='flabel'>Current price ($)</label><input id='p-price' type='number' step='0.01' value='" + esc(p.currentPrice) + "'></div>" +
+    "<div><label class='flabel'>Editorial rating (0–5)</label><input id='p-rating' type='number' step='0.1' min='0' max='5' value='" + esc(p.rating) + "'></div></div>" +
+    "<div class='grid2'><div><label class='flabel'>Image URL</label><input id='p-image' value='" + esc(p.image || "") + "'><p class='hint'>Use only images you own or are licensed to use. Cards fall back to a typographic plate when empty.</p></div>" +
+    "<div><label class='flabel'>Last price check (date)</label><input id='p-checked' type='date' value='" + esc(p.priceCheckedAt || "") + "'><p class='hint'>When the prices below were last verified at the retailers.</p></div></div>" +
+    "<label class='flabel'>Summary (one or two sentences)</label><textarea id='p-summary'>" + esc(p.summary) + "</textarea>" +
+    "<label class='flabel'>Verdict</label><textarea id='p-verdict'>" + esc(p.verdict || "") + "</textarea>" +
+    "<label class='flabel'>What we like (pros)</label>" + sublistHTML("strings", "prod-pros", p.pros || [], "Add pro") +
+    "<label class='flabel'>What we don't (cons)</label>" + sublistHTML("strings", "prod-cons", p.cons || [], "Add con") +
+    "<label class='flabel'>Specifications</label>" + sublistHTML("specs", "prod-specs", p.specs || [], "Add spec") +
+    "<label class='flabel'>Research scores — every score needs its basis</label>" + sublistHTML("scores", "prod-scores", p.researchScores || [], "Add score") +
+    "<label class='flabel'>Retailers</label>" + sublistHTML("retailers", "prod-retailers", p.retailers || [], "Add retailer") +
+    "<div class='savebar'><button class='btn' id='saveProd'>Save product to GitHub</button><button class='btn ghost' id='saveProdBack'>Save &amp; back to list</button></div>";
+  bindTopbar(); bindAllSublists(v);
+  $("#backBtn").addEventListener("click", () => { editingProductId = null; render(); });
+  const save = async back => {
+    p.name = $("#p-name").value.trim(); p.brand = $("#p-brand").value.trim(); p.model = $("#p-model").value.trim();
+    p.awardBadge = $("#p-badge").value; p.asin = $("#p-asin").value.trim();
+    p.msrp = num($("#p-msrp").value); p.currentPrice = num($("#p-price").value); p.rating = num($("#p-rating").value);
+    p.image = $("#p-image").value.trim(); p.priceCheckedAt = $("#p-checked").value;
+    p.summary = $("#p-summary").value.trim(); p.verdict = $("#p-verdict").value.trim();
+    p.pros = collectSublist("prod-pros"); p.cons = collectSublist("prod-cons");
+    p.specs = collectSublist("prod-specs"); p.researchScores = collectSublist("prod-scores");
+    p.retailers = collectSublist("prod-retailers");
+    if (await commitData("Update product: " + (p.name || p.id))){ if (back) editingProductId = null; render(); }
+  };
+  $("#saveProd").addEventListener("click", () => save(false));
+  $("#saveProdBack").addEventListener("click", () => save(true));
+}
+
+/* ---------------- Deals ---------------- */
+let editingDealId = null;
+function renderDeals(v){
+  if (editingDealId !== null){ renderDealEditor(v); return; }
+  const rows = DATA.deals.map(d =>
+    "<tr><td><strong>" + esc(d.title) + "</strong><br><span class='hint'>" + esc(d.store) + " &middot; " + esc(d.category) + " &middot; verified " + esc(d.verifiedAt) + "</span></td>" +
+    "<td>$" + esc(d.salePrice) + " <span class='hint'>/ $" + esc(d.originalPrice) + " (−" + esc(d.discountPercentage) + "%)</span></td><td>" + statusPill(d.status) + "</td>" +
+    "<td class='rowbtns'><button class='btn ghost small' data-edit='" + esc(d.id) + "'>Edit</button><button class='btn danger small' data-del='" + esc(d.id) + "'>Delete</button></td></tr>").join("");
+  v.innerHTML = topbar("Deals", "<button class='btn small' id='newDeal'>+ New deal</button>") +
+    "<table class='list'><tr><th>Deal</th><th>Sale / was</th><th>Status</th><th></th></tr>" + rows + "</table>";
+  bindTopbar();
+  $("#newDeal").addEventListener("click", () => {
+    const d = { id: "deal-" + Date.now().toString(36), status: "draft", title: "", productName: "", brand: "", category: "", store: "", originalPrice: 0, salePrice: 0, discountPercentage: 0, affiliateSlug: "", isHistoricalLow: false, verifiedAt: today(), description: "", staffPick: false };
+    DATA.deals.unshift(d); editingDealId = d.id; render();
+  });
+  $$("[data-edit]", v).forEach(b => b.addEventListener("click", () => { editingDealId = b.dataset.edit; render(); }));
+  $$("[data-del]", v).forEach(b => b.addEventListener("click", async () => {
+    const d = byId(DATA.deals, b.dataset.del);
+    if (!confirm("Delete deal '" + d.title + "' and commit?")) return;
+    DATA.deals = DATA.deals.filter(x => x.id !== d.id);
+    if (await commitData("Delete deal: " + d.title)) render();
+  }));
+}
+function renderDealEditor(v){
+  const d = byId(DATA.deals, editingDealId);
+  if (!d){ editingDealId = null; renderDeals(v); return; }
+  const catOpts = DATA.categories.map(c => "<option " + (d.category === c.name ? "selected" : "") + ">" + esc(c.name) + "</option>").join("");
+  const affOpts = "<option value=''>— none —</option>" + DATA.affiliates.map(a => "<option value='" + esc(a.slug) + "' " + (d.affiliateSlug === a.slug ? "selected" : "") + ">" + esc(a.slug) + " (" + esc(a.name || a.network || "") + ")</option>").join("");
+  const prodOpts = "<option value=''>— pick a product to fill name/brand —</option>" + DATA.products.map(p => "<option value='" + esc(p.id) + "' " + (d.productName === p.name ? "selected" : "") + ">" + esc(p.name) + "</option>").join("");
+  v.innerHTML = topbar("Edit deal", "<button class='btn ghost small' id='backBtn'>&larr; All deals</button>") +
+    "<div class='banner " + esc(d.status) + "'>" + (d.status === "published" ? "STATUS: PUBLISHED — this deal shows on the public deals page." : "STATUS: DRAFT — not on the public site.") + "</div>" +
+    "<label class='flabel'>Title</label><input id='d-title' value='" + esc(d.title) + "'>" +
+    "<div class='grid2'><div><label class='flabel'>Product (from the catalogue)</label><select id='d-prod'>" + prodOpts + "</select></div>" +
+    "<div><label class='flabel'>Status</label><select id='d-status'>" + ["draft", "published"].map(s => "<option " + (d.status === s ? "selected" : "") + ">" + s + "</option>").join("") + "</select></div></div>" +
+    "<div class='grid3'><div><label class='flabel'>Product name (as shown)</label><input id='d-pname' value='" + esc(d.productName) + "'></div>" +
+    "<div><label class='flabel'>Brand</label><input id='d-brand' value='" + esc(d.brand) + "'></div>" +
+    "<div><label class='flabel'>Store</label><input id='d-store' value='" + esc(d.store) + "'></div></div>" +
+    "<div class='grid3'><div><label class='flabel'>Original price ($)</label><input id='d-orig' type='number' step='0.01' value='" + esc(d.originalPrice) + "'></div>" +
+    "<div><label class='flabel'>Sale price ($)</label><input id='d-sale' type='number' step='0.01' value='" + esc(d.salePrice) + "'></div>" +
+    "<div><label class='flabel'>Discount %</label><input id='d-disc' type='number' step='1' value='" + esc(d.discountPercentage) + "'><p class='hint'>Auto-calculated from the two prices on save.</p></div></div>" +
+    "<div class='grid3'><div><label class='flabel'>Category</label><select id='d-cat'>" + catOpts + "</select></div>" +
+    "<div><label class='flabel'>Affiliate link (registry slug)</label><select id='d-aff'>" + affOpts + "</select><p class='hint'>The deal's buy link goes out through /go/&lt;slug&gt;/.</p></div>" +
+    "<div><label class='flabel'>Price verified on</label><input id='d-verified' type='date' value='" + esc(d.verifiedAt) + "'></div></div>" +
+    "<label class='flabel'>Description</label><textarea id='d-desc'>" + esc(d.description) + "</textarea>" +
+    "<label class='checkline'><input type='checkbox' id='d-hist' " + (d.isHistoricalLow ? "checked" : "") + "> Historical low — only tick this if you have actually verified it is the lowest recorded price</label>" +
+    "<label class='checkline'><input type='checkbox' id='d-staff' " + (d.staffPick ? "checked" : "") + "> Staff pick</label>" +
+    "<div class='savebar'><button class='btn' id='saveDeal'>Save deal to GitHub</button><button class='btn ghost' id='saveDealBack'>Save &amp; back to list</button></div>";
+  bindTopbar();
+  $("#d-prod").addEventListener("change", () => { const p = byId(DATA.products, $("#d-prod").value); if (p){ $("#d-pname").value = p.name; $("#d-brand").value = p.brand; markDirty(); } });
+  $("#backBtn").addEventListener("click", () => { editingDealId = null; render(); });
+  const save = async back => {
+    d.title = $("#d-title").value.trim(); d.status = $("#d-status").value;
+    d.productName = $("#d-pname").value.trim(); d.brand = $("#d-brand").value.trim(); d.store = $("#d-store").value.trim();
+    d.originalPrice = num($("#d-orig").value); d.salePrice = num($("#d-sale").value);
+    d.discountPercentage = d.originalPrice > 0 ? Math.round((1 - d.salePrice / d.originalPrice) * 100) : num($("#d-disc").value);
+    d.category = $("#d-cat").value; d.affiliateSlug = $("#d-aff").value; d.verifiedAt = $("#d-verified").value || today();
+    d.description = $("#d-desc").value.trim(); d.isHistoricalLow = $("#d-hist").checked; d.staffPick = $("#d-staff").checked;
+    if (await commitData("Update deal: " + (d.title || d.id))){ if (back) editingDealId = null; render(); }
+  };
+  $("#saveDeal").addEventListener("click", () => save(false));
+  $("#saveDealBack").addEventListener("click", () => save(true));
+}
+
+/* ---------------- Categories ---------------- */
+let editingCategoryId = null;
+function renderCategories(v){
+  if (editingCategoryId !== null){ renderCategoryEditor(v); return; }
+  const rows = DATA.categories.map(c => {
+    const n = DATA.articles.filter(a => a.categorySlug === c.slug).length;
+    return "<tr><td><strong>" + esc(c.name) + "</strong><br><span class='hint'>/categories/" + esc(c.slug) + "/ &middot; icon: " + esc(c.iconName || "—") + "</span></td>" +
+      "<td>" + (c.subcategories || []).length + " subcategories</td><td>" + n + " guide(s)</td>" +
+      "<td class='rowbtns'><button class='btn ghost small' data-edit='" + esc(c.id) + "'>Edit</button><button class='btn danger small' data-del='" + esc(c.id) + "'>Delete</button></td></tr>";
+  }).join("");
+  v.innerHTML = topbar("Categories", "<button class='btn small' id='newCat'>+ New category</button>") +
+    "<table class='list'><tr><th>Category</th><th>Subcategories</th><th>Guides</th><th></th></tr>" + rows + "</table>";
+  bindTopbar();
+  $("#newCat").addEventListener("click", () => {
+    const c = { id: "cat-" + Date.now().toString(36), slug: "", name: "", iconName: "", description: "", subcategories: [] };
+    DATA.categories.push(c); editingCategoryId = c.id; render();
+  });
+  $$("[data-edit]", v).forEach(b => b.addEventListener("click", () => { editingCategoryId = b.dataset.edit; render(); }));
+  $$("[data-del]", v).forEach(b => b.addEventListener("click", async () => {
+    const c = byId(DATA.categories, b.dataset.del);
+    if (!confirm("Delete category '" + c.name + "' and commit? Guides in it keep their stored category name but lose the category page.")) return;
+    DATA.categories = DATA.categories.filter(x => x.id !== c.id);
+    if (await commitData("Delete category: " + c.name)) render();
+  }));
+}
+function renderCategoryEditor(v){
+  const c = byId(DATA.categories, editingCategoryId);
+  if (!c){ editingCategoryId = null; renderCategories(v); return; }
+  v.innerHTML = topbar("Edit category", "<button class='btn ghost small' id='backBtn'>&larr; All categories</button>") +
+    "<div class='grid2'><div><label class='flabel'>Name</label><input id='c-name' value='" + esc(c.name) + "'></div>" +
+    "<div><label class='flabel'>Slug</label><input id='c-slug' value='" + esc(c.slug) + "'><p class='hint'>Public URL: /categories/&lt;slug&gt;/ — changing it breaks existing links.</p></div></div>" +
+    "<label class='flabel'>Icon name</label><input id='c-icon' value='" + esc(c.iconName || "") + "'><p class='hint'>A short icon key used by the design (e.g. headphones, washing-machine, gift).</p>" +
+    "<label class='flabel'>Description</label><textarea id='c-desc'>" + esc(c.description) + "</textarea>" +
+    "<label class='flabel'>Subcategories</label>" + sublistHTML("strings", "cat-subs", c.subcategories || [], "Add subcategory") +
+    "<div class='savebar'><button class='btn' id='saveCat'>Save category to GitHub</button><button class='btn ghost' id='saveCatBack'>Save &amp; back to list</button></div>";
+  bindTopbar(); bindAllSublists(v);
+  $("#backBtn").addEventListener("click", () => { editingCategoryId = null; render(); });
+  const save = async back => {
+    c.name = $("#c-name").value.trim(); c.slug = slugify($("#c-slug").value || c.name);
+    c.iconName = $("#c-icon").value.trim(); c.description = $("#c-desc").value.trim();
+    c.subcategories = collectSublist("cat-subs");
+    if (await commitData("Update category: " + (c.name || c.slug))){ if (back) editingCategoryId = null; render(); }
+  };
+  $("#saveCat").addEventListener("click", () => save(false));
+  $("#saveCatBack").addEventListener("click", () => save(true));
+}
+
+/* ---------------- Brands ---------------- */
+let editingBrandId = null;
+function renderBrands(v){
+  if (editingBrandId !== null){ renderBrandEditor(v); return; }
+  const rows = DATA.brands.map(b =>
+    "<tr><td><strong>" + esc(b.name) + "</strong><br><span class='hint'>" + esc(b.country) + " &middot; founded " + esc(b.foundedYear) + "</span></td><td>" + esc(b.website) + "</td>" +
+    "<td class='rowbtns'><button class='btn ghost small' data-edit='" + esc(b.id) + "'>Edit</button><button class='btn danger small' data-del='" + esc(b.id) + "'>Delete</button></td></tr>").join("");
+  v.innerHTML = topbar("Brands", "<button class='btn small' id='newBrand'>+ New brand</button>") +
+    "<table class='list'><tr><th>Brand</th><th>Website</th><th></th></tr>" + rows + "</table>";
+  bindTopbar();
+  $("#newBrand").addEventListener("click", () => {
+    const b = { id: "brand-" + Date.now().toString(36), slug: "", name: "", description: "", website: "", foundedYear: "", country: "" };
+    DATA.brands.push(b); editingBrandId = b.id; render();
+  });
+  $$("[data-edit]", v).forEach(b => b.addEventListener("click", () => { editingBrandId = b.dataset.edit; render(); }));
+  $$("[data-del]", v).forEach(b => b.addEventListener("click", async () => {
+    const br = byId(DATA.brands, b.dataset.del);
+    if (!confirm("Delete brand '" + br.name + "' and commit?")) return;
+    DATA.brands = DATA.brands.filter(x => x.id !== br.id);
+    if (await commitData("Delete brand: " + br.name)) render();
+  }));
+}
+function renderBrandEditor(v){
+  const b = byId(DATA.brands, editingBrandId);
+  if (!b){ editingBrandId = null; renderBrands(v); return; }
+  v.innerHTML = topbar("Edit brand", "<button class='btn ghost small' id='backBtn'>&larr; All brands</button>") +
+    "<div class='grid2'><div><label class='flabel'>Name</label><input id='b-name' value='" + esc(b.name) + "'></div>" +
+    "<div><label class='flabel'>Slug</label><input id='b-slug' value='" + esc(b.slug) + "'></div></div>" +
+    "<div class='grid3'><div><label class='flabel'>Website</label><input id='b-web' value='" + esc(b.website) + "'></div>" +
+    "<div><label class='flabel'>Founded year</label><input id='b-year' type='number' value='" + esc(b.foundedYear) + "'></div>" +
+    "<div><label class='flabel'>Country</label><input id='b-country' value='" + esc(b.country) + "'></div></div>" +
+    "<label class='flabel'>Description</label><textarea id='b-desc'>" + esc(b.description) + "</textarea>" +
+    "<div class='savebar'><button class='btn' id='saveBrand'>Save brand to GitHub</button><button class='btn ghost' id='saveBrandBack'>Save &amp; back to list</button></div>";
+  bindTopbar();
+  $("#backBtn").addEventListener("click", () => { editingBrandId = null; render(); });
+  const save = async back => {
+    b.name = $("#b-name").value.trim(); b.slug = slugify($("#b-slug").value || b.name);
+    b.website = $("#b-web").value.trim(); b.foundedYear = num($("#b-year").value); b.country = $("#b-country").value.trim();
+    b.description = $("#b-desc").value.trim();
+    if (await commitData("Update brand: " + (b.name || b.slug))){ if (back) editingBrandId = null; render(); }
+  };
+  $("#saveBrand").addEventListener("click", () => save(false));
+  $("#saveBrandBack").addEventListener("click", () => save(true));
+}
+</script>
+<script>
+"use strict";
+/* ---------------- Affiliate & CPA Registry ---------------- */
+let editingAffiliateId = null;
+function renderAffiliates(v){
+  if (editingAffiliateId !== null){ renderAffiliateEditor(v); return; }
+  const rows = DATA.affiliates.map(a =>
+    "<tr><td><strong>" + esc(a.name || a.slug) + "</strong><br><span class='hint'>/go/" + esc(a.slug) + "/ &middot; " + esc(a.network || "") + "</span></td><td style='word-break:break-all'>" + esc(a.url) + "</td><td>" + statusPill(a.status) + "</td>" +
+    "<td class='rowbtns'><button class='btn ghost small' data-edit='" + esc(a.id || a.slug) + "'>Edit</button><button class='btn danger small' data-del='" + esc(a.id || a.slug) + "'>Delete</button></td></tr>").join("");
+  v.innerHTML = topbar("Affiliate & CPA Registry", "<button class='btn small' id='newAff'>+ New entry</button>") +
+    "<p class='hint'>Every affiliate and CPA link on the site leaves through <strong>/go/&lt;slug&gt;/</strong>. Only <strong>active</strong> entries with a destination URL get a redirect page; pausing an entry removes its page on the next build. You enter your own networks, accounts and tags here — the registry starts empty on purpose.</p>" +
+    (DATA.affiliates.length ? "<table class='list'><tr><th>Entry</th><th>Destination URL</th><th>Status</th><th></th></tr>" + rows + "</table>" : "<div class='empty-note'>The registry is empty. Add your first network or CPA offer to activate /go/ redirects.</div>");
+  bindTopbar();
+  $("#newAff").addEventListener("click", () => {
+    const a = { id: "aff-" + Date.now().toString(36), slug: "", name: "", network: "", url: "", status: "paused" };
+    DATA.affiliates.push(a); editingAffiliateId = a.id; render();
+  });
+  $$("[data-edit]", v).forEach(b => b.addEventListener("click", () => { editingAffiliateId = b.dataset.edit; render(); }));
+  $$("[data-del]", v).forEach(b => b.addEventListener("click", async () => {
+    const a = DATA.affiliates.find(x => (x.id || x.slug) === b.dataset.del);
+    if (!confirm("Delete registry entry '" + (a.name || a.slug) + "' and commit? Its /go/ page will disappear on the next build.")) return;
+    DATA.affiliates = DATA.affiliates.filter(x => x !== a);
+    if (await commitData("Delete affiliate entry: " + (a.name || a.slug))) render();
+  }));
+}
+function renderAffiliateEditor(v){
+  const a = DATA.affiliates.find(x => (x.id || x.slug) === editingAffiliateId);
+  if (!a){ editingAffiliateId = null; renderAffiliates(v); return; }
+  v.innerHTML = topbar("Edit registry entry", "<button class='btn ghost small' id='backBtn'>&larr; Registry</button>") +
+    "<div class='grid2'><div><label class='flabel'>Name (what this link is)</label><input id='a-name' value='" + esc(a.name || "") + "'></div>" +
+    "<div><label class='flabel'>Network / program</label><input id='a-network' value='" + esc(a.network || "") + "'><p class='hint'>e.g. Amazon Associates, Awin, Impact, a CPA network — your own label.</p></div></div>" +
+    "<div class='grid2'><div><label class='flabel'>Slug</label><input id='a-slug' value='" + esc(a.slug) + "'><p class='hint'>Public path: /go/&lt;slug&gt;/</p></div>" +
+    "<div><label class='flabel'>Status</label><select id='a-status'>" + ["active", "paused"].map(s => "<option " + (a.status === s ? "selected" : "") + ">" + s + "</option>").join("") + "</select></div></div>" +
+    "<label class='flabel'>Destination URL (your full affiliate link, with your tag)</label><input id='a-url' value='" + esc(a.url || "") + "'>" +
+    "<div class='savebar'><button class='btn' id='saveAff'>Save entry to GitHub</button><button class='btn ghost' id='saveAffBack'>Save &amp; back to list</button></div>";
+  bindTopbar();
+  $("#backBtn").addEventListener("click", () => { editingAffiliateId = null; render(); });
+  const save = async back => {
+    a.name = $("#a-name").value.trim(); a.network = $("#a-network").value.trim();
+    a.slug = slugify($("#a-slug").value || a.name); a.status = $("#a-status").value; a.url = $("#a-url").value.trim();
+    if (await commitData("Update affiliate entry: " + (a.name || a.slug))){ if (back) editingAffiliateId = null; render(); }
+  };
+  $("#saveAff").addEventListener("click", () => save(false));
+  $("#saveAffBack").addEventListener("click", () => save(true));
+}
+
+/* ---------------- Supporters ---------------- */
+let editingSupporterId = null;
+function renderSupporters(v){
+  if (editingSupporterId !== null){ renderSupporterEditor(v); return; }
+  const rows = DATA.supporters.map(s =>
+    "<tr><td><strong>" + esc(s.name) + "</strong>" + (s.verified ? "<span class='badge-verified'>Verified supporter</span>" : "") + "</td><td>" + (s.amount ? "$" + esc(s.amount) : "—") + "</td><td>" + esc(s.date || "") + "</td>" +
+    "<td class='rowbtns'><button class='btn ghost small' data-edit='" + esc(s.id || s.name) + "'>Edit</button><button class='btn danger small' data-del='" + esc(s.id || s.name) + "'>Delete</button></td></tr>").join("");
+  v.innerHTML = topbar("Supporters", "<button class='btn small' id='newSup'>+ Add supporter</button>") +
+    "<p class='hint'>The supporter wall on the public site lists names from this list. Add a supporter only after you have confirmed the support yourself (e.g. in your Ko-fi dashboard). Support never influences recommendations — ever.</p>" +
+    (DATA.supporters.length ? "<table class='list'><tr><th>Name (shown on the wall)</th><th>Amount</th><th>Date</th><th></th></tr>" + rows + "</table>" : "<div class='empty-note'>No supporters yet — the public wall shows its honest empty state.</div>");
+  bindTopbar();
+  $("#newSup").addEventListener("click", () => {
+    const s = { id: "sup-" + Date.now().toString(36), name: "", amount: "", date: today(), verified: false };
+    DATA.supporters.push(s); editingSupporterId = s.id; render();
+  });
+  $$("[data-edit]", v).forEach(b => b.addEventListener("click", () => { editingSupporterId = b.dataset.edit; render(); }));
+  $$("[data-del]", v).forEach(b => b.addEventListener("click", async () => {
+    const s = DATA.supporters.find(x => (x.id || x.name) === b.dataset.del);
+    if (!confirm("Remove supporter '" + s.name + "' from the wall and commit?")) return;
+    DATA.supporters = DATA.supporters.filter(x => x !== s);
+    if (await commitData("Remove supporter: " + s.name)) render();
+  }));
+}
+function renderSupporterEditor(v){
+  const s = DATA.supporters.find(x => (x.id || x.name) === editingSupporterId);
+  if (!s){ editingSupporterId = null; renderSupporters(v); return; }
+  v.innerHTML = topbar("Edit supporter", "<button class='btn ghost small' id='backBtn'>&larr; Supporters</button>") +
+    "<div class='grid3'><div><label class='flabel'>Name (public, on the wall)</label><input id='s-name' value='" + esc(s.name) + "'></div>" +
+    "<div><label class='flabel'>Amount (optional, not shown on the wall)</label><input id='s-amount' type='number' step='0.01' value='" + esc(s.amount || "") + "'></div>" +
+    "<div><label class='flabel'>Date</label><input id='s-date' type='date' value='" + esc(s.date || "") + "'></div></div>" +
+    "<label class='checkline'><input type='checkbox' id='s-verified' " + (s.verified ? "checked" : "") + "> Verified — I confirmed this support myself</label>" +
+    "<div class='savebar'><button class='btn' id='saveSup'>Save supporter to GitHub</button><button class='btn ghost' id='saveSupBack'>Save &amp; back to list</button></div>";
+  bindTopbar();
+  $("#backBtn").addEventListener("click", () => { editingSupporterId = null; render(); });
+  const save = async back => {
+    s.name = $("#s-name").value.trim(); s.amount = $("#s-amount").value === "" ? "" : num($("#s-amount").value);
+    s.date = $("#s-date").value; s.verified = $("#s-verified").checked;
+    if (await commitData("Update supporter: " + (s.name || s.id))){ if (back) editingSupporterId = null; render(); }
+  };
+  $("#saveSup").addEventListener("click", () => save(false));
+  $("#saveSupBack").addEventListener("click", () => save(true));
+}
+
+/* ---------------- Comments (moderation queue) ---------------- */
+let commentFilter = "pending";
+function renderComments(v){
+  const all = DATA.comments;
+  const counts = { pending: 0, approved: 0, rejected: 0 };
+  all.forEach(c => { if (counts[c.status] !== undefined) counts[c.status]++; });
+  const shown = all.filter(c => commentFilter === "all" || c.status === commentFilter);
+  const cards = shown.map(c =>
+    "<div class='comment' data-cid='" + esc(c.id) + "'><div><strong>" + esc(c.name) + "</strong>" +
+    (c.verifiedSupporter ? "<span class='badge-verified'>Verified supporter</span>" : "") +
+    " " + statusPill(c.status) + "</div>" +
+    "<div class='meta'>" + esc(c.email || "") + " (private — never published) &middot; on /reviews/" + esc(c.articleSlug || "") + "/ &middot; " + esc(c.createdAt || "") + "</div>" +
+    "<div class='body'>" + esc(c.body) + "</div>" +
+    "<div style='display:flex;gap:8px;flex-wrap:wrap'>" +
+    (c.status !== "approved" ? "<button class='btn small' data-act='approve'>Approve</button>" : "") +
+    (c.status !== "rejected" ? "<button class='btn ghost small' data-act='reject'>Reject</button>" : "") +
+    "<button class='btn ghost small' data-act='verify'>" + (c.verifiedSupporter ? "Remove supporter mark" : "Mark as verified supporter") + "</button>" +
+    "<button class='btn danger small' data-act='delete'>Delete</button></div></div>").join("");
+  v.innerHTML = topbar("Comments — moderation queue") +
+    "<p class='hint'>Comments are moderated before anything appears on the site, and commenter emails are never published. New submissions will arrive here once the live submission Worker is connected (Phase 3) — until then this queue manages the <strong>comments</strong> array stored in data.json. Approve/reject changes are local until you press <strong>Save comment changes</strong>.</p>" +
+    "<div class='tabs'>" + ["pending", "approved", "rejected", "all"].map(f => "<button data-f='" + f + "' class='" + (commentFilter === f ? "active" : "") + "'>" + f + (f !== "all" ? " (" + counts[f] + ")" : " (" + all.length + ")") + "</button>").join("") + "</div>" +
+    (shown.length ? cards : "<div class='empty-note'>No " + esc(commentFilter) + " comments.</div>") +
+    "<div class='savebar'><button class='btn' id='saveComments'>Save comment changes to GitHub</button></div>";
+  bindTopbar();
+  $$(".tabs button", v).forEach(b => b.addEventListener("click", () => { commentFilter = b.dataset.f; render(); }));
+  $$(".comment", v).forEach(card => {
+    const c = all.find(x => x.id === card.dataset.cid);
+    $$("[data-act]", card).forEach(b => b.addEventListener("click", () => {
+      const act = b.dataset.act;
+      if (act === "approve"){ c.status = "approved"; logAction("Comment approved: " + c.id); }
+      if (act === "reject"){ c.status = "rejected"; logAction("Comment rejected: " + c.id); }
+      if (act === "verify"){ c.verifiedSupporter = !c.verifiedSupporter; logAction("Comment supporter mark " + (c.verifiedSupporter ? "added" : "removed") + ": " + c.id); }
+      if (act === "delete"){ if (!confirm("Delete this comment permanently?")) return; DATA.comments = DATA.comments.filter(x => x !== c); logAction("Comment deleted: " + c.id); }
+      markDirty(); render();
+    }));
+  });
+  $("#saveComments").addEventListener("click", async () => { if (await commitData("Moderate comments")) render(); });
+}
+
+/* ---------------- Pages ---------------- */
+let editingPageSlug = null;
+function renderPages(v){
+  if (editingPageSlug !== null){ renderPageEditor(v); return; }
+  const rows = Object.keys(DATA.pages).map(slug => {
+    const p = DATA.pages[slug];
+    return "<tr><td><strong>" + esc(p.title) + "</strong><br><span class='hint'>/" + esc(slug) + "/</span></td><td>" + esc((p.body || "").length) + " chars</td>" +
+      "<td class='rowbtns'><button class='btn ghost small' data-edit='" + esc(slug) + "'>Edit</button></td></tr>";
+  }).join("");
+  v.innerHTML = topbar("Pages") +
+    "<p class='hint'>The site's policy and support pages. Bodies are Markdown. The supporters page also gets the Ko-fi button and the supporter wall automatically.</p>" +
+    "<table class='list'><tr><th>Page</th><th>Body size</th><th></th></tr>" + rows + "</table>";
+  bindTopbar();
+  $$("[data-edit]", v).forEach(b => b.addEventListener("click", () => { editingPageSlug = b.dataset.edit; render(); }));
+}
+function renderPageEditor(v){
+  const p = DATA.pages[editingPageSlug];
+  if (!p){ editingPageSlug = null; renderPages(v); return; }
+  v.innerHTML = topbar("Edit page: /" + editingPageSlug + "/", "<button class='btn ghost small' id='backBtn'>&larr; All pages</button>") +
+    "<label class='flabel'>Title</label><input id='pg-title' value='" + esc(p.title) + "'>" +
+    "<label class='flabel'>SEO description</label><textarea id='pg-seo'>" + esc(p.seoDescription || "") + "</textarea>" +
+    "<label class='flabel'>Body (Markdown)</label><textarea class='md' id='pg-body'>" + esc(p.body || "") + "</textarea>" +
+    "<div class='savebar'><button class='btn' id='savePage'>Save page to GitHub</button><button class='btn ghost' id='savePageBack'>Save &amp; back to list</button></div>";
+  bindTopbar();
+  $("#backBtn").addEventListener("click", () => { editingPageSlug = null; render(); });
+  const save = async back => {
+    p.title = $("#pg-title").value.trim(); p.seoDescription = $("#pg-seo").value.trim(); p.body = $("#pg-body").value;
+    if (await commitData("Update page: " + editingPageSlug)){ if (back) editingPageSlug = null; render(); }
+  };
+  $("#savePage").addEventListener("click", () => save(false));
+  $("#savePageBack").addEventListener("click", () => save(true));
+}
+
+/* ---------------- Settings ---------------- */
+function renderSettings(v){
+  const S = DATA.settings, V = S.vpnProtection || { enabled: false, mode: "clicks" };
+  v.innerHTML = topbar("Settings") +
+    "<div class='grid2'><div><label class='flabel'>Site name</label><input id='set-name' value='" + esc(S.siteName || "") + "'></div>" +
+    "<div><label class='flabel'>Tagline</label><input id='set-tagline' value='" + esc(S.tagline || "") + "'></div></div>" +
+    "<div class='grid2'><div><label class='flabel'>Base URL</label><input id='set-base' value='" + esc(S.baseUrl || "") + "'></div>" +
+    "<div><label class='flabel'>Contact email (shown on the contact page when filled)</label><input id='set-email' value='" + esc(S.contactEmail || "") + "'></div></div>" +
+    "<label class='flabel'>Site description</label><textarea id='set-desc'>" + esc(S.description || "") + "</textarea>" +
+    "<div class='grid2'><div><label class='flabel'>Ko-fi page URL</label><input id='set-kofi' value='" + esc(S.kofiUrl || "") + "'><p class='hint'>When filled, a Support button appears on the supporters page.</p></div>" +
+    "<div><label class='flabel'>Amazon Associates tag</label><input id='set-amazon' value='" + esc(S.amazonTag || "") + "'><p class='hint'>Your own tag, entered by you. Used when you build Amazon links in the registry.</p></div></div>" +
+    "<label class='flabel'>Affiliate disclosure (shown on every guide)</label><textarea id='set-disc'>" + esc(S.affiliateDisclosure || "") + "</textarea>" +
+    "<h3 class='sec'>VPN / invalid-click protection</h3>" +
+    "<p class='hint'>Protection against fake and invalid clicks, so affiliate and CPA accounts stay safe. This dashboard only stores the setting; enforcement runs on free Cloudflare layers with the live systems (Phase 3).</p>" +
+    "<label class='checkline'><input type='checkbox' id='set-vpn-on' " + (V.enabled ? "checked" : "") + "> Protection enabled</label>" +
+    "<div class='radio-line'><label><input type='radio' name='vpnmode' value='clicks' " + (V.mode !== "site" ? "checked" : "") + "> Click-level (default) — affiliate/CPA links are checked when clicked, at /go/</label></div>" +
+    "<div class='radio-line'><label><input type='radio' name='vpnmode' value='site' " + (V.mode === "site" ? "checked" : "") + "> Full-site block — flagged visitors cannot browse the site at all</label></div>" +
+    "<div class='savebar'><button class='btn' id='saveSettings'>Save settings to GitHub</button></div>";
+  bindTopbar();
+  $("#saveSettings").addEventListener("click", async () => {
+    S.siteName = $("#set-name").value.trim(); S.tagline = $("#set-tagline").value.trim();
+    S.baseUrl = $("#set-base").value.trim(); S.contactEmail = $("#set-email").value.trim();
+    S.description = $("#set-desc").value.trim(); S.kofiUrl = $("#set-kofi").value.trim();
+    S.amazonTag = $("#set-amazon").value.trim(); S.affiliateDisclosure = $("#set-disc").value.trim();
+    S.vpnProtection = { enabled: $("#set-vpn-on").checked, mode: ($("input[name='vpnmode']:checked") || {}).value || "clicks" };
+    if (await commitData("Update site settings")) render();
+  });
+}
+
+/* ---------------- Backup ---------------- */
+function renderBackup(v){
+  let snapInfo = "No pre-restore snapshot stored in this browser.";
+  try { const s = localStorage.getItem(LS_SNAP); if (s){ const o = JSON.parse(s); snapInfo = "A pre-restore snapshot from " + esc(o.ts) + " is stored in this browser."; } } catch (e) {}
+  v.innerHTML = topbar("Backup") +
+    "<h3 class='sec'>Export</h3><p class='hint'>Download the complete data.json exactly as currently loaded (including any unsaved on-screen state is NOT included — export reflects the last loaded/saved data plus edits made in this session's memory).</p>" +
+    "<p><button class='btn' id='exportBtn'>Download data.json</button></p>" +
+    "<h3 class='sec'>Restore</h3><p class='hint'>Restore replaces the entire data.json on GitHub with the file you choose. Before anything is replaced, the current data is snapshotted into this browser's local storage, so a bad restore can be undone from this same screen.</p>" +
+    "<p><input type='file' id='restoreFile' accept='.json,application/json' style='max-width:420px'></p>" +
+    "<p><button class='btn danger' id='restoreBtn'>Restore this file to GitHub</button></p>" +
+    "<h3 class='sec'>Pre-restore snapshot</h3><p class='hint'>" + snapInfo + "</p>" +
+    "<p><button class='btn ghost' id='snapBtn'>Restore the snapshot</button></p>";
+  bindTopbar();
+  $("#exportBtn").addEventListener("click", () => {
+    const blob = new Blob([JSON.stringify(DATA, null, 2)], { type: "application/json" });
+    const u = URL.createObjectURL(blob);
+    const a = document.createElement("a"); a.href = u; a.download = "data.json"; a.click();
+    setTimeout(() => URL.revokeObjectURL(u), 3000);
+    logAction("Exported data.json backup");
+    toast("Backup downloaded.", "ok");
+  });
+  $("#restoreBtn").addEventListener("click", async () => {
+    const f = $("#restoreFile").files[0];
+    if (!f){ toast("Choose a backup file first.", "err"); return; }
+    let parsed;
+    try { parsed = JSON.parse(await f.text()); } catch (e) { toast("That file is not valid JSON.", "err"); return; }
+    if (!parsed || typeof parsed !== "object" || !parsed.settings || !Array.isArray(parsed.articles)){ toast("That file does not look like a NormanPicks data.json (needs settings + articles).", "err"); return; }
+    if (!confirm("Replace the ENTIRE data.json on GitHub with this file? The current data is snapshotted in this browser first.")) return;
+    try { localStorage.setItem(LS_SNAP, JSON.stringify({ ts: new Date().toISOString(), data: DATA })); } catch (e) {}
+    DATA = parsed;
+    ["categories", "brands", "products", "articles", "deals", "affiliates", "supporters", "comments"].forEach(k => { if (!Array.isArray(DATA[k])) DATA[k] = []; });
+    DATA.pages = DATA.pages || {}; DATA.settings = DATA.settings || {};
+    logAction("Restored data.json from a backup file");
+    if (await commitData("Restore data.json from backup")) render();
+  });
+  $("#snapBtn").addEventListener("click", async () => {
+    let o = null;
+    try { o = JSON.parse(localStorage.getItem(LS_SNAP) || "null"); } catch (e) {}
+    if (!o || !o.data){ toast("No snapshot stored in this browser.", "err"); return; }
+    if (!confirm("Replace data.json on GitHub with the snapshot from " + o.ts + "?")) return;
+    DATA = o.data;
+    logAction("Restored the pre-restore snapshot (" + o.ts + ")");
+    if (await commitData("Restore pre-restore snapshot")) render();
+  });
+}
+
+/* ---------------- Activity log ---------------- */
+function renderActivity(v){
+  let log = [];
+  try { log = JSON.parse(localStorage.getItem(LS_LOG) || "[]"); } catch (e) {}
+  v.innerHTML = topbar("Activity log", "<button class='btn ghost small' id='clearLog'>Clear log</button>") +
+    "<p class='hint'>This log lives in this browser only (local storage). It records dashboard actions on this device — it is not published anywhere.</p>" +
+    (log.length ? "<ul class='loglist'>" + log.map(e => "<li><span class='ts'>" + esc(e.ts) + "</span> — " + esc(e.action) + "</li>").join("") + "</ul>" : "<div class='empty-note'>No activity recorded yet on this device.</div>");
+  bindTopbar();
+  $("#clearLog").addEventListener("click", () => { try { localStorage.removeItem(LS_LOG); } catch (e) {} render(); });
+}
+
+/* ---------------- connect / boot ---------------- */
+async function connect(tok){
+  token = tok;
+  try {
+    await loadData();
+    try { localStorage.setItem(LS_TOKEN, token); } catch (e) {}
+    logAction("Connected to GitHub (normanmed/NormanPicks)");
+    $("#connectScreen").style.display = "none";
+    $("#app").style.display = "block";
+    setDirty(false);
+    render();
+    return true;
+  } catch (e) {
+    token = "";
+    try { localStorage.removeItem(LS_TOKEN); } catch (err) {}
+    const box = $("#connectErr");
+    box.style.display = "block";
+    box.textContent = e.status === 401 ? "GitHub rejected this token (401). Check that it is a fine-grained token with Contents read/write on the NormanPicks repository." : "Connection failed: " + e.message;
+    return false;
+  }
+}
+$("#connectBtn").addEventListener("click", () => { const t = $("#tokenInput").value.trim(); if (t) connect(t); });
+$("#tokenInput").addEventListener("keydown", e => { if (e.key === "Enter"){ const t = $("#tokenInput").value.trim(); if (t) connect(t); } });
+$("#disconnectBtn").addEventListener("click", () => {
+  try { localStorage.removeItem(LS_TOKEN); } catch (e) {}
+  logAction("Disconnected (token forgotten)");
+  location.reload();
+});
+(function boot(){
+  let saved = "";
+  try { saved = localStorage.getItem(LS_TOKEN) || ""; } catch (e) {}
+  if (saved) connect(saved);
+})();
+</script>
+</body>
+</html>
