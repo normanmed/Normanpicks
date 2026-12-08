@@ -601,7 +601,84 @@ def build_search_index(shown_articles, shown_editorial=None):
     return idx
 
 
-def page(title, desc, path, body, draft=False, noindex=False, head_extra="", og_image="", og_type="website", with_canonical=True):
+# ------------------------------------------------------- reading settings
+# Reader-side only (article + guide pages): an "Aa" control in the
+# meta-bar. The CORE is text size (A- / A+ stepping through 4 steps);
+# font (Serif/Sans) and line spacing (Compact/Comfortable) are small
+# secondary rows; Reset restores defaults. State persists in
+# localStorage 'np_reading' as {"s":0..3,"f":"serif|sans","l":"compact|comfort"}
+# and is applied via data-read-* attributes on <html> (CSS vars in
+# style.css). READING_APPLY_SCRIPT runs in <head> before the stylesheet
+# paints so a returning reader never sees a flash of default type.
+READING_APPLY_SCRIPT = ("<script>(function(){try{var r=JSON.parse(localStorage.getItem('np_reading')||'null');"
+                        "if(r){var h=document.documentElement;"
+                        "if(r.s!=null)h.setAttribute('data-read-size',r.s);"
+                        "if(r.f)h.setAttribute('data-read-font',r.f);"
+                        "if(r.l)h.setAttribute('data-read-lh',r.l);}}catch(e){}})();</script>")
+
+READING_JS = """<script>(function(){
+var btn=document.getElementById('readBtn'),panel=document.getElementById('readPanel');
+if(!btn||!panel)return;
+var KEY='np_reading',DEF={s:1,f:'serif',l:'comfort'},NAMES=['Small','Medium','Large','Extra large'];
+var st={s:DEF.s,f:DEF.f,l:DEF.l};
+try{var raw=localStorage.getItem(KEY);if(raw){var p=JSON.parse(raw);
+  st={s:(p.s>=0&&p.s<=3)?p.s:DEF.s,f:p.f==='sans'?'sans':'serif',l:p.l==='compact'?'compact':'comfort'};}}catch(e){}
+var root=document.documentElement;
+var minus=document.getElementById('readMinus'),plus=document.getElementById('readPlus'),
+    nameEl=document.getElementById('readSizeName');
+function apply(){
+  root.setAttribute('data-read-size',st.s);
+  root.setAttribute('data-read-font',st.f);
+  root.setAttribute('data-read-lh',st.l);
+  if(nameEl)nameEl.textContent=NAMES[st.s];
+  if(minus)minus.disabled=st.s<=0;
+  if(plus)plus.disabled=st.s>=3;
+  panel.querySelectorAll('[data-rfont]').forEach(function(b){
+    b.setAttribute('aria-pressed',b.getAttribute('data-rfont')===st.f?'true':'false');});
+  panel.querySelectorAll('[data-rlh]').forEach(function(b){
+    b.setAttribute('aria-pressed',b.getAttribute('data-rlh')===st.l?'true':'false');});
+}
+function change(){apply();try{localStorage.setItem(KEY,JSON.stringify(st));}catch(e){}}
+function close(){if(!panel.hidden){panel.hidden=true;btn.setAttribute('aria-expanded','false');}}
+btn.addEventListener('click',function(e){e.stopPropagation();
+  var open=panel.hidden;panel.hidden=!open;btn.setAttribute('aria-expanded',open?'true':'false');});
+panel.addEventListener('click',function(e){e.stopPropagation();});
+document.addEventListener('click',close);
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();}});
+if(minus)minus.addEventListener('click',function(){if(st.s>0){st.s--;change();}});
+if(plus)plus.addEventListener('click',function(){if(st.s<3){st.s++;change();}});
+panel.querySelectorAll('[data-rfont]').forEach(function(b){
+  b.addEventListener('click',function(){st.f=b.getAttribute('data-rfont');change();});});
+panel.querySelectorAll('[data-rlh]').forEach(function(b){
+  b.addEventListener('click',function(){st.l=b.getAttribute('data-rlh');change();});});
+var reset=document.getElementById('readReset');
+if(reset)reset.addEventListener('click',function(){
+  st={s:DEF.s,f:DEF.f,l:DEF.l};
+  try{localStorage.removeItem(KEY);}catch(e){}
+  apply();});
+apply();
+})();</script>"""
+
+
+def reading_ctl_html():
+    """The 'Aa' reading-settings control for the meta-bar of article
+    and guide pages (see READING_APPLY_SCRIPT / READING_JS)."""
+    return """<div class="read-ctl">
+<button class="read-btn" id="readBtn" aria-label="Reading settings" aria-haspopup="true" aria-expanded="false"><span aria-hidden="true">Aa</span></button>
+<div class="read-panel" id="readPanel" role="group" aria-label="Reading settings" hidden>
+<div class="rp-row rp-size-row">
+<button class="rp-step" id="readMinus" aria-label="Decrease text size"><span class="rp-a-sm" aria-hidden="true">A</span>&minus;</button>
+<span class="rp-size-name" id="readSizeName">Medium</span>
+<button class="rp-step" id="readPlus" aria-label="Increase text size"><span class="rp-a-lg" aria-hidden="true">A</span>+</button>
+</div>
+<div class="rp-row"><span class="rp-label">Font</span><div class="rp-seg" role="group" aria-label="Font"><button data-rfont="serif" aria-pressed="true">Serif</button><button data-rfont="sans" aria-pressed="false">Sans</button></div></div>
+<div class="rp-row"><span class="rp-label">Spacing</span><div class="rp-seg" role="group" aria-label="Line spacing"><button data-rlh="compact" aria-pressed="false">Compact</button><button data-rlh="comfort" aria-pressed="true">Comfortable</button></div></div>
+<button class="rp-reset" id="readReset">Reset to defaults</button>
+</div>
+</div>"""
+
+
+def page(title, desc, path, body, draft=False, noindex=False, head_extra="", og_image="", og_type="website", with_canonical=True, reading=False):
     # W2: title template (%title% / %site%) — empty/absent keeps titles
     # byte-identical; default description fallback; default OG image.
     _tmpl = _seo_str("titleTemplate")
@@ -630,7 +707,7 @@ def page(title, desc, path, body, draft=False, noindex=False, head_extra="", og_
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#141517" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<script>(function(){{try{{var t=localStorage.getItem('np-theme');if(!t){{t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}}document.documentElement.setAttribute('data-theme',t);}}catch(e){{document.documentElement.setAttribute('data-theme','light');}}}})();</script>
+<script>(function(){{try{{var t=localStorage.getItem('np-theme');if(!t){{t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}}document.documentElement.setAttribute('data-theme',t);}}catch(e){{document.documentElement.setAttribute('data-theme','light');}}}})();</script>{READING_APPLY_SCRIPT if reading else ""}
 <link rel="alternate" type="application/rss+xml" title="{esc(S['siteName'])} Guides" href="{esc(RSS_URL)}">
 <title>{esc(display_title)}</title>
 <meta name="description" content="{esc(desc)}">
@@ -716,7 +793,7 @@ def page(title, desc, path, body, draft=False, noindex=False, head_extra="", og_
 <p>{esc(S['affiliateDisclosure'])} <a href="/affiliate-disclosure/">Full disclosure</a></p>
 </div></div>
 </footer>
-{_scripts()}
+{_scripts()}{READING_JS if reading else ""}
 </body>
 </html>
 """
@@ -2039,6 +2116,7 @@ def build_article(a):
 <div class="meta-bar">
 <div class="who"><span class="avatar-plate">{esc(initials(author_name(a)))}</span><div><b>By {author_link_html(a)}</b><span>Last updated {fmt_date(updated)} &middot; {a['readTimeMinutes']} min read</span></div></div>
 {share}
+{reading_ctl_html()}
 </div>
 </header>
 <div class="article-hero">{plate("icon", "", a['category'], icon_name=cic, ratio="ratio-16x9")}</div>
@@ -2061,7 +2139,7 @@ def build_article(a):
           page(a["seoTitle"] or a["title"], a["seoDescription"] or a["excerpt"], f"/reviews/{a['slug']}/", body,
                draft=(a["status"] != "published"),
                head_extra=head_extra, og_type="article",
-               og_image=og_image))
+               og_image=og_image, reading=True))
 
 
 def build_article_page(a):
@@ -2155,6 +2233,7 @@ def build_article_page(a):
 <div class="meta-bar">
 <div class="who"><span class="avatar-plate">{esc(initials(author_name(a)))}</span><div><b>By {author_link_html(a)}</b><span>Last updated {fmt_date(updated)} &middot; {a['readTimeMinutes']} min read</span></div></div>
 {share}
+{reading_ctl_html()}
 </div>
 </header>
 <div class="article-hero">{plate("icon", "", a['category'], icon_name=cic, ratio="ratio-16x9")}</div>
@@ -2175,7 +2254,7 @@ def build_article_page(a):
                f"/articles/{a['slug']}/", body,
                draft=(a["status"] != "published"),
                head_extra=head_extra, og_type="article",
-               og_image=og_image))
+               og_image=og_image, reading=True))
 
 
 def build_deals(shown_deals, shown_articles):

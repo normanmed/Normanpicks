@@ -339,6 +339,44 @@ section.block{padding:40px 0}
   display:inline-flex;align-items:center;justify-content:center;color:var(--ink);cursor:pointer;padding:0}
 .share-btn:hover{background:var(--line);text-decoration:none}
 .share-btn .ic{width:18px;height:18px}
+/* reader reading settings: quiet "Aa" button in the meta-bar + a small
+   inline dropdown panel (no popup/modal behaviour). Paper surface,
+   hairline border, crimson reserved for the active states. */
+.read-ctl{position:relative;flex:0 0 auto}
+.read-btn{width:40px;height:40px;border-radius:50%;background:var(--fill);border:none;
+  cursor:pointer;color:var(--ink);font-family:var(--serif);font-weight:700;font-size:1.02rem;
+  display:inline-flex;align-items:center;justify-content:center;padding:0}
+.read-btn:hover{background:var(--line)}
+.read-btn[aria-expanded="true"]{background:var(--accent-tint);color:var(--accent)}
+.read-panel{position:absolute;right:0;top:calc(100% + 10px);z-index:60;width:264px;
+  background:var(--surface);border:1px solid var(--line);border-radius:12px;
+  box-shadow:0 14px 34px rgba(20,10,8,.14),0 2px 8px rgba(20,10,8,.07);
+  padding:12px 14px;font-family:var(--sans)}
+.read-panel[hidden]{display:none}
+.rp-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 0}
+.rp-row + .rp-row{border-top:1px solid var(--line-soft)}
+.rp-label{font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.rp-size-row{justify-content:space-between}
+.rp-step{width:44px;height:40px;border-radius:999px;border:1px solid var(--line);
+  background:var(--surface);color:var(--ink);cursor:pointer;font-family:var(--sans);
+  font-weight:800;display:inline-flex;align-items:center;justify-content:center;gap:1px;padding:0}
+.rp-step:hover:not(:disabled){background:var(--fill)}
+.rp-step:disabled{opacity:.35;cursor:default}
+.rp-step .rp-a-sm{font-size:.78rem}
+.rp-step .rp-a-lg{font-size:1.12rem}
+.rp-size-name{font-size:.86rem;font-weight:700;color:var(--ink)}
+.rp-seg{display:inline-flex;background:var(--fill);border-radius:999px;padding:3px;gap:2px}
+.rp-seg button{border:none;background:transparent;color:var(--muted);cursor:pointer;
+  font-family:var(--sans);font-size:.8rem;font-weight:700;border-radius:999px;padding:5px 11px}
+.rp-seg button[aria-pressed="true"]{background:var(--surface);color:var(--accent);
+  box-shadow:0 1px 4px rgba(20,10,8,.12)}
+.rp-reset{width:100%;margin-top:8px;border:none;background:transparent;color:var(--muted);
+  font-family:var(--sans);font-size:.8rem;font-weight:700;cursor:pointer;padding:6px 0 2px;
+  border-top:1px solid var(--line-soft)}
+.rp-reset:hover{color:var(--accent)}
+@media (max-width:700px){
+  .read-panel{left:0;right:auto}
+}
 .article-hero{max-width:1000px;margin:24px auto 0;padding:0 20px}
 .article-disclosure{font-size:.82rem;color:var(--muted);margin:0 0 22px;font-family:var(--sans)}
 .article-disclosure a{color:var(--muted);text-decoration:underline}
@@ -369,11 +407,23 @@ section.block{padding:40px 0}
 .glance-row .glance-name:hover{color:var(--accent);text-decoration:none}
 .glance-row .glance-link{margin-left:auto;font-weight:700;font-size:.9rem;white-space:nowrap}
 
-/* article body typography */
-.article-body{font-family:var(--serif);font-size:1.13rem;line-height:1.65;color:var(--ink-soft);padding-bottom:8px}
-.article-body h2{font-family:var(--sans);font-size:1.6rem;font-weight:800;color:var(--ink);
+/* article body typography — reader reading settings (the "Aa" control
+   on article/guide pages) drive --read-scale / --read-font / --read-lh
+   via data-read-* attributes on <html>, set pre-paint from
+   localStorage 'np_reading'. Defaults reproduce the stock look
+   exactly: scale 1, serif, line-height 1.65. Body headings are sized
+   in em so they step together with the text size. */
+html[data-read-size="0"]{--read-scale:.92}
+html[data-read-size="2"]{--read-scale:1.13}
+html[data-read-size="3"]{--read-scale:1.26}
+html[data-read-font="sans"]{--read-font:var(--sans)}
+html[data-read-lh="compact"]{--read-lh:1.45}
+.article-body{font-family:var(--read-font,var(--serif));
+  font-size:calc(1.13rem * var(--read-scale,1));line-height:var(--read-lh,1.65);
+  color:var(--ink-soft);padding-bottom:8px}
+.article-body h2{font-family:var(--sans);font-size:1.42em;font-weight:800;color:var(--ink);
   margin:1.6em 0 .55em;letter-spacing:-0.02em}
-.article-body h3{font-family:var(--sans);font-size:1.18rem;font-weight:800;color:var(--ink);margin:1.35em 0 .45em}
+.article-body h3{font-family:var(--sans);font-size:1.04em;font-weight:800;color:var(--ink);margin:1.35em 0 .45em}
 .article-body hr{border:none;border-top:1px solid var(--line);margin:2.2em 0}
 .article-body ul,.article-body ol{margin:0 0 1.1em;padding-left:24px}
 .article-body li{margin:.35em 0}
@@ -403,28 +453,22 @@ td.c,th.c{text-align:center}
 /* compact in-content product card (inserted <product-card> tokens):
    image/plate + brand + name + one-line verdict + one price block.
    Eye-catching but still newspaper-form: a 2px crimson-accent border,
-   a soft shadow, a filled crimson "Buy now from here" button and a
-   gentle shine sweep. Theme-var colours only (button via the stable
-   --btn-accent-* tokens), so it reads correctly in dark mode too.
-   All motion is subtle and fully disabled under
-   prefers-reduced-motion. */
+   a soft shadow and a filled crimson "Buy now from here" button.
+   Theme-var colours only (button via the stable --btn-accent-*
+   tokens), so it reads correctly in dark mode too. CALM by owner
+   request: no looping animation at all — the only motion is a
+   subtle hover lift on devices that hover, and everything is fully
+   static under prefers-reduced-motion. */
 .mini-card{display:flex;gap:14px;align-items:center;background:var(--surface);
   border:2px solid var(--accent-tint);
   border-color:color-mix(in srgb,var(--accent) 45%,transparent);
   border-radius:14px;padding:14px 16px;margin:24px 0;position:relative;
   overflow:hidden;box-shadow:0 10px 28px rgba(20,10,8,.10),0 2px 6px rgba(20,10,8,.06);
   transition:transform .25s ease,box-shadow .25s ease}
-.mini-card::after{content:"";position:absolute;inset:0;pointer-events:none;
-  background:linear-gradient(115deg,transparent 32%,rgba(255,255,255,.22) 48%,
-  rgba(255,255,255,.05) 56%,transparent 72%);
-  transform:translateX(-130%) skewX(-10deg);
-  animation:mc-shine 5.5s ease-in-out infinite}
-@keyframes mc-shine{
-  0%{transform:translateX(-130%) skewX(-10deg)}
-  22%{transform:translateX(130%) skewX(-10deg)}
-  100%{transform:translateX(130%) skewX(-10deg)}}
-.mini-card:hover{transform:translateY(-2px);
-  box-shadow:0 16px 36px rgba(20,10,8,.16),0 4px 10px rgba(20,10,8,.08)}
+@media (hover:hover){
+  .mini-card:hover{transform:translateY(-2px);
+    box-shadow:0 16px 36px rgba(20,10,8,.16),0 4px 10px rgba(20,10,8,.08)}
+}
 .mc-media{flex:0 0 96px;width:96px;height:96px}
 .mc-media img{width:96px;height:96px;object-fit:cover;border-radius:10px}
 .mc-media .plate{width:96px;height:96px;border-radius:10px}
@@ -448,18 +492,11 @@ td.c,th.c{text-align:center}
 .mini-card .mc-view{display:inline-flex;align-items:center;justify-content:center;
   background:var(--btn-accent-bg);color:#fff;border-radius:999px;
   padding:9px 16px;font-family:var(--sans);font-weight:800;font-size:.9rem;
-  line-height:1.2;white-space:nowrap;
-  animation:mc-pulse 2.4s ease-out infinite}
+  line-height:1.2;white-space:nowrap}
 .mini-card .mc-view:hover{background:var(--btn-accent-hover);color:#fff;text-decoration:none}
-@keyframes mc-pulse{
-  0%{box-shadow:0 0 0 0 rgba(176,42,33,.40)}
-  70%{box-shadow:0 0 0 9px rgba(176,42,33,0)}
-  100%{box-shadow:0 0 0 0 rgba(176,42,33,0)}}
 @media (prefers-reduced-motion:reduce){
   .mini-card{transition:none}
-  .mini-card::after{display:none;animation:none}
-  .mini-card:hover{transform:none}
-  .mini-card .mc-view{animation:none}}
+  .mini-card:hover{transform:none}}
 @media (max-width:600px){
   .mini-card{flex-wrap:wrap}
   .mc-buy{flex-direction:row;align-items:center;flex-wrap:wrap;width:100%;
@@ -779,7 +816,7 @@ img.author-avatar-lg{width:88px;height:88px;flex:0 0 88px}
   font-family:var(--sans);font-size:.92rem;color:var(--ink-soft);margin-top:26px;max-width:560px}
 .hp-field{position:absolute;left:-9999px;top:-9999px;width:1px;height:1px;overflow:hidden}
 @media print{
-  .site-header,.finder-zone,.disclosure-line,.article-side,.share-row,
+  .site-header,.finder-zone,.disclosure-line,.article-side,.share-row,.read-ctl,
   .mobile-pick-bar,.site-footer,.toc-bar,.draft-banner{display:none !important}
   .article-layout{display:block}
   body{background:#fff;color:#000}
