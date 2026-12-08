@@ -70,6 +70,23 @@ def short_desc(text, limit=150):
     return t[:limit].rsplit(" ", 1)[0].rstrip(",;:") + "&hellip;"
 
 
+def card_desc(text, limit=90):
+    """Card/index one-liner: the description cut BEFORE its ', compared on'
+    clause (every category description repeats that methodological clause,
+    which made the cards tall and copy-pasted). Without the clause, trim to
+    ~limit chars at a word boundary. Full text stays on the category page."""
+    t = " ".join(str(text).split())
+    low = t.lower()
+    cuts = [i for i in (low.find(", compared on"), low.find(" — compared on")) if i > 0]
+    idx = min(cuts) if cuts else -1
+    if idx > 0:
+        head = t[:idx].rstrip(" ,;:")
+        return head if head.endswith((".", "!", "?")) else head + "."
+    if len(t) <= limit:
+        return t
+    return t[:limit].rsplit(" ", 1)[0].rstrip(",;:") + "…"
+
+
 # ---------------------------------------------------------------- icons
 # Hand-drawn lucide-style stroke icons (24x24, stroke currentColor).
 _ICON_PATHS = {
@@ -134,7 +151,7 @@ def plate(kind, label, sub="", icon_name=None, ratio="ratio-16x10"):
     if kind == "brand":
         inner = f'<span class="plate-brand">{esc(label)}<span>.</span></span>'
     elif icon_name:
-        inner = f'<span class="plate-ic">{icon(icon_name, "")}</span>'
+        inner = f'<span class="plate-ic">{icon(icon_name, "ic")}</span>'
     else:
         inner = f'<span class="plate-brand">{esc(label)}<span>.</span></span>'
     chip = f'<span class="plate-chip">{esc(sub)}</span>' if sub else ""
@@ -502,18 +519,15 @@ def build_home(published, shown_articles):
     # --- categories
     tiles = ""
     for c in DATA["categories"]:
-        subs = '<span class="sep">&middot;</span>'.join(
-            f'<a href="/categories/{esc(c["slug"])}/">{esc(x)}</a>' for x in c["subcategories"])
         tiles += f"""<div class="cat-tile">
 <div class="ct-top"><span class="cat-ic">{icon(c.get("iconName", "book-open"))}</span><h3><a href="/categories/{esc(c['slug'])}/">{esc(c['name'])}</a></h3></div>
-<p>{esc(short_desc(c['description']))}</p>
-<div class="subs">{subs}</div>
+<p>{esc(card_desc(c['description']))}</p>
 <p class="ct-state">{esc(cat_state_text(c))}</p></div>"""
     # --- latest guides
     if shown_articles:
         guides = '<div class="grid grid-3">' + "".join(guide_card(a) for a in shown_articles[:3]) + "</div>"
     else:
-        guides = ('<div class="empty-state">' + icon("book-open") +
+        guides = ('<div class="empty-state">' + icon("book-open", "ic ic-32") +
                   '<strong>No guides published yet.</strong>'
                   '<p>Our first guides are in research now. Nothing appears here until it is '
                   'researched, checked and ready.</p></div>')
@@ -575,9 +589,9 @@ def build_home(published, shown_articles):
 <section class="block method-band"><div class="wrap">
 <div class="section-head"><h2>How a NormanPicks Guide Is Made</h2><a class="view-all" href="/how-we-review/">Full Methodology {icon("arrow-right")}</a></div>
 <div class="method-grid">
-<div class="method-card"><div class="num">01</div>{icon("book-open")}<h3>Published record first</h3><p>Official specifications, manufacturer data and independent published reviews, cross-checked against each other.</p></div>
-<div class="method-card"><div class="num">02</div>{icon("users")}<h3>Owner feedback at scale</h3><p>Large samples of verified-purchase reviews, read for recurring strengths and recurring faults.</p></div>
-<div class="method-card"><div class="num">03</div>{icon("scale")}<h3>Scores with a stated basis</h3><p>Every research score says what it rests on. We never present research as laboratory testing.</p></div>
+<div class="method-card"><div class="num">01</div>{icon("book-open", "ic ic-28")}<h3>Published record first</h3><p>Official specifications, manufacturer data and independent published reviews, cross-checked against each other.</p></div>
+<div class="method-card"><div class="num">02</div>{icon("users", "ic ic-28")}<h3>Owner feedback at scale</h3><p>Large samples of verified-purchase reviews, read for recurring strengths and recurring faults.</p></div>
+<div class="method-card"><div class="num">03</div>{icon("scale", "ic ic-28")}<h3>Scores with a stated basis</h3><p>Every research score says what it rests on. We never present research as laboratory testing.</p></div>
 </div>
 </div></section>
 <section class="block support-band"><div class="wrap">
@@ -602,7 +616,7 @@ def build_category(c, shown_articles):
     if arts:
         listing = '<div class="grid grid-3">' + "".join(guide_card(a) for a in arts) + "</div>"
     else:
-        listing = ('<div class="empty-state">' + icon(c.get("iconName", "book-open")) +
+        listing = ('<div class="empty-state">' + icon(c.get("iconName", "book-open"), "ic ic-32") +
                    '<strong>Guides in research.</strong>'
                    '<p>No guides have been published in this category yet. The first guides here are '
                    'being researched now — on official specifications, manufacturer data and verified '
@@ -628,8 +642,7 @@ def build_categories_index():
         subs = " &middot; ".join(esc(x) for x in c["subcategories"][:5])
         rows += f"""<a class="cat-row" href="/categories/{esc(c['slug'])}/">
 <span class="cat-ic">{icon(c.get("iconName", "book-open"))}</span>
-<span><span class="cr-name">{esc(c['name'])}</span><span class="cr-desc" style="display:block">{esc(short_desc(c['description']))}</span></span>
-<span class="cr-subs">{subs}</span>
+<span class="cr-main"><span class="cr-name">{esc(c['name'])}</span><span class="cr-subs">{subs}</span></span>
 <span class="cr-state">{esc(cat_state_text(c))}</span>
 <span class="cr-arrow">{icon("arrow-right")}</span></a>"""
     body = f"""<div class="wrap">
@@ -761,7 +774,7 @@ def build_deals(shown_deals, shown_articles):
     if shown_deals:
         cards = '<div class="grid grid-3">' + "".join(deal_card(d, shown_articles) for d in shown_deals) + "</div>"
     else:
-        cards = ('<div class="empty-state">' + icon("flame") +
+        cards = ('<div class="empty-state">' + icon("flame", "ic ic-32") +
                  '<strong>No verified deals right now.</strong>'
                  '<p>We only list a deal once its price has been checked. This page fills '
                  'when a real price drop is verified — and empties when it ends.</p></div>')
