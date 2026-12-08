@@ -1187,6 +1187,10 @@ Object.assign(STR.ar, {
   au_del_plain:"ما عندو حتى محتوى مرتبط — الحذف آمن.", f_role:"الدور", f_avatar:"رابط الصورة الرمزية",
   news_about_t:"أخبار المنتجات والتجارة", news_about_b:"هاد القسم غادي يعرض أخبار صناعة المنتجات والتجزئة (إطلاقات، أسعار، استدعاءات، نتائج شركات) من مجمّعات الخلاصات — كتوصل في المرحلة 3. حتى لديك الساعة ما كيتعرض والو بدل اختراع أخبار.",
   trends_about_t:"مراقبة الترند حسب القسم والمنتج", trends_about_b:"هاد القسم غادي يعرض اتجاهات الأقسام والمنتجات (شنو كيطلع وشنو كيهبط في البحث والاهتمام) من مجمّعات الخلاصات — كتوصل في المرحلة 3. حتى لديك الساعة ما كيتعرض والو بدل اختراع أرقام.",
+  bs_desk_t:"الأكثر مبيعاً في أمازون — مكتب البحث", bs_desk_b:"أمازون كيحظر الوصول الآلي، فحتى حاجة ما كتتجمع تلقائياً هنا: افتح صفحة الأكثر مبيعاً الحية ديال أي قسم، انسخ عناوين المنتجات الأولى، والصقها في صندوق الاستيراد. القوائم المستوردة كتتخزن في data.json مع تاريخها. ومن أي عنوان تقدر تبدأ سجل بحث منتج بنقرة واحدة.",
+  bs_open:"افتح الأكثر مبيعاً ↗", bs_no_harvest:"لا حصاد بعد — افتح صفحة الأكثر مبيعاً والصق العناوين الأولى هنا.", bs_harvested:"جُمعت في", bs_source:"المصدر: Amazon Best Sellers",
+  bs_import_ph:"عنوان منتج واحد في كل سطر، بترتيب الرتبة (كيتحتفظ غير بأول 10)", bs_import_btn:"استيراد القائمة", bs_start:"ابدأ البحث", bs_in_products:"في المنتجات ✓",
+  bs_imported:"تم استيراد قائمة الأكثر مبيعاً", bs_created:"بدأ البحث", bs_dup:"موجود أصلاً في المنتجات — لم يُكرَّر البحث", bs_import_empty:"الصق عنواناً واحداً على الأقل أولاً",
   pick_shared_warn:"⚠ التعديل هنا كيبدّل المنتج المشترك فين ما ظهر — في كل دليل وفي الكتالوج.",
   open_product:"افتح في محرر المنتجات",
   cl_t:"رابط الإغلاق", cl_label:"نص الرابط", cl_url:"رابط الإغلاق (URL)", cl_note:"ملاحظة (اختيارية)",
@@ -1229,6 +1233,10 @@ Object.assign(STR.en, {
   au_del_plain:"They have no linked content — safe to delete.", f_role:"Role", f_avatar:"Avatar URL",
   news_about_t:"Product & retail industry news", news_about_b:"This section will show product and retail industry news (launches, pricing, recalls, company results) from the feed fetchers — arriving in Phase 3. Until then nothing is shown here rather than inventing headlines.",
   trends_about_t:"Category & product trend watch", trends_about_b:"This section will show category and product trends (what is rising and falling in search and interest) from the feed fetchers — arriving in Phase 3. Until then nothing is shown here rather than inventing numbers.",
+  bs_desk_t:"Amazon Best Sellers — research desk", bs_desk_b:"Amazon blocks automated access, so nothing is scraped here: open the live Best Sellers page for a category, copy the top product titles, and paste them into the import box. Imported lists are stored in data.json with their harvest date. From any title you can start a product research record in one click.",
+  bs_open:"Open Best Sellers ↗", bs_no_harvest:"No harvest yet — open the Best Sellers page and paste the top titles below.", bs_harvested:"Harvested", bs_source:"Source: Amazon Best Sellers",
+  bs_import_ph:"One product title per line, in rank order (only the top 10 are kept)", bs_import_btn:"Import list", bs_start:"Start research", bs_in_products:"In products ✓",
+  bs_imported:"Best Sellers list imported", bs_created:"Research started", bs_dup:"Already in products — research not duplicated", bs_import_empty:"Paste at least one title first",
   pick_shared_warn:"⚠ Editing here changes the shared product everywhere it appears — in every guide and in the catalogue.",
   open_product:"Open in the Products editor",
   cl_t:"Closing link", cl_label:"Link label", cl_url:"Closing link URL", cl_note:"Note (optional)",
@@ -4228,11 +4236,73 @@ function renderBackup(c){
     render();
   });
 }
+/* ---------------- Trends research desk (Amazon Best Sellers) ----------------
+   Amazon bot-walls all automated access, so there is deliberately NO
+   fetcher: the desk is fed by curated department links + manual import.
+   Imported lists live in data.json under `trends` (the static generator
+   ignores that key); feeds/trends.json is not used for this desk.      */
+const TRENDS_MAP = [
+  { slug: "tech-audio", label: "Tech & Audio", amazonUrl: "https://www.amazon.com/Best-Sellers-Electronics/zgbs/electronics", note: "Audio ranks inside the Electronics department list." },
+  { slug: "kitchen-appliances", label: "Kitchen & Dining", amazonUrl: "https://www.amazon.com/Best-Sellers-Kitchen-Dining/zgbs/kitchen", note: "" },
+  { slug: "home-office", label: "Home & Office", amazonUrl: "https://www.amazon.com/Best-Sellers-Office-Products/zgbs/office-products", note: "Office chairs and desks rank inside Office Products." },
+  { slug: "sleep-bedding", label: "Sleep & Bedding", amazonUrl: "https://www.amazon.com/Best-Sellers-Home-Kitchen/zgbs/home-garden", note: "Bedding is a sub-list of Home & Kitchen." },
+  { slug: "appliances", label: "Appliances", amazonUrl: "https://www.amazon.com/Best-Sellers-Appliances/zgbs/appliances", note: "" },
+  { slug: "home-living", label: "Home & Living", amazonUrl: "https://www.amazon.com/Best-Sellers-Home-Kitchen/zgbs/home-garden", note: "Shares the Home & Kitchen department list." },
+  { slug: "cleaning-laundry", label: "Cleaning & Laundry", amazonUrl: "https://www.amazon.com/Best-Sellers-Health-Household/zgbs/hpc", note: "Household cleaning supplies rank under Health & Household." },
+  { slug: "bath-body", label: "Bath & Body", amazonUrl: "https://www.amazon.com/Best-Sellers-Beauty-Personal-Care/zgbs/beauty", note: "Bath & body ranks inside Beauty & Personal Care." },
+  { slug: "health-fitness", label: "Health & Fitness", amazonUrl: "https://www.amazon.com/Best-Sellers-Sports-Outdoors/zgbs/sporting-goods", note: "Fitness equipment ranks under Sports & Outdoors." },
+  { slug: "style-beauty", label: "Style & Beauty", amazonUrl: "https://www.amazon.com/Best-Sellers-Beauty-Personal-Care/zgbs/beauty", note: "Shares the Beauty & Personal Care department list." },
+  { slug: "outdoors-garden", label: "Outdoors & Garden", amazonUrl: "https://www.amazon.com/Best-Sellers-Patio-Lawn-Garden/zgbs/lawn-garden", note: "Garden ranks under Patio, Lawn & Garden; outdoor gear under Sports & Outdoors." },
+  { slug: "travel", label: "Travel & Luggage", amazonUrl: "https://www.amazon.com/Best-Sellers-Luggage-Travel-Gear/zgbs/fashion/9479199011", note: "Luggage & Travel Gear is a node inside Clothing, Shoes & Jewelry — there is no standalone luggage department." },
+  { slug: "pets", label: "Pets", amazonUrl: "https://www.amazon.com/Best-Sellers-Pet-Supplies/zgbs/pet-supplies", note: "" },
+  { slug: "baby-kids", label: "Baby & Kids", amazonUrl: "https://www.amazon.com/Best-Sellers-Baby/zgbs/baby-products", note: "Baby department; older-kids gear also ranks under Toys & Games." },
+  { slug: "tools-diy", label: "Tools & Home Improvement", amazonUrl: "https://www.amazon.com/Best-Sellers-Tools-Home-Improvement/zgbs/hi", note: "" },
+  { slug: "gifts", label: "Gifts & Occasions", amazonUrl: "https://www.amazon.com/Best-Sellers/zgbs", note: "Amazon has no gift department — this is the all-departments Best Sellers hub." },
+  { slug: "anime-entertainment", label: "Anime & Entertainment", amazonUrl: "https://www.amazon.com/Best-Sellers-Movies-TV/zgbs/movies-tv", note: "Closest department: Movies & TV for anime discs and streaming; figures and collectibles rank under Toys & Games." },
+  { slug: "books-manga-comics", label: "Books, Manga & Comics", amazonUrl: "https://www.amazon.com/Best-Sellers-Books/zgbs/books", note: "Manga and comics are sub-lists of Books." }
+];
+function trendTitleKey(name){ return String(name || "").toLowerCase().replace(/\s+/g, " ").trim(); }
+function productNameExists(title){
+  const k = trendTitleKey(title);
+  if (!k) return false;
+  return (DATA.products || []).some(p => trendTitleKey(p.name) === k);
+}
+function parseTrendImport(text){
+  return String(text || "").split(/\r?\n/).map(s => s.trim()).filter(Boolean).slice(0, 10)
+    .map((title, i) => ({ rank: i + 1, title: title }));
+}
+function importTrendList(slug, text){
+  const items = parseTrendImport(text);
+  if (!items.length){ toast(t("bs_import_empty"), "err"); return false; }
+  if (!DATA.trends || typeof DATA.trends !== "object") DATA.trends = {};
+  DATA.trends[slug] = { items: items, updatedAt: today() };
+  logAction("Best Sellers list imported for " + slug + " (" + items.length + " titles)");
+  setDirty(true);
+  toast(t("bs_imported") + " — " + items.length, "ok");
+  return true;
+}
+function startResearchFromTrend(title){
+  title = String(title || "").trim();
+  if (!title) return false;
+  if (productNameExists(title)){ toast(t("bs_dup"), "err"); return false; }
+  const p = { id: "prod-" + Date.now().toString(36) + Math.floor(Math.random() * 1e5).toString(36), name: title, brand: "", model: "", msrp: 0, currentPrice: 0, rating: 0, awardBadge: "", summary: "", image: "", priceCheckedAt: "", pros: [], cons: [], specs: [], researchScores: [], retailers: [], asin: "", verdict: "", researchStatus: "researching" };
+  DATA.products.unshift(p);
+  logAction("Product research started from Best Sellers trend: " + title);
+  setDirty(true);
+  toast(t("bs_created") + ": " + title, "ok");
+  return true;
+}
 function normalizeData(){
   DATA.settings = DATA.settings || {};
   DATA.settings.vpnProtection = DATA.settings.vpnProtection || { enabled: false, mode: "clicks" };
   ["categories", "brands", "products", "articles", "deals", "affiliates", "supporters", "comments", "messages", "subscribers", "tasks", "authors"].forEach(k => { if (!Array.isArray(DATA[k])) DATA[k] = []; });
   DATA.pages = DATA.pages || {};
+  if (!DATA.trends || typeof DATA.trends !== "object" || Array.isArray(DATA.trends)) DATA.trends = {};
+  TRENDS_MAP.forEach(m => {
+    const e = DATA.trends[m.slug];
+    if (!e || typeof e !== "object" || Array.isArray(e)) DATA.trends[m.slug] = { items: [], updatedAt: null };
+    else { if (!Array.isArray(e.items)) e.items = []; if (!("updatedAt" in e)) e.updatedAt = null; }
+  });
 }
 
 /* ---------------- Activity log ---------------- */
@@ -4661,8 +4731,51 @@ async function renderNews(c){
   $$("#nwChips [data-src]", c).forEach(b => b.addEventListener("click", () => { newsState.src = b.dataset.src; $$("#nwChips [data-src]", c).forEach(x => x.classList.toggle("on", x === b)); draw(); }));
   draw();
 }
-let trendTab = "daily";
+function trendsDeskHTML(){
+  const head = "<div class='card'><h3>🏆 " + esc(t("bs_desk_t")) + "</h3><p style='color:var(--ink2);font-size:14.5px;line-height:1.7'>" + esc(t("bs_desk_b")) + "</p></div>";
+  const cards = TRENDS_MAP.map(m => {
+    const cat = (DATA.categories || []).find(x => x.slug === m.slug);
+    const name = cat ? cat.name : m.label;
+    const e = (DATA.trends && DATA.trends[m.slug]) || { items: [], updatedAt: null };
+    const items = Array.isArray(e.items) ? e.items : [];
+    let body = "";
+    if (items.length){
+      body = "<p class='hint' style='margin-bottom:8px'>" + esc(t("bs_harvested")) + ": " + esc(e.updatedAt || "") + " · " + esc(t("bs_source")) + "</p>" +
+        items.map(it => {
+          const exists = productNameExists(it.title);
+          return "<div class='task-row'><div class='tt'><b dir='auto'>#" + esc(it.rank) + " " + esc(it.title) + "</b></div>" +
+            "<div>" + (exists
+              ? "<button class='btn sm' disabled>" + esc(t("bs_in_products")) + "</button>"
+              : "<button class='btn sm' data-bs-start='" + esc(m.slug) + "' data-bs-title='" + esc(it.title) + "'>" + esc(t("bs_start")) + "</button>") + "</div></div>";
+        }).join("");
+    } else {
+      body = "<div class='empty'>" + esc(t("bs_no_harvest")) + "</div>";
+    }
+    return "<div class='card'><div class='kvline'><b>" + esc(name) + "</b><span><a class='btn sm' href='" + esc(m.amazonUrl) + "' target='_blank' rel='noopener'>" + esc(t("bs_open")) + "</a></span></div>" +
+      (m.note ? "<p class='hint' style='margin:6px 0 10px'>" + esc(m.note) + "</p>" : "") +
+      body +
+      "<div style='margin-top:12px'><textarea class='inp' id='bsImp-" + esc(m.slug) + "' rows='4' data-nodirty placeholder='" + esc(t("bs_import_ph")) + "'></textarea>" +
+      "<div style='margin-top:8px'><button class='btn sm primary' data-bs-import='" + esc(m.slug) + "'>" + esc(t("bs_import_btn")) + "</button></div></div></div>";
+  }).join("");
+  return head + cards;
+}
+function wireTrendsDesk(c){
+  $$("[data-bs-import]", c).forEach(b => b.addEventListener("click", () => {
+    const slug = b.dataset.bsImport;
+    const ta = $("#bsImp-" + slug);
+    if (importTrendList(slug, ta ? ta.value : "")) render();
+  }));
+  $$("[data-bs-start]", c).forEach(b => b.addEventListener("click", () => {
+    if (startResearchFromTrend(b.dataset.bsTitle)) render();
+  }));
+}
 async function renderTrends(c){
+  c.innerHTML = trendsDeskHTML() + "<div id='trFeedBox'></div>";
+  wireTrendsDesk(c);
+  renderTrendsFeed($("#trFeedBox"));
+}
+let trendTab = "daily";
+async function renderTrendsFeed(c){
   c.innerHTML = "<div class='skel'></div><div class='skel'></div>";
   const data = await loadFeed("trends.json");
   if (section !== "trends") return;

@@ -5462,5 +5462,79 @@
    }
   ]
  },
- "tagMeta": {}
+ "tagMeta": {},
+ "trends": {
+  "tech-audio": {
+   "items": [],
+   "updatedAt": null
+  },
+  "kitchen-appliances": {
+   "items": [],
+   "updatedAt": null
+  },
+  "home-office": {
+   "items": [],
+   "updatedAt": null
+  },
+  "sleep-bedding": {
+   "items": [],
+   "updatedAt": null
+  },
+  "appliances": {
+   "items": [],
+   "updatedAt": null
+  },
+  "home-living": {
+   "items": [],
+   "updatedAt": null
+  },
+  "cleaning-laundry": {
+   "items": [],
+   "updatedAt": null
+  },
+  "bath-body": {
+   "items": [],
+   "updatedAt": null
+  },
+  "health-fitness": {
+   "items": [],
+   "updatedAt": null
+  },
+  "style-beauty": {
+   "items": [],
+   "updatedAt": null
+  },
+  "outdoors-garden": {
+   "items": [],
+   "updatedAt": null
+  },
+  "travel": {
+   "items": [],
+   "updatedAt": null
+  },
+  "pets": {
+   "items": [],
+   "updatedAt": null
+  },
+  "baby-kids": {
+   "items": [],
+   "updatedAt": null
+  },
+  "tools-diy": {
+   "items": [],
+   "updatedAt": null
+  },
+  "gifts": {
+   "items": [],
+   "updatedAt": null
+  },
+  "anime-entertainment": {
+   "items": [],
+   "updatedAt": null
+  },
+  "books-manga-comics": {
+   "items": [],
+   "updatedAt": null
+  }
+ }
 }
