@@ -2152,17 +2152,17 @@ def build_article_page(a):
     updated = last_updated(a)
     cat = CATEGORIES.get(a["categorySlug"])
     cic = cat.get("iconName", "book-open") if cat else "book-open"
-    # TOC generated from the Markdown content headings.
+    # TOC generated from the Markdown content headings (heading anchor
+    # ids only — the owner removed the visible "Sections in this
+    # article" bar from ordinary articles on 2026-12-08; guides keep
+    # theirs in guide_page above).
     toc_entries = []
     for ln in (a.get("content") or "").split("\n"):
         if ln.startswith("## "):
             t = ln[3:].strip()
             toc_entries.append((slugify(t), t))
     toc_map = {t: i for i, t in toc_entries}
-    toc_items = "".join(
-        f'<li><a href="#{esc(tid)}">{esc(ttl)}</a></li>' for tid, ttl in toc_entries)
-    toc = (f'<details class="toc-bar"><summary>Sections in this article {icon("chevron-down")}</summary>'
-           f'<ul>{toc_items}</ul></details>') if toc_items else ""
+    toc = ""
     body_content = insert_in_article_ad(md(a.get("content") or "", toc_map=toc_map,
                                            product_renderer=product_mini_card))
     canon = BASE + f"/articles/{a['slug']}/"
