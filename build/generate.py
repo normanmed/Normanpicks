@@ -2,15 +2,20 @@
 """NormanPicks static generator — Python stdlib only.
 
 Reads ../data.json (single source of truth) and builds a truly multi-page
-static site whose presentation faithfully ports the ASKKAIBAPRO demo's
-design language (sharp borders, black bands, uppercase micro-labels, mono
-meta, bordered cards) in the NormanPicks palette.
+static site whose presentation is aligned to the REAL Wirecutter's design
+language (observed live at phone width, 2026-12-08): white ground,
+near-black ink, bold sans headlines, serif body text, borderless ruled
+rows, rounded corners, plain-text pick badges, and one accent — deal
+green #0E7A4F — where Wirecutter uses crimson. All content stays honest:
+no fake prices, authors, lab claims or photos; price/buy areas render
+only when real retailer data exists.
 
   python3 build/generate.py            -> deploy/          (published only)
   PREVIEW=1 python3 build/generate.py  -> deploy-preview/  (also renders
                                           drafts, each with a DRAFT banner)
 
-No external assets, no trackers. One tiny inline script (mobile menu).
+No external assets, no trackers. Two tiny inline scripts (mobile menu +
+the "Ask Norman" finder, a client-side search over a generated index).
 """
 import html
 import json
@@ -18,6 +23,7 @@ import os
 import re
 import shutil
 import sys
+import urllib.parse
 from datetime import date, datetime
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -31,6 +37,7 @@ S = DATA["settings"]
 BASE = S["baseUrl"].rstrip("/")
 PRODUCTS = {p["id"]: p for p in DATA["products"]}
 CATEGORIES = {c["slug"]: c for c in DATA["categories"]}
+SEARCH_INDEX = []  # filled by build_search_index() in main()
 
 DRAFT_BANNER = ('<div class="draft-banner">Draft &mdash; Not Published &mdash; '
                 'preview build only</div>')
@@ -42,6 +49,14 @@ def esc(x):
 
 def money(v):
     return "$" + format(float(v), ",.2f")
+
+
+def money0(v):
+    """Whole-dollar formatting when the amount is integral ($348, not $348.00)."""
+    f = float(v)
+    if f == int(f):
+        return "$" + format(int(f), ",")
+    return money(f)
 
 
 def slugify(text):
@@ -121,6 +136,11 @@ _ICON_PATHS = {
     "award": '<circle cx="12" cy="9.5" r="5.5"/><path d="M8.8 14 7.5 21l4.5-2.4L16.5 21 15.2 14"/>',
     "search": '<circle cx="11" cy="11" r="7"/><path d="M20.5 20.5 16.7 16.7"/>',
     "tag": '<path d="M3.5 12.5v-9h9L21 12l-8.5 8.5L3.5 12.5Z"/><path d="M7.5 7.5h.01"/>',
+    "chevron-down": '<path d="m6 9 6 6 6-6"/>',
+    "facebook": '<path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>',
+    "twitter": '<path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z"/>',
+    "mail": '<rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
+    "printer": '<path d="M6 9V3h12v6"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/>',
 }
 
 
@@ -147,7 +167,8 @@ def initials(name):
 
 
 def plate(kind, label, sub="", icon_name=None, ratio="ratio-16x10"):
-    """Designed image slot in the demo's image areas — no external photos."""
+    """Designed image slot in Wirecutter's image areas — rounded, no
+    external photos, no fake product imagery."""
     if kind == "brand":
         inner = f'<span class="plate-brand">{esc(label)}<span>.</span></span>'
     elif icon_name:
@@ -262,15 +283,66 @@ NAV_LINKS = [("Home", "/"), ("Categories", "/categories/"), ("Tech &amp; Audio",
              ("How We Review", "/how-we-review/"), ("Support", "/supporters/")]
 
 
+def _scripts():
+    """The site's only JS: mobile drawer + the 'Ask Norman' finder.
+    Without JS the finder form simply submits to /categories/."""
+    js = """<script>
+(function(){
+var b=document.getElementById('menuBtn'),m=document.getElementById('mobileMenu');
+if(b&&m){b.addEventListener('click',function(){var o=m.classList.toggle('open');b.setAttribute('aria-expanded',o?'true':'false');});}
+var form=document.getElementById('finderForm'),inp=document.getElementById('finderInput'),box=document.getElementById('finderResults');
+if(!form||!inp||!box)return;
+var IDX=__INDEX__;
+function escHtml(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;');}
+function render(){
+  var q=inp.value.trim().toLowerCase();
+  if(q.length<2){box.hidden=true;box.innerHTML='';return;}
+  var hits=IDX.filter(function(e){return e.t.toLowerCase().indexOf(q)>-1;}).slice(0,8);
+  if(!hits.length){box.hidden=true;box.innerHTML='';return;}
+  box.innerHTML=hits.map(function(e){return '<a class="fr-row" href="'+e.u+'"><span class="fr-title">'+escHtml(e.t)+'</span><span class="fr-kind">'+escHtml(e.k)+'</span></a>';}).join('');
+  box.hidden=false;
+}
+inp.addEventListener('input',render);
+inp.addEventListener('focus',render);
+document.addEventListener('click',function(e){if(!form.contains(e.target)){box.hidden=true;}});
+inp.addEventListener('keydown',function(e){if(e.key==='Escape'){box.hidden=true;}});
+form.addEventListener('submit',function(e){var first=box.querySelector('a');if(first&&!box.hidden){e.preventDefault();window.location.href=first.getAttribute('href');}});
+})();
+</script>"""
+    return js.replace("__INDEX__", json.dumps(SEARCH_INDEX))
+
+
+def build_search_index(shown_articles):
+    """Finder index: only pages that actually exist in this build —
+    published guides (plus drafts in preview), their products, and all
+    categories and static pages."""
+    idx = []
+    by_id = {}
+    for a in shown_articles:
+        idx.append({"t": a["title"], "u": f"/reviews/{a['slug']}/", "k": "Guide"})
+        by_id[a["id"]] = a
+    art_by_product = {}
+    for a in shown_articles:
+        for pid in a.get("productIds", []):
+            art_by_product.setdefault(pid, a)
+    for p in DATA["products"]:
+        a = art_by_product.get(p["id"])
+        if a:
+            idx.append({"t": p["name"], "u": f"/reviews/{a['slug']}/#pick-{p['id']}", "k": "Product"})
+    for c in DATA["categories"]:
+        idx.append({"t": c["name"], "u": f"/categories/{c['slug']}/", "k": "Category"})
+    idx.append({"t": "All Categories", "u": "/categories/", "k": "Index"})
+    idx.append({"t": "Deals & Price Drops", "u": "/deals/", "k": "Deals"})
+    idx.append({"t": "Brands We Cover", "u": "/brands/", "k": "Brands"})
+    idx.append({"t": "How We Review", "u": "/how-we-review/", "k": "About"})
+    idx.append({"t": "Support the Research", "u": "/supporters/", "k": "About"})
+    return idx
+
+
 def page(title, desc, path, body, draft=False, noindex=False):
     canonical = BASE + path
     robots = '<meta name="robots" content="noindex">' if (noindex or PREVIEW) else ""
     today = date.today()
-    try:
-        date_str = today.strftime("%A, %B %-d, %Y")
-    except ValueError:
-        date_str = today.strftime("%A, %B %d, %Y")
-    nav = "".join(f'<a href="{href}">{label}</a>' for label, href in NAV_LINKS)
     mnav = "".join(f'<a href="{href}">{label}</a>' for label, href in NAV_LINKS)
     head = f"""<!DOCTYPE html>
 <html lang="en">
@@ -291,33 +363,36 @@ def page(title, desc, path, body, draft=False, noindex=False):
 <body>
 """
     header = f"""<header class="site-header">
-<div class="utility-bar"><div class="wrap">
-<div class="u-left"><span class="u-date">{esc(date_str)}</span><span class="sep">|</span><span>United States Edition (USD $)</span><span class="sep">|</span><span><span class="pulse"></span>&nbsp; Research-Based Guides</span></div>
-<a href="/supporters/">{icon("coffee")} Support the Research</a>
-</div></div>
 <div class="masthead"><div class="wrap">
+<div class="mast-left"><button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false">{icon("menu")}</button></div>
 <a class="wordmark" href="/">Norman<span>Picks</span></a>
-<div class="mast-actions">
-<a class="btn ghost small hide-sm" href="/how-we-review/">How We Review</a>
-<a class="btn small" href="/deals/">{icon("tag")} Deals</a>
-<button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false">{icon("menu")}</button>
-</div></div></div>
-<nav class="main-nav"><div class="wrap">{nav}</div></nav>
+<div class="mast-right"><a class="btn small" href="/deals/">Deals</a></div>
+</div></div>
 <div class="mobile-menu" id="mobileMenu"><div class="wrap">{mnav}</div></div>
 </header>
+<div class="finder-zone"><div class="wrap">
+<form class="finder" id="finderForm" action="/categories/" method="get" role="search">
+{icon("search")}
+<input id="finderInput" type="search" name="q" autocomplete="off"
+  placeholder="Ask Norman — search guides, products and categories"
+  aria-label="Search guides, products and categories">
+<div class="finder-results" id="finderResults" hidden></div>
+</form>
+</div></div>
+<div class="wrap"><p class="disclosure-line">We research everything we recommend. When you buy through links on our site, we may earn a commission. <a href="/affiliate-disclosure/">Learn more</a></p></div>
 """
     footer = f"""<footer class="site-footer">
-<div class="footer-trust"><div class="wrap">
-<div class="ft-item">{icon("shield-check")}<div><h4>Research-Based &amp; Independent</h4><p>Every guide is built from official specifications, manufacturer data and verified owner feedback — cross-checked, with the basis of every score stated.</p></div></div>
-<div class="ft-item">{icon("book-open")}<div><h4>No Lab Claims We Can't Back</h4><p>We do not operate a testing laboratory and never present research as hands-on measurement. When reader support buys a product for testing, the guide says so.</p></div></div>
-<div class="ft-item">{icon("award")}<div><h4>Reader Supported</h4><p>Support is optional and never influences a recommendation. Commissions do not change our picks, our scores, or their order.</p></div></div>
-</div></div>
 <div class="footer-main"><div class="wrap">
 <div class="footer-brand">
 <a class="wordmark" href="/">Norman<span>Picks</span></a>
-<p>{esc(S['description'])}</p>
-<div class="fb-meta">Research-Based Buying Guides<br>United States Edition &middot; USD</div>
+<p class="footer-desc">{esc(S['description'])}</p>
 </div>
+<div class="footer-trust">
+<span class="ft-item">{icon("shield-check")}<span><b>Research-based &amp; independent</b> — every score states its basis</span></span>
+<span class="ft-item">{icon("book-open")}<span><b>No lab claims</b> — we never present research as hands-on measurement</span></span>
+<span class="ft-item">{icon("award")}<span><b>Reader supported</b> — support never influences a recommendation</span></span>
+</div>
+<div class="footer-cols">
 <div class="footer-col"><h5>Categories</h5><ul>
 <li><a href="/categories/tech-audio/">Tech &amp; Audio</a></li>
 <li><a href="/categories/kitchen-appliances/">Kitchen &amp; Dining</a></li>
@@ -339,13 +414,14 @@ def page(title, desc, path, body, draft=False, noindex=False):
 <li><a href="/deals/">Deals</a></li>
 <li><a href="/brands/">Brands We Cover</a></li>
 </ul></div>
+</div>
 </div></div>
 <div class="footer-bottom"><div class="wrap">
 <p>&copy; {today.year} {esc(S['siteName'])}. All rights reserved.</p>
-<p>Supported by readers — we may earn a commission when you buy through links on our site.</p>
+<p>Reader-supported — we may earn a commission when you buy through links on our site. See our <a href="/affiliate-disclosure/">affiliate disclosure</a>.</p>
 </div></div>
 </footer>
-<script>document.getElementById('menuBtn').addEventListener('click',function(){{var m=document.getElementById('mobileMenu');var open=m.classList.toggle('open');this.setAttribute('aria-expanded',open);}});</script>
+{_scripts()}
 </body>
 </html>
 """
@@ -361,10 +437,16 @@ def write(rel, content):
 
 # ---------------------------------------------------------------- pieces
 def badge_html(text):
-    return f'<span class="badge">{icon("award")}{esc(text)}</span>'
+    """Wirecutter-style pick badge: plain small grey sans text — no chip,
+    no banner, no fill."""
+    return f'<span class="pick-badge">{esc(text)}</span>'
 
 
 def product_card(pid):
+    """A pick section, Wirecutter-style: borderless, full-width plate,
+    plain-text badge, 'Why we like it' / 'Flaws but not dealbreakers',
+    quiet research scores with their basis, and a price link only when a
+    retailer URL actually exists in the data."""
     p = PRODUCTS.get(pid)
     if not p:
         return ""
@@ -379,58 +461,50 @@ def product_card(pid):
                    f'<p class="score-basis">Basis: {esc(s["basis"])}</p></div>')
     scores_block = ""
     if scores:
-        scores_block = (f'<div class="score-block"><div class="sb-title">Research scores — what they rest on</div>'
-                        f'{scores}<p class="score-note">Research scores are editorial scores based on published '
+        scores_block = (f'<div class="scores"><h4>Research scores</h4>{scores}'
+                        f'<p class="scores-note">Research scores are editorial scores based on published '
                         f'specifications, manufacturer data and verified owner feedback — not hands-on '
                         f'measurements. See <a href="/how-we-review/">How We Review</a>.</p></div>')
     specs = "".join(
         f'<div class="spec-row"><dt>{esc(s["name"])}</dt><dd>{esc(s["value"])}</dd></div>'
         for s in p["specs"])
-    specs_block = f'<div class="spec-list"><div class="sb-title">Specifications</div><dl>{specs}</dl></div>' if specs else ""
-    buy = ""
+    specs_block = f'<div class="specs"><h4>Specifications</h4><dl>{specs}</dl></div>' if specs else ""
+    prices = ""
     live_retailers = [r for r in p["retailers"] if r.get("url")]
     if live_retailers:
-        btns = "".join(
-            f'<a class="btn" href="{esc(r["url"])}" rel="sponsored nofollow noopener" target="_blank">'
-            f'Buy on {esc(r["storeName"])} <span class="price">{money(r["price"])}</span></a>'
+        prices = "".join(
+            f'<p class="pick-price"><a href="{esc(r["url"])}" rel="sponsored nofollow noopener" '
+            f'target="_blank">{money0(r["price"])} from {esc(r["storeName"])} &rarr;</a></p>'
             for r in live_retailers)
-        buy = f'<div class="buy-row">{btns}</div>'
-    return f"""<article class="product-card" id="pick-{esc(p['id'])}">
-<div class="pc-banner">{badge_html(p.get('awardBadge', 'Pick'))}<span class="pc-rating">{star_icon()} Editorial rating: {p['rating']:g} / 5</span></div>
-<div class="pc-grid">
-<div>
-{plate("brand", initials(p['brand']), f"Model {p['model']}", ratio="ratio-4x3")}
-<p class="plate-caption">Model: {esc(p['model'])}</p>
-</div>
-<div class="pc-info">
-<div class="pc-brandrow"><span class="eyebrow"><b>{esc(p['brand'])}</b></span><span class="rating-line">{star_icon()} {p['rating']:g} / 5 editorial rating</span></div>
-<h3 class="pc-name">{esc(p['name'])}</h3>
-<p class="pc-summary">{esc(p['summary'])}</p>
+    return f"""<article class="pick" id="pick-{esc(p['id'])}">
+<div class="pick-plate">{plate("brand", initials(p['brand']), f"Model {p['model']}", ratio="ratio-16x9")}</div>
+{badge_html(p.get('awardBadge', 'Pick'))}
+<h3 class="pick-name">{esc(p['name'])}</h3>
+<p class="pick-summary">{esc(p['summary'])}</p>
+{prices}
 {scores_block}
-<div class="proscons">
-<div class="pros"><h4>{icon("check")} What we like</h4><ul>{pros}</ul></div>
-<div class="cons"><h4>{icon("x")} What we don't</h4><ul>{cons}</ul></div>
+<div class="pick-lists">
+<div class="pros"><h4>Why we like it</h4><ul>{pros}</ul></div>
+<div class="cons"><h4>Flaws but not dealbreakers</h4><ul>{cons}</ul></div>
 </div>
 {specs_block}
-{buy}
-</div>
-</div>
-<div class="pc-verdict"><strong>Our verdict</strong><p>{esc(p['verdict'])}</p></div>
+<p class="pick-verdict"><strong>Our verdict</strong>{esc(p['verdict'])}</p>
 </article>"""
 
 
 def guide_card(a):
+    """A borderless, ruled guide row (Wirecutter's list style)."""
     cat = CATEGORIES.get(a["categorySlug"])
     ic = cat.get("iconName", "book-open") if cat else "book-open"
     draft_tag = ' <span class="draft-tag">Draft</span>' if a["status"] == "draft" else ""
-    return f"""<article class="guide-card">
-{plate("icon", "", a['category'], icon_name=ic)}
-<div class="gc-body">
-<span class="eyebrow"><b>{esc(a['category'])}</b><span class="dot">&bull;</span>{a['readTimeMinutes']} min read</span>{draft_tag}
+    return f"""<article class="guide-row">
+<a class="gr-plate" href="/reviews/{esc(a['slug'])}/">{plate("icon", "", a['category'], icon_name=ic, ratio="ratio-4x3")}</a>
+<div class="gr-body">
+<p class="gr-meta">{esc(a['category'])} &middot; Updated {fmt_date(a['updatedAt'])} &middot; {a['readTimeMinutes']} min read{draft_tag}</p>
 <h3><a href="/reviews/{esc(a['slug'])}/">{esc(a['title'])}</a></h3>
-<p class="excerpt">{esc(a['excerpt'])}</p>
+<p class="gr-excerpt">{esc(a['excerpt'])}</p>
+<a class="gr-more" href="/reviews/{esc(a['slug'])}/">Read the guide &rarr;</a>
 </div>
-<div class="gc-foot"><span>Updated {fmt_date(a['updatedAt'])}</span><a href="/reviews/{esc(a['slug'])}/">Read Guide {icon("arrow-right")}</a></div>
 </article>"""
 
 
@@ -443,26 +517,34 @@ def article_for_product(pid, shown_articles):
 
 def deal_card(d, shown_articles):
     draft_tag = ' <span class="draft-tag">Draft</span>' if d["status"] == "draft" else ""
-    staff = ' <span class="staff-tag">Staff pick</span>' if d.get("staffPick") else ""
-    low = ' <span class="low-tag">All-Time Low</span>' if d.get("isHistoricalLow") else ""
+    badge = "Staff Pick" if d.get("staffPick") else d["category"]
+    low = ' <span class="low-tag">Historical low</span>' if d.get("isHistoricalLow") else ""
+    pid = "prod-" + d["id"].replace("deal-", "", 1)
+    art = article_for_product(pid, shown_articles)
+    if art:
+        name = (f'<a href="/reviews/{esc(art["slug"])}/#pick-{esc(pid)}">'
+                f'{esc(d["productName"])}</a>')
+    else:
+        name = f'<span class="deal-name-plain">{esc(d["productName"])}</span>'
+    save_amt = float(d["originalPrice"]) - float(d["salePrice"])
+    save = f'<span class="save">Save {money0(round(save_amt))}</span>' if save_amt > 0 else ""
     cta = ""
     aff = next((x for x in DATA["affiliates"]
                 if x.get("slug") == d.get("affiliateSlug") and x.get("status") == "active" and x.get("url")), None)
     if aff:
-        cta = f'<a class="btn" style="width:100%;justify-content:center;margin-top:12px" href="/go/{esc(aff["slug"])}/" rel="sponsored nofollow noopener">See Deal at {esc(d["store"])}</a>'
-    else:
-        pid = "prod-" + d["id"].replace("deal-", "", 1)
-        art = article_for_product(pid, shown_articles)
-        if art:
-            cta = f'<a class="read-link" style="margin-top:12px" href="/reviews/{esc(art["slug"])}/">From our {esc(d["category"])} guide {icon("arrow-right")}</a>'
+        cta = (f'<a class="deal-cta" href="/go/{esc(aff["slug"])}/" rel="sponsored nofollow noopener">'
+               f'See this deal at {esc(d["store"])} &rarr;</a>')
+    elif art:
+        cta = (f'<a class="deal-cta" href="/reviews/{esc(art["slug"])}/">'
+               f'From our {esc(d["category"])} guide &rarr;</a>')
     return f"""<article class="deal-card">
-<div class="dc-top"><span class="drop-tag">Save {d['discountPercentage']}% &middot; Price Drop</span><span>{low}</span></div>
-{plate("brand", initials(d['brand']), d['brand'])}
-<h3>{esc(d['title'])}</h3>
+{plate("brand", initials(d['brand']), d['brand'], ratio="ratio-4x3")}
+<span class="deal-badge">{esc(badge)}{low}</span>
+<h3>{name}</h3>
 <p class="dc-desc">{esc(d['description'])}</p>
-<div>{draft_tag}{staff}</div>
+<div>{draft_tag}</div>
 <div class="dc-foot">
-<div class="price-row"><span><span class="now">{money(d['salePrice'])}</span><span class="was">{money(d['originalPrice'])}</span></span><span class="store">{esc(d['store'])}</span></div>
+<div class="price-row"><span class="now">{money0(d['salePrice'])}</span><span class="was">{money0(d['originalPrice'])}</span>{save}</div>
 {cta}
 <p class="deal-meta">{esc(d['store'])} &middot; {esc(d['category'])} &middot; Price recorded {fmt_date(d['verifiedAt'])}</p>
 </div>
@@ -487,107 +569,90 @@ def cat_state_text(c):
 
 
 def build_home(published, shown_articles):
-    # --- hero art strip: first 8 categories as icon cells
+    # --- hero icon strip: first 8 categories as compact icon cells
     art_cells = "".join(
         f'<a href="/categories/{esc(c["slug"])}/">{icon(c.get("iconName", "book-open"))}{esc(c["name"])}</a>'
         for c in DATA["categories"][:8])
-    # --- featured guide (demo's 7/5 hero composition)
+    # --- featured guide slot
     feat = published[0] if published else (shown_articles[0] if shown_articles else None)
     if feat:
         fcat = CATEGORIES.get(feat["categorySlug"])
         fic = fcat.get("iconName", "book-open") if fcat else "book-open"
         draft_tag = ' <span class="draft-tag">Draft</span>' if feat["status"] == "draft" else ""
         featured = f"""<section class="featured"><div class="wrap"><div class="featured-grid">
-<a href="/reviews/{esc(feat['slug'])}/">{plate("icon", "", "Lead Guide", icon_name=fic)}</a>
+<a href="/reviews/{esc(feat['slug'])}/">{plate("icon", "", "Lead Guide", icon_name=fic, ratio="ratio-4x3")}</a>
 <div class="featured-copy">
-<div class="meta-row"><span class="eyebrow"><b>{esc(feat['category'])}</b><span class="dot">&bull;</span>{feat['readTimeMinutes']} min read<span class="dot">&bull;</span>Research-Based</span>{draft_tag}</div>
+<div class="meta-row"><span class="eyebrow"><b>{esc(feat['category'])}</b><span class="dot">&bull;</span>{feat['readTimeMinutes']} min read</span>{draft_tag}</div>
 <h2><a href="/reviews/{esc(feat['slug'])}/">{esc(feat['title'])}</a></h2>
 <p class="excerpt">{esc(feat['excerpt'])}</p>
 <div class="byline-strip"><div class="who"><b>By {esc(feat['author'])}</b><span>Research-Based Buying Guides</span></div>
-<a class="btn" href="/reviews/{esc(feat['slug'])}/">Read Full Guide {icon("arrow-right")}</a></div>
+<a class="btn" href="/reviews/{esc(feat['slug'])}/">Read the guide</a></div>
 </div></div></div></section>"""
     else:
         featured = f"""<section class="featured"><div class="wrap"><div class="featured-grid">
-{plate("icon", "", "First Guides In Research", icon_name="shield-check")}
+{plate("icon", "", "First Guides In Research", icon_name="shield-check", ratio="ratio-4x3")}
 <div class="featured-copy">
 <div class="meta-row"><span class="eyebrow"><b>Featured Guide</b><span class="dot">&bull;</span>In Research</span></div>
 <h2>Our first guides are being researched now.</h2>
 <p class="excerpt">Nothing is featured here until a guide is researched, cross-checked and ready. We would rather show you an empty shelf than a filled one we cannot stand behind.</p>
 <div class="byline-strip"><div class="who"><b>{esc(S['siteName'])} Research Team</b><span>Published Record First, Always</span></div>
-<a class="btn" href="/how-we-review/">How We Review {icon("arrow-right")}</a></div>
+<a class="btn" href="/how-we-review/">How we review</a></div>
 </div></div></div></section>"""
-    # --- categories
-    tiles = ""
-    for c in DATA["categories"]:
-        tiles += f"""<div class="cat-tile">
-<div class="ct-top"><span class="cat-ic">{icon(c.get("iconName", "book-open"))}</span><h3><a href="/categories/{esc(c['slug'])}/">{esc(c['name'])}</a></h3></div>
-<p>{esc(card_desc(c['description']))}</p>
-<p class="ct-state">{esc(cat_state_text(c))}</p></div>"""
-    # --- latest guides
+    # --- the latest
     if shown_articles:
-        guides = '<div class="grid grid-3">' + "".join(guide_card(a) for a in shown_articles[:3]) + "</div>"
+        latest = ('<div class="guide-list">'
+                  + "".join(guide_card(a) for a in shown_articles[:5]) + "</div>")
     else:
-        guides = ('<div class="empty-state">' + icon("book-open", "ic ic-32") +
+        latest = ('<div class="empty-state">' + icon("book-open", "ic ic-32") +
                   '<strong>No guides published yet.</strong>'
                   '<p>Our first guides are in research now. Nothing appears here until it is '
                   'researched, checked and ready.</p></div>')
-    # --- top picks band
-    minis = ""
-    for p in DATA["products"][:3]:
-        art = article_for_product(p["id"], shown_articles)
-        link = (f'<a class="read-link" href="/reviews/{esc(art["slug"])}/#pick-{esc(p["id"])}">Read Guide {icon("arrow-right")}</a>'
-                if art else '<span class="read-link" style="color:var(--faint)">Guide in research</span>')
-        minis += f"""<div class="pick-mini">
-<div class="pm-top">{badge_html(p.get('awardBadge', 'Pick'))}<span class="pm-brand">{esc(p['brand'])}</span></div>
-{plate("brand", initials(p['brand']), p['model'], ratio="ratio-4x3")}
-<h3>{esc(p['name'])}</h3>
-<p>{esc(p['summary'])}</p>
-<div class="pm-foot"><span class="rating-line">{star_icon()} {p['rating']:g} / 5</span>{link}</div>
-</div>"""
-    # --- deals section
+    # --- daily deals strip
     shown_deals = [d for d in DATA["deals"] if visible(d)]
     if shown_deals:
-        deals_html = '<div class="grid grid-3">' + "".join(deal_card(d, shown_articles) for d in shown_deals[:3]) + "</div>"
+        deals_html = ('<div class="grid grid-3">'
+                      + "".join(deal_card(d, shown_articles) for d in shown_deals[:3]) + "</div>")
     else:
-        deals_html = f"""<div class="deals-callout"><div>
-<span class="band-chip" style="background:var(--ink);color:#fff;border-color:var(--ink)">{icon("flame")} Checked Deal Tracker</span>
+        deals_html = f"""<div class="deals-note"><div>
 <h3>Checked price drops on products from our guides</h3>
 <p>We only list a deal once its price has been checked against the retailer's own listing. No checked drops right now — this section fills the moment a real one is verified.</p>
-</div><a class="btn" href="/deals/">Explore Deals</a></div>"""
+</div><a class="btn" href="/deals/">Explore deals</a></div>"""
+    # --- category sections (Wirecutter homepage pattern)
+    cat_sections = ""
+    for c in DATA["categories"]:
+        subs = " &middot; ".join(
+            f'<a href="/categories/{esc(c["slug"])}/">{esc(x)}</a>' for x in c["subcategories"][:5])
+        cat_sections += f"""<div class="cat-section">
+<h3><a href="/categories/{esc(c['slug'])}/">{esc(c['name'])}</a></h3>
+<p class="cs-desc">{esc(card_desc(c['description']))}</p>
+<p class="cs-subs">{subs}</p>
+<p class="cs-state">{esc(cat_state_text(c))}</p>
+<a class="cs-all" href="/categories/{esc(c['slug'])}/">See all in {esc(c['name'])} &rarr;</a>
+</div>"""
     brand_plates = "".join(
         f'<a class="bp" href="/brands/">{esc(b["name"])}<span>.</span></a>' for b in DATA["brands"])
-    n_cats = len(DATA["categories"])
-    body = f"""<section class="mission"><div class="wrap">
-<div>
+    body = f"""<section class="hero"><div class="wrap">
 <span class="eyebrow"><b>{esc(S['siteName'])}</b><span class="dot">&bull;</span>Research-Based Buying Guides</span>
 <h1>{esc(S['tagline'])}</h1>
-<p class="lede">{esc(S['description'])}</p>
+<p class="hero-dek">{esc(S['description'])}</p>
 </div>
-<div class="mission-side">
-<div class="trust-chip">{icon("shield-check")} {n_cats} Categories &middot; Every Score States Its Basis</div>
-<a class="btn" href="/how-we-review/">Our Methods {icon("arrow-right")}</a>
-</div>
-</div></section>
 <div class="hero-art"><div class="wrap">{art_cells}</div></div>
+</section>
 {featured}
 <section class="block"><div class="wrap">
-<div class="section-head"><h2>Categories</h2><a class="view-all" href="/categories/">View All {icon("arrow-right")}</a></div>
-<div class="grid">{tiles}</div>
+<div class="section-head"><h2>The latest</h2><a class="view-all" href="/categories/">All guides &rarr;</a></div>
+{latest}
 </div></section>
 <section class="block"><div class="wrap">
-<div class="section-head"><h2>Latest Guides</h2><a class="view-all" href="/categories/">View All Guides {icon("arrow-right")}</a></div>
-{guides}
-</div></section>
-<section class="block picks-band"><div class="wrap">
-<div class="section-head"><h2>Top Picks Right Now</h2></div>
-<div class="grid grid-3">{minis}</div>
-</div></section>
-<section class="block"><div class="wrap">
-<div class="section-head"><h2>Latest Deals</h2><a class="view-all" href="/deals/">All Deals {icon("arrow-right")}</a></div>
+<div class="section-head"><h2>Daily deals</h2><a class="view-all" href="/deals/">All deals &rarr;</a></div>
 {deals_html}
 </div></section>
-<section class="block method-band"><div class="wrap">
-<div class="section-head"><h2>How a NormanPicks Guide Is Made</h2><a class="view-all" href="/how-we-review/">Full Methodology {icon("arrow-right")}</a></div>
+<section class="block"><div class="wrap">
+<div class="section-head"><h2>Categories</h2><a class="view-all" href="/categories/">View all &rarr;</a></div>
+<div class="cat-sections">{cat_sections}</div>
+</div></section>
+<section class="block"><div class="wrap">
+<div class="section-head"><h2>How a NormanPicks guide is made</h2><a class="view-all" href="/how-we-review/">Full methodology &rarr;</a></div>
 <div class="method-grid">
 <div class="method-card"><div class="num">01</div>{icon("book-open", "ic ic-28")}<h3>Published record first</h3><p>Official specifications, manufacturer data and independent published reviews, cross-checked against each other.</p></div>
 <div class="method-card"><div class="num">02</div>{icon("users", "ic ic-28")}<h3>Owner feedback at scale</h3><p>Large samples of verified-purchase reviews, read for recurring strengths and recurring faults.</p></div>
@@ -597,24 +662,27 @@ def build_home(published, shown_articles):
 <section class="block support-band"><div class="wrap">
 <div><h2 style="margin-bottom:.3em">Support the research</h2>
 <p style="color:var(--muted);max-width:560px;margin:0">Reader support buys products for hands-on testing, so guides can go beyond the published record. Support is optional, and it never influences a recommendation.</p>
-<p style="margin-top:12px"><a class="read-link" href="/supporters/">About supporting NormanPicks {icon("arrow-right")}</a></p></div>
+<p style="margin-top:12px"><a class="read-link" href="/supporters/">About supporting NormanPicks &rarr;</a></p></div>
 <div><span class="eyebrow">Brands we cover</span><div class="brand-plates">{brand_plates}</div></div>
 </div></section>
 """
     write("index.html", page(f"{S['siteName']} — {S['tagline']}", S["description"], "/", body))
 
 
-def band_head(eyebrow, title, desc, chip=""):
-    chip_html = f'<div style="margin-bottom:14px"><span class="band-chip">{chip}</span></div>' if chip else ""
-    return (f'<div class="band-head"><div class="wrap">{chip_html}'
-            f'<span class="eyebrow">{esc(eyebrow)}</span><h1>{esc(title)}</h1>'
-            f'<p>{esc(desc)}</p></div></div>')
+def light_head(crumbs, title, desc):
+    """Light page head (no black band): grey uppercase breadcrumb, thick
+    black rule above the headline, serif lede."""
+    return (f'<div class="page-hero"><div class="wrap">'
+            f'<p class="crumbs">{crumbs}</p>'
+            f'<h1>{esc(title)}</h1>'
+            f'<p class="lede">{esc(desc)}</p></div></div>')
 
 
 def build_category(c, shown_articles):
     arts = [a for a in shown_articles if a["categorySlug"] == c["slug"]]
     if arts:
-        listing = '<div class="grid grid-3">' + "".join(guide_card(a) for a in arts) + "</div>"
+        listing = ('<div class="guide-list">'
+                   + "".join(guide_card(a) for a in arts) + "</div>")
     else:
         listing = ('<div class="empty-state">' + icon(c.get("iconName", "book-open"), "ic ic-32") +
                    '<strong>Guides in research.</strong>'
@@ -624,12 +692,12 @@ def build_category(c, shown_articles):
                    'are researched, checked and published — never before, and with no dates promised '
                    'that we cannot keep.</p></div>')
     topics = " &middot; ".join(esc(x) for x in c["subcategories"])
-    body = f"""{band_head("NormanPicks Buying Guides", c['name'], c['description'])}
-<div class="crumb-bar"><div class="wrap"><a href="/">Home</a><span>/</span><a href="/categories/">Categories</a><span>/</span><span class="cur">{esc(c['name'])}</span></div></div>
+    crumbs = (f'<a href="/">Home</a><span class="sep">/</span>'
+              f'<a href="/categories/">Categories</a><span class="sep">/</span>{esc(c["name"])}')
+    body = f"""{light_head(crumbs, c['name'], c['description'])}
 <div class="wrap">
-<p class="breadcrumb" style="padding-top:22px"><span class="eyebrow">Covered topics</span></p>
-<p class="topics" style="color:var(--muted);font-size:.92rem;margin-top:2px">{topics}</p>
-<section class="block" style="border-bottom:none;padding-top:26px"><div class="section-head"><h2>Guides</h2></div>{listing}</section>
+<p class="topics-line"><b>Covered topics</b>{topics}</p>
+<section class="block"><div class="section-head"><h2>Guides</h2></div>{listing}</section>
 </div>"""
     write(f"categories/{c['slug']}/index.html",
           page(f"{c['name']} Buying Guides | {S['siteName']}", c["description"],
@@ -645,11 +713,11 @@ def build_categories_index():
 <span class="cr-main"><span class="cr-name">{esc(c['name'])}</span><span class="cr-subs">{subs}</span></span>
 <span class="cr-state">{esc(cat_state_text(c))}</span>
 <span class="cr-arrow">{icon("arrow-right")}</span></a>"""
-    body = f"""<div class="wrap">
-<div class="page-head"><span class="eyebrow"><b>Index</b><span class="dot">&bull;</span>Every Area We Cover</span>
-<h1 style="margin-top:.3em">Categories</h1>
-<p style="color:var(--muted);max-width:640px">A compact index of every NormanPicks category and the honest state of its guides. A category in research means the work has not finished yet — not that it has been forgotten. See <a href="/how-we-review/">How We Review</a>.</p></div>
-<div class="cat-index" style="margin:18px 0 50px">{rows}</div>
+    crumbs = '<a href="/">Home</a><span class="sep">/</span>Categories'
+    body = f"""{light_head(crumbs, "Categories",
+               "Every area NormanPicks covers, with the honest state of its guides. A category in research means the work has not finished yet — not that it has been forgotten.")}
+<div class="wrap">
+<div class="cat-index" style="margin:14px 0 46px">{rows}</div>
 </div>"""
     write("categories/index.html",
           page(f"Categories | {S['siteName']}",
@@ -658,19 +726,15 @@ def build_categories_index():
 
 
 def generated_comparison(a):
-    """Side-by-side spec/score table from product data, used only when the
-    article has 2+ products and no comparison table of its own in content."""
+    """Plain, ruled comparison table from product data (Wirecutter's
+    quantitative-table style), used only when the article has 2+ products
+    and no comparison table of its own in content."""
     prods = [PRODUCTS[pid] for pid in a.get("productIds", []) if pid in PRODUCTS]
     if len(prods) < 2 or "|" in a["content"]:
         return ""
-    head = "".join(
-        f'<th style="text-align:center">{badge_html(p.get("awardBadge", "Pick"))}<br>'
-        f'<span style="font-family:inherit;text-transform:none;letter-spacing:0;font-size:.92rem">{esc(p["name"])}</span></th>'
-        for p in prods)
-    rows = [f'<tr><th>Product</th>' + "".join(
-        f'<td>{plate("brand", initials(p["brand"]), p["model"], ratio="ratio-4x3")}</td>' for p in prods) + "</tr>"]
-    rows.append('<tr><th>Editorial rating</th>' + "".join(
-        f'<td style="text-align:center"><strong>{p["rating"]:g} / 5</strong></td>' for p in prods) + "</tr>")
+    head = "".join(f'<th class="c">{esc(p["name"])}</th>' for p in prods)
+    rows = ['<tr><th>Editorial rating</th>' + "".join(
+        f'<td class="c"><strong>{p["rating"]:g} / 5</strong></td>' for p in prods) + "</tr>"]
     cats = []
     for p in prods:
         for s in p.get("researchScores", []):
@@ -680,7 +744,7 @@ def generated_comparison(a):
         cells = ""
         for p in prods:
             s = next((x for x in p.get("researchScores", []) if x["category"] == cat), None)
-            cells += f'<td style="text-align:center">{("<strong>" + format(s["score"], "g") + " / " + format(s["maxScore"], "g") + "</strong>") if s else "&mdash;"}</td>'
+            cells += f'<td class="c">{("<strong>" + format(s["score"], "g") + " / " + format(s["maxScore"], "g") + "</strong>") if s else "&mdash;"}</td>'
         rows.append(f"<tr><th>Research: {esc(cat)}</th>{cells}</tr>")
     rows.append('<tr><th>Our verdict</th>' + "".join(
         f'<td>{esc(p["verdict"])}</td>' for p in prods) + "</tr>")
@@ -696,7 +760,8 @@ def build_article(a):
     toc_map = {t["title"]: t["id"] for t in a.get("tableOfContents", [])}
     toc_items = "".join(
         f'<li><a href="#{esc(t["id"])}">{esc(t["title"])}</a></li>' for t in a.get("tableOfContents", []))
-    toc = f'<nav class="toc"><h3>In this guide</h3><ul>{toc_items}</ul></nav>' if toc_items else ""
+    toc = (f'<details class="toc-bar"><summary>Sections in this article {icon("chevron-down")}</summary>'
+           f'<ul>{toc_items}</ul></details>') if toc_items else ""
 
     # split FAQ section out of the markdown for accordion rendering
     content = a["content"]
@@ -713,50 +778,59 @@ def build_article(a):
 
     cat = CATEGORIES.get(a["categorySlug"])
     cic = cat.get("iconName", "book-open") if cat else "book-open"
-    # verdict box: picks at a glance
+    # picks at a glance: borderless ruled rows, plain-text badges
     vb_rows = ""
     for pid in a.get("productIds", []):
         p = PRODUCTS.get(pid)
         if not p:
             continue
-        vb_rows += (f'<div class="vb-row">{badge_html(p.get("awardBadge", "Pick"))}'
-                    f'<span class="vb-name">{esc(p["name"])}</span>'
-                    f'<span class="rating-line">{star_icon()} {p["rating"]:g} / 5</span>'
-                    f'<a class="read-link vb-link" href="#pick-{esc(pid)}">See the pick {icon("arrow-right")}</a></div>')
-    verdict_box = (f'<div class="verdict-box"><div class="vb-head">{icon("shield-check")} Our picks at a glance</div>'
-                   f'{vb_rows}</div>') if vb_rows else ""
+        vb_rows += (f'<div class="glance-row">{badge_html(p.get("awardBadge", "Pick"))}'
+                    f'<a class="glance-name" href="#pick-{esc(pid)}">{esc(p["name"])}</a>'
+                    f'<a class="glance-link" href="#pick-{esc(pid)}">See the pick &rarr;</a></div>')
+    verdict_box = (f'<div class="glance"><h2>Our picks at a glance</h2>{vb_rows}</div>'
+                   ) if vb_rows else ""
     # sidebar quick picks
     qp = ""
     for pid in a.get("productIds", []):
         p = PRODUCTS.get(pid)
         if not p:
             continue
-        qp += (f'<div class="qp-item"><div class="qp-top">{badge_html(p.get("awardBadge", "Pick"))}'
-               f'<span class="rating-line" style="color:#fff">{star_icon()} {p["rating"]:g} / 5</span></div>'
-               f'<div class="qp-name">{esc(p["name"])}</div>'
-               f'<a class="qp-btn" href="#pick-{esc(pid)}">See the Pick</a></div>')
+        qp += (f'<a class="qp-row" href="#pick-{esc(pid)}">{badge_html(p.get("awardBadge", "Pick"))}'
+               f'<span class="qp-name">{esc(p["name"])}</span><br>'
+               f'<span class="qp-link">See the pick &rarr;</span></a>')
     kofi_url = S.get("kofiUrl") or "/supporters/"
     sidebar = f"""<aside class="article-side">
-<div class="side-widget dark"><div class="sw-head">{icon("shield-check")}<h3>Quick Picks</h3></div>
-<div class="sw-body">{qp}</div></div>
-<div class="side-widget"><div class="sw-head">{icon("coffee")}<h3>Support the Research</h3></div>
-<div class="sw-body"><p>NormanPicks is reader-supported. Support buys products for hands-on testing — and it never influences a recommendation. Ever.</p>
-<a class="btn green" href="{esc(kofi_url)}" rel="noopener">Support on Ko-fi</a></div></div>
+<div class="side-widget"><h3>{icon("shield-check")} Quick Picks</h3>{qp}</div>
+<div class="side-widget fill"><h3>{icon("coffee")} Support the Research</h3>
+<p>NormanPicks is reader-supported. Support buys products for hands-on testing — and it never influences a recommendation. Ever.</p>
+<a class="btn green" href="{esc(kofi_url)}" rel="noopener">Support on Ko-fi</a></div>
 </aside>"""
-    body = f"""<div class="crumb-bar"><div class="wrap"><a href="/">Home</a><span>/</span><a href="/categories/{esc(a['categorySlug'])}/">{esc(a['category'])}</a><span>/</span><span class="cur">{esc(a['title'])}</span></div></div>
-<header class="article-head">
-<div class="chip-row"><span class="chip">{esc(a['category'])}</span><span class="chip outline">{icon("shield-check")} Research-Based Guide</span></div>
+    # share row: real share URLs only
+    canon = BASE + f"/reviews/{a['slug']}/"
+    q_url = urllib.parse.quote(canon, safe="")
+    q_title = urllib.parse.quote(a["title"], safe="")
+    share = f"""<div class="share-row">
+<a class="share-btn" href="https://www.facebook.com/sharer/sharer.php?u={q_url}" target="_blank" rel="noopener" aria-label="Share on Facebook">{icon("facebook")}</a>
+<a class="share-btn" href="https://twitter.com/intent/tweet?url={q_url}&amp;text={q_title}" target="_blank" rel="noopener" aria-label="Share on X">{icon("twitter")}</a>
+<a class="share-btn" href="mailto:?subject={q_title}&amp;body={q_url}" aria-label="Share by email">{icon("mail")}</a>
+<button class="share-btn" onclick="window.print()" aria-label="Print this guide">{icon("printer")}</button>
+</div>"""
+    crumbs = (f'<a href="/">Guides</a><span class="sep">/</span>'
+              f'<a href="/categories/{esc(a["categorySlug"])}/">{esc(a["category"])}</a>'
+              f'<span class="sep">/</span>{esc(a["subcategory"])}')
+    body = f"""<header class="article-head">
+<p class="crumbs">{crumbs}</p>
 <h1>{esc(a['title'])}</h1>
-<p class="subtitle">{esc(a['subtitle'])}</p>
+<p class="dek">{esc(a['subtitle'])}</p>
 <div class="meta-bar">
-<div class="who"><span class="avatar-plate">{esc(initials(a['author']))}</span><div><b>{esc(a['author'])}</b><span>Research-Based Buying Guides</span></div></div>
-<div class="when"><span>{icon("calendar")} Updated {fmt_date(a['updatedAt'])}</span><span>{icon("clock")} {a['readTimeMinutes']} min read</span></div>
+<div class="who"><span class="avatar-plate">{esc(initials(a['author']))}</span><div><b>By {esc(a['author'])}</b><span>Updated {fmt_date(a['updatedAt'])} &middot; {a['readTimeMinutes']} min read</span></div></div>
+{share}
 </div>
 </header>
 <div class="article-hero">{plate("icon", "", a['category'], icon_name=cic, ratio="ratio-16x9")}</div>
-<div class="article-layout" style="margin-top:28px">
+<div class="article-layout">
 <main class="article-main">
-<div class="disclosure">{esc(S['affiliateDisclosure'])}</div>
+<p class="article-disclosure">{esc(S['affiliateDisclosure'])} <a href="/affiliate-disclosure/">Full disclosure</a></p>
 {toc}
 {verdict_box}
 <div class="article-body">
@@ -772,17 +846,18 @@ def build_article(a):
 
 def build_deals(shown_deals, shown_articles):
     if shown_deals:
-        cards = '<div class="grid grid-3">' + "".join(deal_card(d, shown_articles) for d in shown_deals) + "</div>"
+        cards = ('<div class="grid grid-3">'
+                 + "".join(deal_card(d, shown_articles) for d in shown_deals) + "</div>")
     else:
         cards = ('<div class="empty-state">' + icon("flame", "ic ic-32") +
                  '<strong>No verified deals right now.</strong>'
                  '<p>We only list a deal once its price has been checked. This page fills '
                  'when a real price drop is verified — and empties when it ends.</p></div>')
     has_draft = any(d["status"] == "draft" for d in shown_deals)
-    body = f"""{band_head("NormanPicks Deal Tracker", "Deals & Price Drops",
-               "Price drops on products from our guides, checked against the retailer's own listing before they appear here. Prices change fast; the retailer's price always wins.",
-               chip=icon("flame") + " Checked Price Tracker")}
-<div class="wrap"><section class="block" style="border-bottom:none">{cards}</section></div>"""
+    crumbs = '<a href="/">Home</a><span class="sep">/</span>Deals'
+    body = f"""{light_head(crumbs, "Deals & Price Drops",
+               "Price drops on products from our guides, checked against the retailer's own listing before they appear here. Prices change fast; the retailer's price always wins.")}
+<div class="wrap"><section class="block">{cards}</section></div>"""
     write("deals/index.html",
           page(f"Deals | {S['siteName']}",
                "Checked price drops on products from NormanPicks guides.",
@@ -797,12 +872,11 @@ def build_brands():
 <h3>{esc(b['name'])}</h3>
 <p class="brand-meta">{esc(b['country'])} &middot; Founded {b['foundedYear']}</p>
 <p>{esc(b['description'])}</p>
-<p style="margin:0"><a href="{esc(b['website'])}" rel="noopener" target="_blank">Visit website {icon("arrow-right")}</a></p></div>"""
+<p style="margin:0"><a href="{esc(b['website'])}" rel="noopener" target="_blank">Visit website &rarr;</a></p></div>"""
     body = f"""<div class="wrap">
-<div class="page-head"><span class="eyebrow"><b>Coverage</b><span class="dot">&bull;</span>Editorial, Never Paid</span>
-<h1 style="margin-top:.3em">Brands We Cover</h1>
-<p style="color:var(--muted);max-width:640px">The makers behind the products in our guides. Coverage is editorial: a brand cannot pay to be listed, and listing is not an endorsement of everything a brand sells.</p></div>
-<section class="block" style="border-bottom:none;padding-top:24px"><div class="brand-grid">{cards}</div></section>
+<div class="page-head"><h1>Brands We Cover</h1>
+<p style="font-family:var(--serif);color:var(--ink-soft);max-width:640px;font-size:1.05rem">The makers behind the products in our guides. Coverage is editorial: a brand cannot pay to be listed, and listing is not an endorsement of everything a brand sells.</p></div>
+<section class="block" style="padding-top:10px"><div class="brand-grid">{cards}</div></section>
 </div>"""
     write("brands/index.html",
           page(f"Brands We Cover | {S['siteName']}",
@@ -893,6 +967,7 @@ def build_404():
 
 
 def main():
+    global SEARCH_INDEX
     if os.path.exists(OUT):
         shutil.rmtree(OUT)
     os.makedirs(OUT)
@@ -912,6 +987,7 @@ def main():
     published = [a for a in DATA["articles"] if a["status"] == "published"]
     shown_articles = [a for a in DATA["articles"] if visible(a)]
     shown_deals = [d for d in DATA["deals"] if visible(d)]
+    SEARCH_INDEX = build_search_index(shown_articles)
 
     build_home(published, shown_articles)
     build_categories_index()
