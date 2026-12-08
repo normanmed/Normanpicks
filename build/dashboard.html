@@ -575,6 +575,7 @@ const LS_TOKEN = "np_admin_" + "token";
 const LS_LOG = "np_admin_log";
 const LS_SNAP = "np_admin_snapshot";
 const LS_SEC = "np_admin_sec";
+const LS_WKEY = "np_admin_" + "wkey";
 
 const SECS = ["overview","articles","ed_article","authors","ed_author","seo","products","ed_product","deals","ed_deal","categories","tags","ed_category","brands","ed_brand","affiliates","ed_affiliate","supporters","ed_supporter","comments","messages","ed_message","pages","ed_page","settings","backup","activity","media","tasks","newsletter","systems","stats","trends","news"];
 const NAV_OF = { ed_article:"articles", ed_author:"authors", ed_product:"products", ed_deal:"deals", ed_category:"categories", ed_brand:"brands", ed_affiliate:"affiliates", ed_supporter:"supporters", ed_page:"pages", ed_message:"messages" };
@@ -600,6 +601,15 @@ ar:{
   sec_comments:"التعليقات", sec_pages:"الصفحات", sec_ed_page:"محرر الصفحة",
   sec_messages:"الرسائل", sec_ed_message:"رسالة",
   sub_messages:"بريد التواصل — الرسائل اللي كتوصل من صفحة التواصل، والردود كتحفظ هنا.",
+  setg_live:"الخدمات الحية (Worker)", setg_live_sub:"الـ Worker المجاني اللي كيستقبل التعليقات والتفاعلات والاشتراكات ورسائل التواصل.",
+  wk_ep_comments:"رابط Worker التعليقات والتفاعلات (الأساسي)", wk_ep_newsletter:"رابط Worker النشرة (الأساسي)", wk_ep_contact:"رابط Worker التواصل (الأساسي)",
+  wk_ep_hint:"الرابط الأساسي ديال الـ Worker بلا حتى مسار في الآخر (مثال: https://normanpicks-worker.xxx.workers.dev) — الموقع كيزيد /comment و /react و /subscribe و /contact وحدو. العناوين كتحفظ في data.json.",
+  wk_key_l:"مفتاح إدارة الـ Worker (ADMIN_KEY)", wk_key_hint:"كيبقى محفوظ غير في هاد المتصفح (localStorage) — ما كيكتبش أبداً في data.json وما كيتصيفط غير للـ Worker ديالك في ترويسة X-Admin-Key.",
+  wk_live_badge:"مباشر (Worker)", wk_loading:"كنجيب من الـ Worker…", wk_fetch_err:"ما قدرناش نوصل للـ Worker — تأكد من الرابط والمفتاح. العرض المحلي (data.json) خدام تحت.",
+  wk_queue_t:"طابور الإشراف المباشر — تعليقات كتسنى من الـ Worker", wk_queue_none:"حتى تعليق ما كيتسنى في الـ Worker.",
+  wk_approved_note:"تعليق توافق عليه وتزاد لـ data.json — دير «حفظ ونشر» باش يظهر في الموقع.",
+  wk_nl_live_t:"المشتركون المباشرون (من الـ Worker)", wk_msg_live_t:"البريد المباشر (من الـ Worker)",
+  wk_refresh:"تحديث", wk_from_worker:"من الـ Worker",
   sub_ed_message:"قراءة رسالة والرد عليها — الرد كيتصيفط من تطبيق الإيميل ديالك دابا.",
   st_messages_unread:"رسائل غير مقروءة",
   ov_messages_t:"✉️ رسائل التواصل", ov_messages_none:"لا رسائل غير مقروءة — البريد الوارد نظيف.", ov_messages_some1:"عندك ", ov_messages_some2:" رسالة/رسائل غير مقروءة كتسنى.", ov_messages_go:"فتح البريد الوارد",
@@ -878,6 +888,15 @@ en:{
   sec_comments:"Comments", sec_pages:"Pages", sec_ed_page:"Page editor",
   sec_messages:"Messages", sec_ed_message:"Message",
   sub_messages:"The contact inbox — messages from the site's Contact page, with replies stored here.",
+  setg_live:"Live services (Worker)", setg_live_sub:"The free Worker that receives comments, reactions, subscriptions and contact messages.",
+  wk_ep_comments:"Comments & reactions Worker URL (base)", wk_ep_newsletter:"Newsletter Worker URL (base)", wk_ep_contact:"Contact Worker URL (base)",
+  wk_ep_hint:"The Worker's base URL with no trailing path (e.g. https://normanpicks-worker.xxx.workers.dev) — the site appends /comment, /react, /subscribe and /contact itself. URLs are stored in data.json.",
+  wk_key_l:"Worker admin key (ADMIN_KEY)", wk_key_hint:"Kept only in this browser (localStorage) — never written into data.json, and sent only to your Worker in the X-Admin-Key header.",
+  wk_live_badge:"Live (Worker)", wk_loading:"Fetching from the Worker…", wk_fetch_err:"Could not reach the Worker — check the URL and the admin key. The local (data.json) view below still works.",
+  wk_queue_t:"Live moderation queue — pending comments from the Worker", wk_queue_none:"No comments are waiting in the Worker.",
+  wk_approved_note:"Comment approved and added to data.json — press Save & Publish to put it on the site.",
+  wk_nl_live_t:"Live subscribers (from the Worker)", wk_msg_live_t:"Live inbox (from the Worker)",
+  wk_refresh:"Refresh", wk_from_worker:"via Worker",
   sub_ed_message:"Read a message and reply — for now the reply sends from your own mail app.",
   st_messages_unread:"Unread messages",
   ov_messages_t:"✉️ Contact messages", ov_messages_none:"No unread messages — the inbox is clean.", ov_messages_some1:"You have ", ov_messages_some2:" unread message(s) waiting.", ov_messages_go:"Open the inbox",
@@ -1238,6 +1257,25 @@ function applyI18n(){
 /* ---------------- state & helpers ---------------- */
 let token = String();
 try { const savedTok = localStorage.getItem(LS_TOKEN); if (savedTok) token = savedTok; } catch (e) {}
+/* Worker admin key: a browser-only secret like the GitHub token —
+   localStorage only, NEVER written into data.json, sent only to the
+   owner's own Worker as the X-Admin-Key header. */
+let workerKey = "";
+try { workerKey = localStorage.getItem(LS_WKEY) || ""; } catch (e) {}
+function workerBase(which){
+  const S = (DATA && DATA.settings) || {};
+  return String(S[which] || "").trim().replace(/\/+$/, "");
+}
+function workerConfigured(which){ return !!workerBase(which) && !!workerKey; }
+async function workerFetch(which, path, opts){
+  opts = opts || {};
+  const r = await fetch(workerBase(which) + path, Object.assign({}, opts, {
+    headers: Object.assign({ "X-Admin-Key": workerKey, "Content-Type": "application/json" }, opts.headers || {})
+  }));
+  let body = null; try { body = await r.json(); } catch (e) {}
+  if (!r.ok || !body || body.ok === false) throw new Error((body && body.error) || ("HTTP " + r.status));
+  return body;
+}
 let DATA = null;
 let dataSha = "";
 let dirty = false;
@@ -3303,7 +3341,62 @@ function collectSupporter(s){
   const st = $("#s-tier"); s.tier = st ? st.value.trim() : (s.tier || "");
 }
 
-/* ---------------- Comments (moderation queue) ---------------- */
+/* ---------------- Comments (moderation queue) ----------------
+   Live source: when settings.commentsEndpoint (Worker base URL) and
+   the browser-held Worker admin key are both set, the pending queue
+   is fetched from the Worker (GET /admin/queue) and moderated
+   through it (POST /admin/moderate). Approving inserts the returned
+   comment into DATA.comments as approved (slug -> articleSlug) — it
+   reaches data.json on the next Save & Publish, and the Worker entry
+   is already consumed. Without the Worker config, the queue manages
+   the data.json comments array exactly as before. */
+async function loadWorkerQueue(){
+  const box = document.getElementById("wkQueue");
+  if (!box) return;
+  try {
+    const res = await workerFetch("commentsEndpoint", "/admin/queue");
+    if (section !== "comments" || !document.getElementById("wkQueue")) return;
+    const items = res.comments || [];
+    if (!items.length){ box.innerHTML = "<div class='empty'>" + esc(t("wk_queue_none")) + "</div>"; return; }
+    box.innerHTML = items.map(x =>
+      "<div class='task-row cmt'><div><strong>" + esc(x.name) + "</strong> <span class='chip'>" + esc(t("wk_from_worker")) + "</span></div>" +
+      "<div class='meta'>" + esc(x.email || "") + " " + esc(t("private_note")) + " · " + esc(t("cmt_page")) + " " + esc(x.slug || "") + " · " + esc(x.createdAt || "") +
+      (x.parentId ? " · " + esc(t("cmt_reply_to")) + " " + esc(x.parentId) : "") + "</div>" +
+      "<div class='body'>" + esc(x.body) + "</div>" +
+      "<div class='acts'><button class='btn sm primary' data-wk='approve' data-key='" + esc(x.id) + "'>" + esc(t("approve")) + "</button>" +
+      "<button class='btn sm' data-wk='reject' data-key='" + esc(x.id) + "'>" + esc(t("reject")) + "</button></div></div>"
+    ).join("");
+    $$("[data-wk]", box).forEach(b => b.addEventListener("click", async () => {
+      const key = b.dataset.key, act = b.dataset.wk;
+      b.disabled = true;
+      try {
+        const r = await workerFetch("commentsEndpoint", "/admin/moderate", { method: "POST", body: JSON.stringify({ key: key, action: act }) });
+        if (act === "approve" && r.comment){
+          const cm = r.comment;
+          const supVerified = new Set((DATA.supporters || []).filter(s => s.verified).map(s => (s.name || "").trim().toLowerCase()));
+          DATA.comments.push({
+            id: cm.id || ("cmt-" + Date.now().toString(36)),
+            articleSlug: cm.slug || "", name: cm.name || "", email: cm.email || "",
+            body: cm.body || "", parentId: cm.parentId || "",
+            createdAt: cm.createdAt || new Date().toISOString(),
+            status: "approved",
+            verifiedSupporter: supVerified.has((cm.name || "").trim().toLowerCase())
+          });
+          logAction("Comment approved via Worker: " + key);
+          markDirty();
+          toast(t("wk_approved_note"), "ok");
+        } else {
+          logAction("Comment rejected via Worker: " + key);
+          toast(t("deleted_ok"), "ok");
+        }
+        render();
+      } catch (e) { b.disabled = false; toast(t("wk_fetch_err"), "err"); }
+    }));
+  } catch (e) {
+    const b2 = document.getElementById("wkQueue");
+    if (b2) b2.innerHTML = "<div class='empty'>" + esc(t("wk_fetch_err")) + "</div>";
+  }
+}
 let commentFilter = "pending";
 function renderComments(c){
   const all = DATA.comments;
@@ -3314,8 +3407,11 @@ function renderComments(c){
   const shown = all.filter(x => commentFilter === "all" || x.status === commentFilter);
   if (!DATA.settings) DATA.settings = {};
   if (DATA.settings.engagementEnabled === undefined) DATA.settings.engagementEnabled = true;
+  const wkOn = workerConfigured("commentsEndpoint");
   c.innerHTML =
-    "<div class='stored-note'>" + esc(t("p2_stored_worker_comments")) + "</div>" +
+    (wkOn
+      ? "<div class='card'><h3>" + esc(t("wk_queue_t")) + " <span class='chip pub'>" + esc(t("wk_live_badge")) + "</span></h3><div id='wkQueue'><div class='empty'>" + esc(t("wk_loading")) + "</div></div></div>"
+      : "<div class='stored-note'>" + esc(t("p2_stored_worker_comments")) + "</div>") +
     "<div class='card'><h3>" + esc(t("p2_off_t")) + "</h3>" +
     "<div class='grid2'><div class='field'><label class='fl'>" + esc(t("p2_off_art")) + "</label><select class='inp' id='offArt' data-nodirty>" +
     DATA.articles.map(a => "<option value='" + esc(a.slug || "") + "'>" + esc(a.title || a.slug) + "</option>").join("") + "</select></div>" +
@@ -3390,6 +3486,7 @@ function renderComments(c){
       markDirty(); render();
     }));
   });
+  if (wkOn) loadWorkerQueue();
 }
 
 /* ---------------- Messages (contact inbox) ----------------
@@ -3401,6 +3498,42 @@ function renderComments(c){
    stored on the record and sent through the owner's mail app
    (mailto:) — server sending arrives with the custom domain. */
 let msgFilter = "all";
+/* Live inbox: with settings.contactFormEndpoint + the Worker admin
+   key set, contact-form submissions are fetched from the Worker
+   (GET /admin/messages) and read-state is written back through it
+   (POST /admin/messages/read). Manual entries below keep working. */
+async function loadWorkerMessages(){
+  const box = document.getElementById("wkMsgs");
+  if (!box) return;
+  try {
+    const res = await workerFetch("contactFormEndpoint", "/admin/messages");
+    if (section !== "messages" || !document.getElementById("wkMsgs")) return;
+    const items = res.messages || [];
+    if (!items.length){ box.innerHTML = "<div class='empty'>" + esc(t("msg_empty")) + "</div>"; return; }
+    box.innerHTML = items.map(m =>
+      "<div class='msg-row " + (m.read ? "" : "unread") + "'>" +
+      (m.read ? "" : "<span class='msg-dot'></span>") +
+      "<div class='mmain'><div class='mt'>" + esc(m.subject || "") + "</div>" +
+      "<div class='art-meta'><span>" + esc(m.name || "") + "</span><span>" + esc(m.email || "") + "</span><span>" + esc(m.receivedAt || "") + "</span>" +
+      "<span class='chip'>" + esc(t("wk_from_worker")) + "</span></div>" +
+      "<div class='msnip'>" + esc(msgSnippet(m.body)) + "</div>" +
+      "<div class='msg-body' style='margin-top:8px'>" + esc(m.body || "") + "</div>" +
+      "<div class='acts' style='margin-top:8px'><button class='btn sm' data-wkm='" + (m.read ? "unread" : "read") + "' data-key='" + esc(m.id) + "'>" + esc(t(m.read ? "msg_mark_unread" : "msg_mark_read")) + "</button>" +
+      "<a class='btn sm' href='mailto:" + encodeURIComponent(m.email || "") + "?subject=" + encodeURIComponent("Re: " + (m.subject || "")) + "'>" + esc(t("msg_open_mail")) + "</a></div></div></div>"
+    ).join("");
+    $$("[data-wkm]", box).forEach(b => b.addEventListener("click", async () => {
+      b.disabled = true;
+      try {
+        await workerFetch("contactFormEndpoint", "/admin/messages/read", { method: "POST", body: JSON.stringify({ key: b.dataset.key, read: b.dataset.wkm === "read" }) });
+        logAction("Worker message marked " + b.dataset.wkm + ": " + b.dataset.key);
+        loadWorkerMessages();
+      } catch (e) { b.disabled = false; toast(t("wk_fetch_err"), "err"); }
+    }));
+  } catch (e) {
+    const b2 = document.getElementById("wkMsgs");
+    if (b2) b2.innerHTML = "<div class='empty'>" + esc(t("wk_fetch_err")) + "</div>";
+  }
+}
 function sortedMessages(){
   return (Array.isArray(DATA.messages) ? DATA.messages.slice() : []).sort((a, b) => String(b.receivedAt || "").localeCompare(String(a.receivedAt || "")));
 }
@@ -3412,7 +3545,9 @@ function renderMessages(c){
   const counts = { all: all.length, unread: unread, read: all.length - unread };
   const shown = all.filter(m => msgFilter === "all" || (msgFilter === "unread" ? !m.read : !!m.read));
   const ep = (DATA.settings && DATA.settings.contactFormEndpoint) || "";
+  const wkMsgOn = workerConfigured("contactFormEndpoint");
   c.innerHTML =
+    (wkMsgOn ? "<div class='card'><h3>" + esc(t("wk_msg_live_t")) + " <span class='chip pub'>" + esc(t("wk_live_badge")) + "</span></h3><div id='wkMsgs'><div class='empty'>" + esc(t("wk_loading")) + "</div></div></div>" : "") +
     "<div class='note'>" + esc(t("msg_intro")) + "<br>" + (ep ? esc(t("msg_endpoint_set")) + "<span class='mono'>" + esc(ep) + "</span>" : esc(t("msg_endpoint_empty"))) + "</div>" +
     "<div class='toolbar'><button class='btn primary' id='msgAddBtn' type='button'>" + esc(t("msg_add")) + "</button>" +
     "<span class='hint'>" + esc(t("msg_manual_tag")) + "</span></div>" +
@@ -3436,6 +3571,7 @@ function renderMessages(c){
     if (!m.read){ m.read = true; logAction("Message opened (marked read): " + m.id); markDirty(); }
     go("ed_message");
   }));
+  if (wkMsgOn) loadWorkerMessages();
 }
 function openManualMessage(){
   const root = $("#modalRoot");
@@ -3819,6 +3955,9 @@ function renderSettings(c){
   S.adsense = S.adsense || { publisherId: "", enabled: false, mode: "auto", slots: { inArticleId: "", articleEndId: "", listingsId: "" } };
   S.adsense.slots = S.adsense.slots || { inArticleId: "", articleEndId: "", listingsId: "" };
   S.searchVerification = S.searchVerification || { google: "", bing: "" };
+  S.commentsEndpoint = S.commentsEndpoint || "";
+  S.newsletterEndpoint = S.newsletterEndpoint || "";
+  S.contactFormEndpoint = S.contactFormEndpoint || "";
   if (S.engagementEnabled === undefined) S.engagementEnabled = true;
   const ADV = DATA.advertise || {};
   let vpnMode = V.mode === "site" ? "site" : "clicks";
@@ -3848,6 +3987,7 @@ function renderSettings(c){
     "<button class='btn sm' data-jump='setHome'>" + esc(t("setg_home")) + "</button>" +
     "<button class='btn sm' data-jump='setCommerce'>" + esc(t("setg_commerce")) + "</button>" +
     "<button class='btn sm' data-jump='setVpn'>" + esc(t("setg_vpn")) + "</button>" +
+    "<button class='btn sm' data-jump='setLive'>" + esc(t("setg_live")) + "</button>" +
     "<button class='btn sm' data-jump='setBackupTools'>" + esc(t("setg_backup")) + "</button></div>" +
     grp("setIdentity", "setg_identity", "setg_identity_sub",
       card(t("st_pub_t"),
@@ -3912,6 +4052,14 @@ function renderSettings(c){
       "<button type='button' data-m='clicks' class='" + (vpnMode === "clicks" ? "on" : "") + "'>" + esc(t("vpn_clicks")) + "</button>" +
       "<button type='button' data-m='site' class='" + (vpnMode === "site" ? "on" : "") + "'>" + esc(t("vpn_site")) + "</button></span>" +
       "<div class='hint' id='vpnHint'></div></div>") +
+    grp("setLive", "setg_live", "setg_live_sub",
+      card(t("setg_live"),
+        "<div class='field'><label class='fl'>" + esc(t("wk_ep_comments")) + "</label><input class='inp' id='set-ep-comments' dir='ltr' value='" + esc(S.commentsEndpoint || "") + "'></div>" +
+        "<div class='field'><label class='fl'>" + esc(t("wk_ep_newsletter")) + "</label><input class='inp' id='set-ep-newsletter' dir='ltr' value='" + esc(S.newsletterEndpoint || "") + "'></div>" +
+        "<div class='field'><label class='fl'>" + esc(t("wk_ep_contact")) + "</label><input class='inp' id='set-ep-contact' dir='ltr' value='" + esc(S.contactFormEndpoint || "") + "'></div>" +
+        "<div class='hint'>" + esc(t("wk_ep_hint")) + "</div>" +
+        "<div class='field'><label class='fl'>" + esc(t("wk_key_l")) + "</label><input class='inp' id='set-wkey' type='password' dir='ltr' value='" + esc(workerKey) + "'></div>" +
+        "<div class='hint'>" + esc(t("wk_key_hint")) + "</div>")) +
     grp("setBackupTools", "setg_backup", "setg_backup_sub",
       card(t("st_links_t"),
         "<div class='row' style='flex-wrap:wrap;gap:8px'>" +
@@ -3979,6 +4127,17 @@ function renderSettings(c){
     S.adsense = { publisherId: $("#set-adspub").value.trim(), enabled: $("#set-adson").checked, mode: $("#set-adsmode").value,
       slots: { inArticleId: $("#set-slot-in").value.trim(), articleEndId: $("#set-slot-end").value.trim(), listingsId: $("#set-slot-list").value.trim() } };
     S.vpnProtection = { enabled: $("#set-vpn-on").checked, mode: vpnMode };
+    S.commentsEndpoint = $("#set-ep-comments").value.trim();
+    S.newsletterEndpoint = $("#set-ep-newsletter").value.trim();
+    S.contactFormEndpoint = $("#set-ep-contact").value.trim();
+    /* The Worker admin key is a browser-only secret: it is saved to
+       localStorage here and NEVER written into DATA / data.json. */
+    const wk = $("#set-wkey").value.trim();
+    if (wk !== workerKey){
+      workerKey = wk;
+      try { if (wk) localStorage.setItem(LS_WKEY, wk); else localStorage.removeItem(LS_WKEY); } catch (e) {}
+      nlLive = null;
+    }
   };
 }
 
@@ -4296,15 +4455,26 @@ function renderTasks(c){
   draw();
 }
 
-/* ---------------- Newsletter (data.subscribers) ---------------- */
+/* ---------------- Newsletter ----------------
+   Live source (ShinobuTech fetchSubscribers pattern): when
+   settings.newsletterEndpoint (Worker base URL) + the browser-held
+   Worker admin key are set, subscribers are fetched from the Worker
+   (GET /admin/subscribers), deleted through it (DELETE
+   /admin/subscribers?email=) and exported from the live list.
+   Otherwise the section manages data.subscribers exactly as before. */
 let nlQ = "";
+let nlLive = null; /* null = live list not loaded yet */
 function renderNewsletter(c){
-  const subs = (DATA.subscribers || []).slice().reverse();
+  const wkNlOn = workerConfigured("newsletterEndpoint");
+  const subs = (wkNlOn && Array.isArray(nlLive) ? nlLive : (DATA.subscribers || [])).slice().reverse();
   c.innerHTML =
-    "<div class='stored-note'>" + esc(t("p2_stored_worker_nl")) + "</div>" +
-    "<div class='nl-note'>📬 " + esc(t("nl_note")) + "</div>" +
-    "<div class='card'><div class='kvline'><b>" + subs.length + "</b><span>" + esc(t("nl_total")) + "</span></div>" +
-    "<div style='display:flex;gap:9px;flex-wrap:wrap;margin-top:12px'><button class='btn primary' id='nlCsv'>" + esc(t("nl_export")) + "</button></div></div>" +
+    (wkNlOn
+      ? "<div class='card'><h3>" + esc(t("wk_nl_live_t")) + " <span class='chip pub'>" + esc(t("wk_live_badge")) + "</span></h3><div class='kvline'><b>" + subs.length + "</b><span>" + esc(t("nl_total")) + "</span></div>" +
+        "<div style='display:flex;gap:9px;flex-wrap:wrap;margin-top:12px'><button class='btn primary' id='nlCsv'>" + esc(t("nl_export")) + "</button><button class='btn' id='nlRefresh'>" + esc(t("wk_refresh")) + "</button></div></div>"
+      : "<div class='stored-note'>" + esc(t("p2_stored_worker_nl")) + "</div>" +
+        "<div class='nl-note'>📬 " + esc(t("nl_note")) + "</div>" +
+        "<div class='card'><div class='kvline'><b>" + subs.length + "</b><span>" + esc(t("nl_total")) + "</span></div>" +
+        "<div style='display:flex;gap:9px;flex-wrap:wrap;margin-top:12px'><button class='btn primary' id='nlCsv'>" + esc(t("nl_export")) + "</button></div></div>") +
     "<div class='toolbar'><div class='grow'><input class='inp' id='nlQ' type='search' data-nodirty placeholder='" + esc(t("nl_search_ph")) + "' value='" + esc(nlQ) + "'></div></div>" +
     "<div id='nlList'></div>";
   const draw = () => {
@@ -4319,6 +4489,16 @@ function renderNewsletter(c){
       "<div><button class='btn sm danger' data-nldel='" + esc(x.email || "") + "'>" + esc(t("delete")) + "</button></div></div>").join("");
     $$("[data-nldel]", box).forEach(b => b.addEventListener("click", async () => {
       if (!await confirmDlg(t("nl_del_t"), t("nl_del_b"), t("delete"), "danger")) return;
+      if (wkNlOn){
+        try {
+          await workerFetch("newsletterEndpoint", "/admin/subscribers?email=" + encodeURIComponent(b.dataset.nldel), { method: "DELETE" });
+          nlLive = (nlLive || []).filter(x => x.email !== b.dataset.nldel);
+          logAction("Subscriber deleted via Worker: " + b.dataset.nldel);
+          render();
+          toast(t("nl_deleted_ok"), "ok");
+        } catch (e) { toast(t("wk_fetch_err"), "err"); }
+        return;
+      }
       DATA.subscribers = DATA.subscribers.filter(x => x.email !== b.dataset.nldel);
       logAction("Subscriber deleted: " + b.dataset.nldel);
       setDirty(true); render();
@@ -4328,11 +4508,19 @@ function renderNewsletter(c){
   $("#nlQ").addEventListener("input", e => { nlQ = e.target.value; draw(); });
   $("#nlCsv").onclick = () => {
     const cell = v => '"' + String(v == null ? "" : v).replace(/"/g, '""') + '"';
-    const lines = ["email,date,source,status"].concat((DATA.subscribers || []).map(x => [x.email, x.date || x.ts || x.subscribedAt || "", x.source || "", x.status || "subscribed"].map(cell).join(",")));
+    const lines = ["email,date,source,status"].concat(subs.map(x => [x.email, x.date || x.ts || x.subscribedAt || "", x.source || "", x.status || "subscribed"].map(cell).join(",")));
     downloadFile("subscribers.csv", "\ufeff" + lines.join("\r\n"), "text/csv;charset=utf-8");
     logAction("Exported subscribers CSV");
   };
+  const rf = $("#nlRefresh"); if (rf) rf.addEventListener("click", () => { nlLive = null; render(); });
   draw();
+  if (wkNlOn && !Array.isArray(nlLive)){
+    const box = $("#nlList"); if (box) box.innerHTML = "<div class='empty'>" + esc(t("wk_loading")) + "</div>";
+    workerFetch("newsletterEndpoint", "/admin/subscribers").then(res => {
+      nlLive = res.subscribers || [];
+      if (section === "newsletter") render();
+    }).catch(() => { const b = $("#nlList"); if (b) b.innerHTML = "<div class='empty'>" + esc(t("wk_fetch_err")) + "</div>"; });
+  }
 }
 
 /* ---------------- Feeds (stats / trends / news shells) ---------------- */

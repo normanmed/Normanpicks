@@ -100,6 +100,7 @@ SOCIALS = S.get("socials") if isinstance(S.get("socials"), dict) else {}
 RSS_URL = str(SOCIALS.get("rss") or "").strip() or "/feed.xml"
 HOME_CFG = S.get("home") if isinstance(S.get("home"), dict) else {}
 ENGAGEMENT_ON = S.get("engagementEnabled") is not False
+NEWSLETTER_EP = str(S.get("newsletterEndpoint") or "").strip().rstrip("/")
 
 ADSENSE_CFG = S.get("adsense") if isinstance(S.get("adsense"), dict) else {}
 ADSENSE_ID = str(ADSENSE_CFG.get("publisherId") or "").strip()
@@ -699,6 +700,7 @@ def page(title, desc, path, body, draft=False, noindex=False, head_extra="", og_
 <li><a href="/brands/">Brands We Cover</a></li>
 </ul></div>{social_links_html()}
 </div>
+<div class="footer-news">{newsletter_form_html("footer", with_script=True)}</div>
 </div></div>
 <div class="footer-bottom"><div class="wrap">
 <p>&copy; {today.year} {esc(S['siteName'])}. All rights reserved.</p>{('<p class="footer-note">' + esc(FOOTER_NOTE) + '</p>') if FOOTER_NOTE else ""}
@@ -1305,9 +1307,11 @@ REACTION_EMOJIS = ["👍", "❤️", "🔥", "🤔", "👏"]  # same five as Shi
 def reactions_html(a):
     """Reaction row (modelled on ShinobuTech's): five emoji buttons with
     counts from the article record's optional "reactions" object (emoji
-    -> count, zero defaults). Votes POST to settings.commentsEndpoint
-    when it is set; while it is empty the buttons render with their
-    counts but disabled — no vote is ever faked."""
+    -> count, zero defaults) as the static baseline; when the Worker
+    endpoint is set the live counts are fetched from <base>/reactions
+    on page load and votes POST to <base>/react. While the endpoint is
+    empty the buttons render with their counts but disabled — no vote
+    is ever faked."""
     endpoint = (S.get("commentsEndpoint") or "").strip()
     counts = a.get("reactions") or {}
     dis = "" if endpoint else " disabled"
@@ -1327,12 +1331,14 @@ def reactions_html(a):
 
 
 def comment_form_html(a):
-    """Comment form posting to settings.commentsEndpoint as JSON.
-    While the endpoint is empty the form renders DISABLED with an honest
-    opens-soon notice — no fake submission, no fake success message.
-    Payload fields match the dashboard's comment record shape exactly:
-    name, email, body, articleSlug, plus parentId for replies and the
-    contact form's company_website honeypot."""
+    """Comment form posting to the live-systems Worker (settings.
+    commentsEndpoint is the Worker BASE URL; the form POSTs JSON to
+    <base>/comment). While the endpoint is empty the form renders
+    DISABLED with an honest opens-soon notice — no fake submission, no
+    fake success message. Wire payload = the Worker contract exactly:
+    {slug, name, email, body, parentId, company_website} — the Worker
+    stores it as pending; the dashboard maps slug -> articleSlug when
+    an approved comment is written into data.json."""
     endpoint = (S.get("commentsEndpoint") or "").strip()
     dis = "" if endpoint else " disabled"
     slug = esc(a["slug"])
@@ -1349,7 +1355,7 @@ def comment_form_html(a):
 <div class="form-row"><label for="cm-email-{slug}">Email</label><input id="cm-email-{slug}" name="email" type="email" autocomplete="email" required{dis}><p class="field-note">Your email is never published.</p></div>
 <div class="form-row"><label for="cm-body-{slug}">Comment</label><textarea id="cm-body-{slug}" name="body" rows="4" maxlength="1000" required{dis}></textarea></div>
 <div class="hp-field" aria-hidden="true"><label>Company website<input type="text" name="company_website" tabindex="-1" autocomplete="off"{dis}></label></div>
-<input type="hidden" name="articleSlug" value="{slug}">
+<input type="hidden" name="slug" value="{slug}">
 <input type="hidden" name="parentId" value="">
 <p class="replying-to" hidden>Replying to <b class="replying-name"></b> <button type="button" class="reply-cancel">Cancel reply</button></p>
 <p class="form-actions"><button class="btn accent" type="submit"{dis}>Post comment</button></p>
@@ -1361,19 +1367,31 @@ def comment_form_html(a):
 ENGAGE_JS = """<script>
 (function(){
   var sec=document.querySelector('.engage'); if(!sec) return;
-  var EP='__ENDPOINT__', slug=sec.getAttribute('data-slug');
-  function post(payload){
-    return fetch(EP,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)})
-      .then(function(r){ if(!r.ok) throw new Error('post'); return r; });
+  var EP='__ENDPOINT__'.replace(/\\/+$/,''), slug=sec.getAttribute('data-slug');
+  function post(path,payload){
+    return fetch(EP+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)})
+      .then(function(r){ if(!r.ok) throw new Error('post'); return r.json().catch(function(){return {};}); });
   }
-  /* --- reactions: update the count in place only on a real success --- */
+  function setCounts(counts){
+    if(!counts) return;
+    sec.querySelectorAll('.rbtn').forEach(function(b){
+      var v=counts[b.getAttribute('data-emoji')];
+      if(v!=null) b.querySelector('.rcount').textContent=String(v);
+    });
+  }
+  /* --- reactions: live counts from the Worker on load, then votes --- */
+  fetch(EP+'/reactions?slug='+encodeURIComponent(slug))
+    .then(function(r){ return r.ok?r.json():null; })
+    .then(function(j){ if(j&&j.counts) setCounts(j.counts); })
+    .catch(function(){});
   var rerr=sec.querySelector('.react-err');
   sec.querySelectorAll('.rbtn').forEach(function(b){
     b.addEventListener('click',function(){
       var e=b.getAttribute('data-emoji');
       if(rerr) rerr.hidden=true;
-      post({type:'reaction',articleSlug:slug,emoji:e})
-      .then(function(){
+      post('/react',{slug:slug,emoji:e})
+      .then(function(j){
+        if(j&&j.counts){ setCounts(j.counts); return; }
         var c=b.querySelector('.rcount');
         c.textContent=String((parseInt(c.textContent,10)||0)+1);
       })
@@ -1402,7 +1420,7 @@ ENGAGE_JS = """<script>
     if(err) err.hidden=true; if(ok) ok.hidden=true;
     var btn=f.querySelector('button[type=submit]');
     btn.disabled=true; var old=btn.textContent; btn.textContent='Posting\\u2026';
-    post({type:'comment',articleSlug:slug,parentId:parent.value||'',
+    post('/comment',{slug:slug,parentId:parent.value||'',
         name:f.querySelector('input[name=name]').value.trim(),
         email:f.querySelector('input[name=email]').value.trim(),
         body:f.querySelector('textarea[name=body]').value.trim(),
@@ -2061,30 +2079,106 @@ def build_team(shown_articles):
                "/team/", body))
 
 
+CONTACT_JS = """<script>
+(function(){
+  var f=document.querySelector('.contact-form'); if(!f) return;
+  var EP=f.getAttribute('data-endpoint').replace(/\\/+$/,'');
+  var ok=f.querySelector('.cf-ok'), err=f.querySelector('.cf-err');
+  f.addEventListener('submit',function(ev){
+    ev.preventDefault();
+    if(err) err.hidden=true; if(ok) ok.hidden=true;
+    var btn=f.querySelector('button[type=submit]');
+    btn.disabled=true; var old=btn.textContent; btn.textContent='Sending\\u2026';
+    fetch(EP+'/contact',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({
+        name:f.querySelector('input[name=name]').value.trim(),
+        email:f.querySelector('input[name=email]').value.trim(),
+        subject:f.querySelector('input[name=subject]').value.trim(),
+        body:f.querySelector('textarea[name=message]').value.trim(),
+        company_website:f.querySelector('input[name=company_website]').value})})
+    .then(function(r){ if(!r.ok) throw new Error('post'); f.reset();
+      btn.disabled=false; btn.textContent=old; if(ok) ok.hidden=false; })
+    .catch(function(){ btn.disabled=false; btn.textContent=old; if(err) err.hidden=false; });
+  });
+})();
+</script>"""
+
+
 def contact_form_html():
-    """S12: real contact form, wired to settings.contactFormEndpoint.
-    While no endpoint is configured the form renders DISABLED with an
-    honest note — no fake submit, no success message. The honeypot
-    field (company_website) is hidden from humans off-screen."""
+    """S12: real contact form, wired to the live-systems Worker
+    (settings.contactFormEndpoint is the Worker BASE URL; the form
+    POSTs JSON {name, email, subject, body, company_website} to
+    <base>/contact — the Worker contract exactly). While no endpoint
+    is configured the form renders DISABLED with an honest note — no
+    fake submit, no success message. The honeypot field
+    (company_website) is hidden from humans off-screen."""
     endpoint = (S.get("contactFormEndpoint") or "").strip()
     dis = "" if endpoint else " disabled"
     if endpoint:
-        opening = f'<form class="contact-form" method="POST" action="{esc(endpoint)}">'
         note = ""
     else:
-        opening = '<form class="contact-form" method="post" action="">'
         note = ('<p class="form-note">This form is not active yet — it switches on as soon as '
                 'a form endpoint is configured. Until then, please reach us through the '
                 'other contact options on this page.</p>')
+    script = CONTACT_JS if endpoint else ""
     return f"""{note}
-{opening}
+<form class="contact-form" data-endpoint="{esc(endpoint)}" novalidate>
 <div class="form-row"><label for="cf-name">Name</label><input id="cf-name" name="name" type="text" autocomplete="name"{dis}></div>
 <div class="form-row"><label for="cf-email">Email</label><input id="cf-email" name="email" type="email" autocomplete="email"{dis}></div>
 <div class="form-row"><label for="cf-subject">Subject</label><input id="cf-subject" name="subject" type="text"{dis}></div>
 <div class="form-row"><label for="cf-message">Message</label><textarea id="cf-message" name="message" rows="6"{dis}></textarea></div>
 <div class="hp-field" aria-hidden="true"><label>Company website<input type="text" name="company_website" tabindex="-1" autocomplete="off"{dis}></label></div>
 <p class="form-actions"><button class="btn accent" type="submit"{dis}>Send message</button></p>
-</form>"""
+<p class="cf-ok" hidden>Thanks — your message is on its way. We read everything.</p>
+<p class="cf-err" hidden>Could not send your message — please check the fields and try again.</p>
+</form>{script}"""
+
+
+NL_JS = """<script>
+(function(){
+  var EP='__ENDPOINT__'.replace(/\\/+$/,'');
+  document.querySelectorAll('.nl-form').forEach(function(f){
+    f.addEventListener('submit',function(ev){
+      ev.preventDefault();
+      var ok=f.querySelector('.nl-ok'), err=f.querySelector('.nl-err');
+      if(err) err.hidden=true; if(ok) ok.hidden=true;
+      var btn=f.querySelector('button[type=submit]');
+      btn.disabled=true; var old=btn.textContent; btn.textContent='Joining\\u2026';
+      fetch(EP+'/subscribe',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({
+          email:f.querySelector('input[name=email]').value.trim(),
+          company_website:f.querySelector('input[name=company_website]').value})})
+      .then(function(r){ if(!r.ok) throw new Error('post'); f.reset();
+        btn.disabled=false; btn.textContent=old; if(ok) ok.hidden=false; })
+      .catch(function(){ btn.disabled=false; btn.textContent=old; if(err) err.hidden=false; });
+    });
+  });
+})();
+</script>"""
+
+
+def newsletter_form_html(uid, with_script=False):
+    """Quiet newsletter signup (footer of every page + the Supporters
+    page). settings.newsletterEndpoint is the live-systems Worker BASE
+    URL; the form POSTs JSON {email, company_website} to
+    <base>/subscribe. While the endpoint is empty the form renders in
+    its honest inactive state — disabled, with an opens-soon note and
+    no submission script. The binding script is emitted once per page
+    (with the footer instance) and binds every .nl-form on the page."""
+    endpoint = NEWSLETTER_EP
+    dis = "" if endpoint else " disabled"
+    if endpoint:
+        note = '<p class="nl-note">New guides and checked deals, straight to your inbox. No spam.</p>'
+    else:
+        note = ('<p class="nl-note">Newsletter signup opens soon — it switches on as soon as '
+                'the subscription endpoint is configured. Nothing you type here is sent anywhere until then.</p>')
+    script = NL_JS.replace("__ENDPOINT__", endpoint) if (endpoint and with_script) else ""
+    return f"""<form class="nl-form" novalidate>
+<label class="nl-label" for="nl-email-{uid}">{esc(S['siteName'])} by email</label>
+<div class="nl-row"><input id="nl-email-{uid}" name="email" type="email" autocomplete="email" placeholder="you@example.com" required{dis}><button class="btn accent" type="submit"{dis}>Subscribe</button></div>
+<div class="hp-field" aria-hidden="true"><label>Company website<input type="text" name="company_website" tabindex="-1" autocomplete="off"{dis}></label></div>
+{note}
+<p class="nl-ok" hidden>You're on the list — welcome.</p>
+<p class="nl-err" hidden>That email could not be subscribed — please check it and try again.</p>
+</form>{script}"""
 
 
 def build_supporters():
@@ -2115,6 +2209,8 @@ def build_supporters():
 {content_html}
 <p class="support-line">Support never influences our recommendations. Ever.</p>
 {kofi}
+<div class="nl-box"><h3>Get new guides by email</h3>
+{newsletter_form_html("supporters")}</div>
 {wall}
 </div></div>"""
     write("supporters/index.html", page(f"{p['title']} | {S['siteName']}", p["seoDescription"],

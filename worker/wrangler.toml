@@ -1,0 +1,16 @@
+# NormanPicks live-systems Worker — deploy notes live in README.md.
+# Free tier only: one Worker + one KV namespace. No paid services.
+name = "normanpicks-worker"
+main = "worker.js"
+compatibility_date = "2025-06-01"
+
+# Create the namespace once, then paste its id below:
+#   npx wrangler kv namespace create NP_KV
+[[kv_namespaces]]
+binding = "NP_KV"
+id = "REPLACE_WITH_KV_NAMESPACE_ID"
+
+# The admin key is a SECRET — never put it in this file or in git:
+#   npx wrangler secret put ADMIN_KEY
+# Then paste the same value into the dashboard (Settings → Live services
+# → Worker admin key). It is kept only in the browser's localStorage.
