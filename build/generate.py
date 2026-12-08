@@ -352,6 +352,7 @@ _ICON_PATHS = {
     "moon": '<path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a7 7 0 0 0 11 11Z"/>',
     "printer": '<path d="M6 9V3h12v6"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/>',
     "tv": '<rect x="3" y="7.5" width="18" height="12.5" rx="2"/><path d="m8.5 3 3.5 4.5L15.5 3"/>',
+    "shopping-bag": '<path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/>',
     "library": '<path d="M4 4v16"/><path d="M8.5 5.5v14"/><path d="M12.5 5v14"/><path d="m16.8 5.2 3.4 13.5"/>',
 }
 
@@ -434,7 +435,8 @@ def render_table(lines):
 
 def md(text, toc_map=None, product_renderer=None):
     """Minimal markdown: ##/### headings, paragraphs, lists, tables, hr,
-    and <product-card id="..."></product-card> blocks."""
+    and <product-card id="..." [retailer="..."]></product-card> blocks.
+    The renderer is called as product_renderer(pid, retailer)."""
     toc_map = toc_map or {}
     blocks = re.split(r"\n\s*\n", text.strip())
     out = []
@@ -445,10 +447,12 @@ def md(text, toc_map=None, product_renderer=None):
         if b == "---":
             out.append("<hr>")
             continue
-        m = re.fullmatch(r'<product-card id="([^"]+)"></product-card>', b)
+        m = re.fullmatch(r'<product-card\b([^>]*)></product-card>', b)
         if m and product_renderer:
-            out.append(product_renderer(m.group(1)))
-            continue
+            attrs = dict(re.findall(r'([\w-]+)="([^"]*)"', m.group(1)))
+            if attrs.get("id"):
+                out.append(product_renderer(attrs["id"], attrs.get("retailer")))
+                continue
         lines = b.split("\n")
         if all(ln.lstrip().startswith("|") for ln in lines if ln.strip()):
             out.append(render_table([ln for ln in lines if ln.strip()]))
@@ -752,11 +756,13 @@ def product_image(p):
     return img
 
 
-def product_card(pid):
+def product_card(pid, retailer=None):
     """A pick section, Wirecutter-style: borderless, full-width plate,
     plain-text badge, 'Why we like it' / 'Flaws but not dealbreakers',
     quiet research scores with their basis, and a price link only when a
-    retailer URL actually exists in the data."""
+    retailer URL actually exists in the data. (The retailer argument is
+    accepted for renderer-signature uniformity and ignored here — a pick
+    section always shows every live retailer.)"""
     p = PRODUCTS.get(pid)
     if not p:
         return ""
@@ -820,6 +826,116 @@ def product_card(pid):
 {specs_block}
 <p class="pick-verdict"><strong>Our verdict</strong>{esc(p['verdict'])}</p>
 </article>"""
+
+
+def live_retailers(p):
+    """Retailers a reader can actually buy from: a URL exists and the
+    item is in stock. (Same rule the pick sections use.)"""
+    return [r for r in p.get("retailers", [])
+            if r.get("url") and r.get("inStock", True)]
+
+
+def retailer_price(r):
+    """The retailer's usable price as a float, or None when the data
+    carries no real price (missing, blank, non-numeric or zero)."""
+    try:
+        v = float(r.get("price"))
+    except (TypeError, ValueError):
+        return None
+    return v if v > 0 else None
+
+
+def retailer_href(r):
+    """The /go/ route when an active, healthy affiliate-registry entry
+    points at the same URL (the deals rule); otherwise the retailer's
+    own URL, unchanged."""
+    url = (r.get("url") or "").rstrip("/")
+    for a in DATA["affiliates"]:
+        if (a.get("status") == "active" and a.get("url")
+                and a.get("healthStatus") != "broken"
+                and a["url"].rstrip("/") == url):
+            return f"/go/{a['slug']}/"
+    return r.get("url") or ""
+
+
+def product_category_icon(pid):
+    """The icon of the first guide category that features this product
+    (for the mini card's designed plate), or None."""
+    for a in DATA["articles"]:
+        if pid in a.get("productIds", []):
+            cat = CATEGORIES.get(a.get("categorySlug"))
+            if cat:
+                return cat.get("iconName", "book-open")
+    return None
+
+
+def excerpt_line(text, limit=120):
+    """One-line excerpt: whitespace collapsed, cut at a word boundary."""
+    t = " ".join(str(text or "").split())
+    if len(t) <= limit:
+        return t
+    return t[:limit].rsplit(" ", 1)[0].rstrip(",;:") + "…"
+
+
+def product_mini_card(pid, retailer=None):
+    """The compact in-content product card (the owner's spec: a SMALL
+    card — product image, brand, name, one-line verdict, and a price
+    block; that's it). Rendered wherever a <product-card> token is
+    inserted into prose (articles, guide prose, pages) — pick sections
+    keep the full product_card above.
+
+    The buy block (store badge + 'View at' link) comes from ONE
+    retailer: the token's retailer="..." choice when it names a live
+    retailer, else the first live retailer. The price FIGURE renders
+    only when that retailer carries a real price — never invented;
+    with no live retailer at all the card is image + name + verdict."""
+    p = PRODUCTS.get(pid)
+    if not p:
+        return ""
+    img = product_image(p)
+    if img:
+        media = (f'<div class="mc-media"><img src="{esc(img)}" '
+                 f'alt="{esc(p["name"])}" loading="lazy"></div>')
+    else:
+        ic = product_category_icon(pid)
+        if ic:
+            media = (f'<div class="mc-media">'
+                     f'{plate("icon", "", "", icon_name=ic, ratio="")}</div>')
+        else:
+            media = (f'<div class="mc-media">'
+                     f'{plate("brand", initials(p["brand"]), "", ratio="")}</div>')
+    brand_html = (f'<p class="mc-brand">{esc(p["brand"])}</p>'
+                  if p.get("brand") else "")
+    verdict = excerpt_line(p.get("verdict") or p.get("summary") or "")
+    verdict_html = (f'<p class="mc-verdict">{esc(verdict)}</p>'
+                    if verdict else "")
+    buy = ""
+    live = live_retailers(p)
+    chosen = None
+    if retailer:
+        chosen = next((r for r in live
+                       if r.get("storeName") == retailer), None)
+    if chosen is None and live:
+        chosen = live[0]
+    if chosen is not None:
+        price = retailer_price(chosen)
+        rel = ("sponsored nofollow noopener"
+               if chosen.get("isAffiliate", True)
+               else "nofollow noopener")
+        store = esc(chosen["storeName"])
+        price_html = (f'<span class="mc-price">{money0(price)}</span>'
+                      if price is not None else "")
+        buy = (f'<div class="mc-buy">'
+               f'<span class="mc-store">{icon("shopping-bag", "ic")}'
+               f'{store}</span>'
+               f'{price_html}'
+               f'<a class="mc-view" href="{esc(retailer_href(chosen))}" '
+               f'rel="{rel}" target="_blank">'
+               f'View at {store} &rarr;</a></div>')
+    return (f'<aside class="mini-card">{media}'
+            f'<div class="mc-body">{brand_html}'
+            f'<p class="mc-name">{esc(p["name"])}</p>{verdict_html}</div>'
+            f'{buy}</aside>')
 
 
 SCORES_NOTE = ('<p class="scores-note">Research scores are editorial scores based on published '
@@ -1682,9 +1798,12 @@ def build_article(a):
         fid = toc_map.get(faq_heading, "frequently-asked-questions")
         return f'<h2 id="{esc(fid)}">Frequently Asked Questions</h2>' + render_faq(faq_md)
 
-    def section_md(heading, body):
+    def section_md(heading, body, renderer=product_mini_card):
+        # In-prose <product-card> tokens render the compact mini card;
+        # pick blocks pass product_card explicitly so pick sections keep
+        # their full Wirecutter rendering.
         text = (f"## {heading}\n\n{body}" if heading else body)
-        return md(text, toc_map=toc_map, product_renderer=product_card)
+        return md(text, toc_map=toc_map, product_renderer=renderer)
 
     blocks = a.get("blocks") or []
     toc_entries = []  # (id, title) in rendered order
@@ -1721,7 +1840,8 @@ def build_article(a):
                 i = find_section(lambda hh, bb, tag=tag: tag in bb)
                 if i is not None:
                     used.add(i)
-                    parts.append(section_md(sections[i][0], sections[i][1]))
+                    parts.append(section_md(sections[i][0], sections[i][1],
+                                            renderer=product_card))
                     h = sections[i][0]
                     if h:
                         toc_entries.append((toc_map.get(h, slugify(h)), h))
@@ -1759,12 +1879,12 @@ def build_article(a):
                     used.add(i)
                 if text:
                     parts.append('<h2 id="what-to-look-forward-to">What to look forward to</h2>'
-                                 + md(text, toc_map=toc_map, product_renderer=product_card))
+                                 + md(text, toc_map=toc_map, product_renderer=product_mini_card))
                     toc_entries.append(("what-to-look-forward-to", "What to look forward to"))
                 elif i is not None:
                     parts.append('<h2 id="what-to-look-forward-to">What to look forward to</h2>'
                                  + md(sections[i][1], toc_map=toc_map,
-                                      product_renderer=product_card))
+                                      product_renderer=product_mini_card))
                     toc_entries.append(("what-to-look-forward-to", "What to look forward to"))
             elif bt == "updates":
                 if a.get("updates"):
@@ -1782,7 +1902,13 @@ def build_article(a):
                 parts.append(faq_block_html(b, h))
                 toc_entries.append((toc_map.get(h, "frequently-asked-questions"), h))
             else:
-                parts.append(section_md(h, b))
+                # A leftover section whose whole body is one product-card
+                # tag is an unmatched pick section — keep its full card;
+                # anything else is prose and gets the mini card.
+                solo = re.fullmatch(r'<product-card\b[^>]*></product-card>',
+                                    b.strip())
+                parts.append(section_md(h, b, renderer=product_card)
+                             if solo else section_md(h, b))
                 if h:
                     toc_entries.append((toc_map.get(h, slugify(h)), h))
         content_html = "\n".join(parts)
@@ -1796,7 +1922,18 @@ def build_article(a):
             content = content[:m.start()]
             faq_id = toc_map.get("Frequently Asked Questions", "frequently-asked-questions")
             faq_html = f'<h2 id="{esc(faq_id)}">Frequently Asked Questions</h2>' + render_faq(faq_md)
-        content_html = (verdict_box + md(content, toc_map=toc_map, product_renderer=product_card)
+        # Per-section rendering: a section whose whole body is one
+        # product-card tag is a pick section (full card); every other
+        # section is prose (mini card for inserted tokens).
+        legacy_parts = []
+        for h, b in parse_sections(content):
+            text = (f"## {h}\n\n{b}" if h else b)
+            solo = re.fullmatch(r'<product-card\b[^>]*></product-card>',
+                                b.strip())
+            legacy_parts.append(md(text, toc_map=toc_map,
+                                   product_renderer=(product_card if solo
+                                                     else product_mini_card)))
+        content_html = (verdict_box + "\n".join(legacy_parts)
                         + generated_comparison(a) + faq_html)
         toc_entries = [(t["id"], t["title"]) for t in a.get("tableOfContents", [])]
 
@@ -1947,7 +2084,8 @@ def build_article_page(a):
         f'<li><a href="#{esc(tid)}">{esc(ttl)}</a></li>' for tid, ttl in toc_entries)
     toc = (f'<details class="toc-bar"><summary>Sections in this article {icon("chevron-down")}</summary>'
            f'<ul>{toc_items}</ul></details>') if toc_items else ""
-    body_content = insert_in_article_ad(md(a.get("content") or "", toc_map=toc_map))
+    body_content = insert_in_article_ad(md(a.get("content") or "", toc_map=toc_map,
+                                           product_renderer=product_mini_card))
     canon = BASE + f"/articles/{a['slug']}/"
     q_url = urllib.parse.quote(canon, safe="")
     q_title = urllib.parse.quote(a["title"], safe="")
@@ -2300,7 +2438,7 @@ def newsletter_form_html(uid, with_script=False):
 
 def build_supporters():
     p = DATA["pages"]["supporters"]
-    content_html = md(p["body"])
+    content_html = md(p["body"], product_renderer=product_mini_card)
     kofi = ""
     if S.get("kofiUrl"):
         kofi = f'<p><a class="btn accent" href="{esc(S["kofiUrl"])}" rel="noopener" target="_blank">Support on Ko-fi</a></p>'
@@ -2479,7 +2617,7 @@ def build_policy(slug):
     body = f"""<div class="wrap narrow">
 <div class="page-head"><h1>{esc(p['title'])}</h1></div>
 <div class="page-body article-body">
-{md(p['body'])}
+{md(p['body'], product_renderer=product_mini_card)}
 {extra}
 </div></div>"""
     write(f"{slug}/index.html", page(f"{p['title']} | {S['siteName']}", p["seoDescription"],

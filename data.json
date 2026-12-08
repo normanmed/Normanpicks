@@ -3198,6 +3198,35 @@
    "asin": "",
    "verdict": "On sculpt detail and display presence, ARTFX J is the statue line we would graduate to when a shelf deserves a centrepiece.",
    "researchStatus": "published"
+  },
+  {
+   "id": "prod-dexter-book-collection",
+   "name": "Dexter Book Collection",
+   "brand": "Jeff Lindsay",
+   "model": "",
+   "msrp": null,
+   "currentPrice": null,
+   "rating": 0,
+   "awardBadge": "",
+   "summary": "The eight Dexter novels by Jeff Lindsay, from Darkly Dreaming Dexter to Dexter Is Dead.",
+   "image": "",
+   "pros": [],
+   "cons": [],
+   "specs": [],
+   "researchScores": [],
+   "retailers": [
+    {
+     "storeName": "Amazon",
+     "url": "https://link.amazon/B0c6j3MRd",
+     "price": null,
+     "originalPrice": null,
+     "inStock": true,
+     "isAffiliate": true
+    }
+   ],
+   "asin": "9124377597",
+   "verdict": "",
+   "researchStatus": "published"
   }
  ],
  "authors": [
@@ -5264,6 +5293,42 @@
     }
    ],
    "hubBooks": false,
+   "hubFeatured": false
+  },
+  {
+   "id": "art-dexter-book-collection",
+   "slug": "dexter-book-collection",
+   "type": "article",
+   "status": "published",
+   "author": "kirito",
+   "title": "The Dexter Book Collection: Jeff Lindsay's Eight Novels in Order",
+   "subtitle": "The complete Dexter Morgan series, from Darkly Dreaming Dexter to Dexter Is Dead.",
+   "excerpt": "Jeff Lindsay's eight Dexter novels in reading order — and the collected set that puts the whole series on one shelf.",
+   "category": "books-manga-comics",
+   "categorySlug": "books-manga-comics",
+   "subcategory": "Books",
+   "readTimeMinutes": 4,
+   "updatedAt": "2026-12-08",
+   "seoTitle": "The Dexter Book Collection: All 8 Jeff Lindsay Novels in Order",
+   "seoDescription": "The complete Dexter book series by Jeff Lindsay in reading order, from Darkly Dreaming Dexter (2004) to Dexter Is Dead (2015), with the collected set linked.",
+   "keywords": [
+    "Dexter books",
+    "Jeff Lindsay",
+    "Dexter book collection",
+    "Darkly Dreaming Dexter",
+    "Dexter novels in order"
+   ],
+   "tableOfContents": [],
+   "productIds": [
+    "prod-dexter-book-collection"
+   ],
+   "content": "The Dexter novels are where the phenomenon started. Jeff Lindsay introduced Dexter Morgan — blood-spatter analyst for the Miami police, and a serial killer who only kills other killers — in *Darkly Dreaming Dexter* in 2004, years before television took the character worldwide. The books are leaner, darker and funnier than the show, and Dexter's inner voice, the \"Dark Passenger\", is entirely Lindsay's creation on the page.\n\n## The eight novels, in order\n\n1. **Darkly Dreaming Dexter** (2004) — the one that starts it all.\n2. **Dearly Devoted Dexter** (2005)\n3. **Dexter in the Dark** (2007)\n4. **Dexter by Design** (2009)\n5. **Dexter Is Delicious** (2010)\n6. **Double Dexter** (2011)\n7. **Dexter's Final Cut** (2013)\n8. **Dexter Is Dead** (2015) — the closing novel.\n\nRead them in order: the series builds running threads — Dexter's family, his code, and the people who get too close to the truth — that pay off across books rather than inside a single case.\n\n## Owning the set\n\nBuying the novels one at a time works, but a collected set is the tidy way to put the whole run on one shelf — and it is the natural fit for our Books, Manga & Comics hub, where we track the series and sets worth collecting. This is the collection listing we link from this page:\n\n<product-card id=\"prod-dexter-book-collection\" retailer=\"Amazon\"></product-card>\n\nPrices on Amazon move with format and stock, so we show the live listing rather than a number that goes stale — the card above always points at the current one.\n\n## Where to start\n\nIf you only know the TV series, start with *Darkly Dreaming Dexter* and expect a different animal: the first novel shares its premise with the show's first season, then the two timelines walk away from each other completely. Readers who finish the first book usually finish all eight.",
+   "publishAt": "2026-12-08",
+   "ogImage": "",
+   "updates": [],
+   "comparisonAuto": false,
+   "blocks": [],
+   "hubBooks": true,
    "hubFeatured": false
   }
  ],

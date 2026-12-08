@@ -429,6 +429,21 @@ details.pick summary .hint{font-weight:400}
 .pv-pickrow{display:flex;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line2);flex-wrap:wrap}
 .pv-pickrow .pn{font-weight:700;flex:1;min-width:160px}
 .pv-prod{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:12px 0;background:var(--card)}
+/* product-card picker: live mini preview of the site's compact card */
+.pcard-prev{display:flex;gap:12px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--card);margin:0 0 10px}
+.pcp-media{flex:0 0 64px;width:64px;height:64px}
+.pcp-media img{width:64px;height:64px;object-fit:cover;border-radius:8px}
+.pcp-plate{display:flex;width:64px;height:64px;border-radius:8px;background:var(--paper2);border:1px solid var(--line2);align-items:center;justify-content:center;font-weight:800;font-size:20px;color:var(--ink2)}
+.pcp-body{flex:1;min-width:0;display:block}
+.pcp-brand{display:block;font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink2)}
+.pcp-name{display:block;font-weight:800;font-size:14.5px;line-height:1.3}
+.pcp-verdict{display:block;font-size:12.5px;color:var(--ink2);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pcp-buy{flex:0 0 auto;display:flex;flex-direction:column;align-items:flex-end;gap:3px;text-align:right}
+.pcp-store{display:inline-flex;align-items:center;gap:4px;background:var(--paper2);border:1px solid var(--line);border-radius:999px;padding:1px 8px;font-size:11px;font-weight:700}
+.pcp-store svg{width:12px;height:12px}
+.pcp-price{font-weight:800;font-size:17px;line-height:1.1}
+.pcp-view{font-size:12px;font-weight:700;color:var(--indigo)}
+.tag-row.sel{border-color:var(--indigo);box-shadow:0 0 0 1px var(--indigo)}
 .pv-prod .ph{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
 .pv-prod ul{margin:4px 0 8px;padding-inline-start:20px}
 .pv-prod .cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}
@@ -699,7 +714,7 @@ ar:{
   del_article_t:"حذف هاد الدليل؟", del_article_b:"غادي يتمسح من الذاكرة، وكيتمسح نهائياً من الملف ملي تحفظ وتنشر. هاد العملية ما كترجعش.",
   new_product:"＋ منتج جديد", quick_add:"⚡ إضافة سريعة", qa_t:"إضافة منتج سريعة", qa_hint:"غير الاسم ضروري — العلامة وحالة البحث اختيارية، وباقي التفاصيل تقدر تزيدها من بعد إلا بغيتي.", qa_create:"إنشاء المنتج وفتحو", qa_created:"تم إنشاء المنتج — زيد التفاصيل غير إلا بغيتي", qa_need:"اسم المنتج ضروري.",
   imp_btn:"🔗 استيراد من رابط", imp_t:"استيراد منتج من رابط", imp_hint:"لصق رابط المنتج (الرابط القصير بحال amzn.to مقبول) — كنتبعو الرابط وكنستخرجو المتجر والـASIN والاسم من الرابط النهائي. إلا عندك رابط الأفيلييت ديالك، زيدو وغادي يتربط بالمنتج.", imp_link_l:"رابط المنتج", imp_aff_l:"رابط الأفيلييت ديالي (اختياري)", imp_aff_hint:"كيتحفظ غير في هاد المتصفح وكيتربط بمتجر المنتج. إلا خليتيه خاوي، كنستعملو رابط المنتج النهائي.", imp_resolve:"حلّل الرابط", imp_resolving:"كنحلّل…", imp_no_worker:"ضبط رابط الـWorker أولاً (الإعدادات ← الخدمات الحية) — تحليل الروابط كيمر عبر الـWorker ديالك.", imp_fail:"تعذّر تحليل هاد الرابط.", imp_store_l:"المتجر", imp_asin_l:"ASIN", imp_title_l:"اسم المنتج", imp_will_l:"رابط المتجر اللي غادي يتربط", imp_create:"إنشاء المنتج", imp_created:"تم استيراد المنتج", imp_dup_asin:"كاين منتج بنفس الـASIN أصلاً.", imp_dup_name:"كاين منتج بنفس الاسم أصلاً.", imp_need_link:"لصق رابط منتج أولاً.", imp_need_title:"اسم المنتج خاوي — كتبو قبل الإنشاء.",
-  qa_new_opt:"＋ منتج جديد…", qa_dup:"كاين منتج بنفس الاسم أصلاً:", qa_use_existing:"استعمل الموجود", qa_anyway:"أنشئ على أي حال", pcard_t:"زيد بطاقة منتج", pcard_insert:"زيد البطاقة",
+  qa_new_opt:"＋ منتج جديد…", qa_dup:"كاين منتج بنفس الاسم أصلاً:", qa_use_existing:"استعمل الموجود", qa_anyway:"أنشئ على أي حال", pcard_t:"زيد بطاقة منتج", pcard_insert:"زيد البطاقة", pcard_preview:"معاينة البطاقة", pcard_store:"المتجر", pcard_build:"ابنِ البطاقة ←", cb_t:"بطاقة المنتج", cb_configure:"ضبط البطاقة", cb_save:"حفظ البطاقة", cb_saved:"تضبطات البطاقة", cb_new_store:"＋ متجر جديد…", cb_nolink:"ما كاين حتى رابط متجر حي — البطاقة غادي تبان بلا ثمن وبلا زر شراء. زيد متجر ورابطو لتحت باش يبان الثمن.", cb_panel_hint:"هادي هي البطاقة الصغيرة اللي كتّدخل في المقالات والأدلة. ضبط الصورة والمتجر والرابط والثمن ديالها هنا.", cb_price_opt:"الثمن (اختياري — خليه خاوي إلا ما كانش مؤكد)",
   pa_t:"تفاصيل أمازون الكاملة (PA-API)", pa_hint:"مفاتيح Amazon Associates PA-API ديالك نتا — كتبقى غير في هاد المتصفح، وكتصيّف غير للـWorker ديالك مع كل طلب، وما كتحفظش أبداً في بيانات الموقع.", pa_access_l:"مفتاح الوصول (Access Key)", pa_secret_l:"المفتاح السري (Secret Key)", pa_tag_l:"وسم الشريك (Partner Tag)", pa_brand_l:"العلامة", pa_price_l:"الثمن", pa_features_l:"المميزات", pa_fallback:"فشل PA-API — تستعمل الاستيراد الأساسي بدلاً منه", price_now:"الثمن دابا", rating_l:"التقييم التحريري",
   f_name:"الاسم", f_brand:"العلامة", f_model:"الموديل", f_badge:"شارة الاختيار", f_asin:"ASIN (اختياري)",
   f_msrp:"الثمن الأصلي ($)", f_price:"الثمن الحالي ($)", f_rating:"التقييم التحريري (0–5)",
@@ -995,7 +1010,7 @@ en:{
   del_article_t:"Delete this guide?", del_article_b:"It is removed from memory and deleted from the file for good once you Save & Publish. This cannot be undone.",
   new_product:"＋ New product", quick_add:"⚡ Quick add", qa_t:"Quick add product", qa_hint:"Only the name is required — brand and research status are optional, and every other detail can be added later, only if you want.", qa_create:"Create product and open it", qa_created:"Product created — add details only if you want", qa_need:"A product name is required.",
   imp_btn:"🔗 Import from link", imp_t:"Import a product from a link", imp_hint:"Paste a product link (short links like amzn.to are fine) — the resolver follows it and extracts the store, ASIN and name from the final URL. Add your own affiliate link and it is attached to the product.", imp_link_l:"Product link", imp_aff_l:"My affiliate link (optional)", imp_aff_hint:"Kept only in this browser and attached as the product's retailer link. Leave empty to use the final product URL.", imp_resolve:"Resolve link", imp_resolving:"Resolving…", imp_no_worker:"Set the Worker endpoint first (Settings → Live services) — link resolving runs through your Worker.", imp_fail:"Could not resolve that link.", imp_store_l:"Store", imp_asin_l:"ASIN", imp_title_l:"Product name", imp_will_l:"Retailer link to attach", imp_create:"Create product", imp_created:"Product imported", imp_dup_asin:"A product with this ASIN already exists.", imp_dup_name:"A product with this name already exists.", imp_need_link:"Paste a product link first.", imp_need_title:"The product name is empty — type one before creating.",
-  qa_new_opt:"＋ New product…", qa_dup:"A product with this name already exists:", qa_use_existing:"Use existing", qa_anyway:"Create anyway", pcard_t:"Insert a product card", pcard_insert:"Insert card",
+  qa_new_opt:"＋ New product…", qa_dup:"A product with this name already exists:", qa_use_existing:"Use existing", qa_anyway:"Create anyway", pcard_t:"Insert a product card", pcard_insert:"Insert card", pcard_preview:"Card preview", pcard_store:"Store", pcard_build:"Build the card →", cb_t:"Product card", cb_configure:"Configure card", cb_save:"Save card", cb_saved:"Card settings saved", cb_new_store:"＋ New store…", cb_nolink:"No live store link yet — this card will appear with no price and no buy button. Add a store and its link below to show a price.", cb_panel_hint:"This is the small card inserted into articles and guides. Set its image, store, link and price here.", cb_price_opt:"Price (optional — leave empty if not confirmed)",
   pa_t:"Amazon full details (PA-API)", pa_hint:"Your own Amazon Associates PA-API keys — kept only in this browser, sent only to your Worker with each request, and never saved in the site's data.", pa_access_l:"PA-API Access Key", pa_secret_l:"PA-API Secret Key", pa_tag_l:"Partner Tag", pa_brand_l:"Brand", pa_price_l:"Price", pa_features_l:"Features", pa_fallback:"PA-API failed — basic import used instead", price_now:"Price now", rating_l:"Editorial rating",
   f_name:"Name", f_brand:"Brand", f_model:"Model", f_badge:"Pick badge", f_asin:"ASIN (optional)",
   f_msrp:"MSRP ($)", f_price:"Current price ($)", f_rating:"Editorial rating (0–5)",
@@ -2327,26 +2342,174 @@ function openAffPicker(ta){
 /* Product-card picker for the Markdown toolbar's "Product card" tool:
    pick an existing product, quick-create one inline, or import one
    from a link — the <product-card> tag lands at the cursor either way,
-   without leaving the editor. */
+   without leaving the editor. Selecting a product shows a LIVE MINI
+   PREVIEW of the site's compact card; when the product has several
+   live retailers, a store select in the preview chooses which one the
+   inserted card uses, and the choice is persisted on the token as
+   retailer="..." (the generator honours it, falling back to the first
+   live retailer). */
+function liveRetailers(p){ return (p.retailers || []).filter(r => r && r.url && r.inStock !== false); }
+function retailerPriceJs(r){ const v = parseFloat(r && r.price); return (!isNaN(v) && v > 0) ? v : null; }
+function money0Js(v){
+  const f = parseFloat(v);
+  if (isNaN(f)) return "";
+  return "$" + (f === Math.floor(f) ? Math.floor(f).toLocaleString("en-US")
+    : f.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }));
+}
+function pcardToken(p, retailerName){
+  const lr = liveRetailers(p);
+  const rn = retailerName || (lr.length ? lr[0].storeName : "");
+  return "\n<product-card id=\"" + p.id + "\"" + (rn ? " retailer=\"" + String(rn).replace(/"/g, "") + "\"" : "") + "></product-card>\n";
+}
+const PCARD_BAG = "<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'><path d='M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z'/><path d='M3 6h18'/><path d='M16 10a4 4 0 0 1-8 0'/></svg>";
+function miniCardPreviewHTML(p, retailerName){
+  const lr = liveRetailers(p);
+  let chosen = retailerName ? lr.find(r => r.storeName === retailerName) : null;
+  if (!chosen && lr.length) chosen = lr[0];
+  const img = (p.image && !/images\.unsplash\.com/.test(p.image)) ? p.image : "";
+  const ini = String(p.brand || p.name || "?").split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0]).join("").toUpperCase();
+  const media = img ? "<img src='" + esc(img) + "' alt=''>" : "<span class='pcp-plate'>" + esc(ini) + "</span>";
+  const verdict = String(p.verdict || p.summary || "").replace(/\s+/g, " ").trim();
+  let buy = "";
+  if (chosen && retailerPriceJs(chosen) !== null){
+    buy = "<span class='pcp-buy'><span class='pcp-store'>" + PCARD_BAG + esc(chosen.storeName) + "</span>" +
+      "<span class='pcp-price'>" + esc(money0Js(chosen.price)) + "</span>" +
+      "<span class='pcp-view'>View at " + esc(chosen.storeName) + " &rarr;</span></span>";
+  }
+  return "<span class='pcp-media'>" + media + "</span><span class='pcp-body'>" +
+    (p.brand ? "<span class='pcp-brand'>" + esc(p.brand) + "</span>" : "") +
+    "<span class='pcp-name'>" + esc(p.name) + "</span>" +
+    (verdict ? "<span class='pcp-verdict'>" + esc(verdict) + "</span>" : "") + "</span>" + buy;
+}
 function openProductCardPicker(ta){
   const root = $("#modalRoot");
+  let sel = DATA.products.length ? DATA.products[0] : null;
+  let selStore = "";
   root.innerHTML = "<div class='modal-bg'><div class='modal' style='max-width:560px'><h3>" + esc(t("pcard_t")) + "</h3>" +
     "<div class='row' style='margin-bottom:10px'><button class='btn primary' id='pcNew'>" + esc(t("qa_new_opt")) + "</button><button class='btn' id='pcImport'>" + esc(t("imp_btn")) + "</button></div>" +
-    (DATA.products.length ? DATA.products.map(p =>
-      "<div class='tag-row'><span class='tn'>" + esc(p.name) + "</span><span>" + esc(p.brand || "") + "</span><span class='sp' style='flex:1'></span>" +
-      "<button class='btn sm primary' data-pcard2='" + esc(p.id) + "'>" + esc(t("pcard_insert")) + "</button></div>").join("") : "<div class='empty'>" + esc(t("no_results")) + "</div>") +
-    "<div class='row'><button class='btn' id='pcClose'>" + esc(t("cancel")) + "</button></div></div></div>";
+    (DATA.products.length ?
+      "<label class='fl'>" + esc(t("pcard_preview")) + "</label><div class='pcard-prev' id='pcPreview'></div>" +
+      "<div class='field' id='pcStoreRow' style='display:none'><label class='fl'>" + esc(t("pcard_store")) + "</label><select class='inp' id='pcStore'></select></div>" +
+      "<div id='pcList'>" + DATA.products.map(p =>
+        "<div class='tag-row' data-pcrow='" + esc(p.id) + "' style='cursor:pointer'><span class='tn'>" + esc(p.name) + "</span><span>" + esc(p.brand || "") + "</span></div>").join("") + "</div>"
+      : "<div class='empty'>" + esc(t("no_results")) + "</div>") +
+    "<div class='row'><button class='btn primary' id='pcInsert'" + (sel ? "" : " disabled") + ">" + esc(t("pcard_build")) + "</button><button class='btn' id='pcClose'>" + esc(t("cancel")) + "</button></div></div></div>";
   const close = () => { root.innerHTML = ""; };
   $("#pcClose").onclick = close;
   $(".modal-bg", root).onclick = e => { if (e.target.classList.contains("modal-bg")) close(); };
-  const insert = p => { taInsert(ta, "\n<product-card id=\"" + p.id + "\"></product-card>\n"); };
-  $$("[data-pcard2]", root).forEach(b => b.addEventListener("click", () => {
-    const p = byId(DATA.products, b.dataset.pcard2);
-    close();
-    if (p) insert(p);
+  /* Picking a product (existing, quick-created or imported) continues
+     into the shared Card Builder, which configures the card essentials
+     and only then inserts the token. */
+  const insert = p => { openCardBuilder(p, { onDone: rn => taInsert(ta, pcardToken(p, rn)) }); };
+  const renderPreview = () => {
+    const box = $("#pcPreview"); if (!box || !sel) return;
+    const lr = liveRetailers(sel);
+    if (!lr.some(r => r.storeName === selStore)) selStore = lr.length ? lr[0].storeName : "";
+    box.innerHTML = miniCardPreviewHTML(sel, selStore);
+    const row = $("#pcStoreRow"), selEl = $("#pcStore");
+    if (lr.length > 1 && row && selEl){
+      row.style.display = "";
+      selEl.innerHTML = lr.map(r => "<option value='" + esc(r.storeName) + "'" + (r.storeName === selStore ? " selected" : "") + ">" + esc(r.storeName) + "</option>").join("");
+    } else if (row) row.style.display = "none";
+    $$("[data-pcrow]", root).forEach(rw => rw.classList.toggle("sel", sel && rw.dataset.pcrow === sel.id));
+  };
+  const storeEl = $("#pcStore");
+  if (storeEl) storeEl.addEventListener("change", () => { selStore = storeEl.value; renderPreview(); });
+  $$("[data-pcrow]", root).forEach(rw => rw.addEventListener("click", () => {
+    const p = byId(DATA.products, rw.dataset.pcrow);
+    if (p){ sel = p; selStore = ""; renderPreview(); }
   }));
+  const insBtn = $("#pcInsert");
+  if (insBtn) insBtn.addEventListener("click", () => { if (sel){ const p = sel, rn = selStore; openCardBuilder(p, { store: rn, onDone: s => taInsert(ta, pcardToken(p, s)) }); } });
+  renderPreview();
   $("#pcNew").addEventListener("click", () => quickCreateProductDialog(p => insert(p)));
   $("#pcImport").addEventListener("click", () => importFromLinkFlow(p => insert(p)));
+}
+/* ---------------- Product Card Builder (shared) ----------------
+   ONE builder for the compact product card, used from three places:
+   the product editor's "Product card" panel (opts.fromEditor — Save
+   writes back into the editor's own image field + retailers sublist,
+   so the normal collect/Publish flow persists it), the guide pick
+   block (configures the pick's product), and the writing flow via
+   the picker above (opts.onDone — Save inserts the <product-card>
+   token with the chosen retailer). It edits a working copy: Cancel
+   changes nothing; Save writes the product's OWN image + retailers
+   (never a disconnected card record) and marks the dashboard dirty,
+   so everything persists through the normal Publish flow. */
+function openCardBuilder(prod, opts){
+  opts = opts || {};
+  const root = $("#modalRoot");
+  const st = { img: prod.image || "", rets: JSON.parse(JSON.stringify(prod.retailers || [])) };
+  const draft = { storeName: "", url: "", price: "", originalPrice: "", inStock: true, isAffiliate: true };
+  let sel = "";
+  { const lr = liveRetailers({ retailers: st.rets });
+    sel = (opts.store && st.rets.some(r => r.storeName === opts.store)) ? opts.store
+        : (lr.length ? lr[0].storeName : (st.rets.length ? st.rets[0].storeName : "__new")); }
+  const curObj = () => sel === "__new" ? draft : (st.rets.find(r => r.storeName === sel) || draft);
+  root.innerHTML = "<div class='modal-bg'><div class='modal' style='max-width:620px'><h3>" + esc(t("cb_t")) + " — " + esc(prod.name || "") + "</h3>" +
+    "<label class='fl'>" + esc(t("pcard_preview")) + "</label><div class='pcard-prev' id='cbPreview'></div>" +
+    "<div class='note' id='cbNoLink' style='display:none;margin-bottom:12px'>" + esc(t("cb_nolink")) + "</div>" +
+    imgFieldHTML("cbimg", t("f_image"), st.img) +
+    "<div class='grid2'><div class='field'><label class='fl'>" + esc(t("pcard_store")) + "</label><select class='inp' id='cbStore'>" +
+      st.rets.map(r => "<option value='" + esc(r.storeName) + "'>" + esc(r.storeName) + "</option>").join("") +
+      "<option value='__new'>" + esc(t("cb_new_store")) + "</option></select></div>" +
+    "<div class='field' id='cbStoreNameRow' style='display:none'><label class='fl'>" + esc(t("pcard_store")) + "</label><input class='inp' id='cbStoreName' placeholder='" + esc(t("ph_store")) + "'></div></div>" +
+    "<div class='field'><label class='fl'>" + esc(t("imp_link_l")) + "</label><input class='inp mono' id='cbUrl' dir='ltr' placeholder='https://…'></div>" +
+    "<div class='grid2'><div class='field'><label class='fl'>" + esc(t("cb_price_opt")) + "</label><input class='inp' id='cbPrice' type='number' step='0.01' min='0' placeholder='0.00'></div>" +
+    "<div class='field'><label class='fl'>&nbsp;</label><label style='display:flex;gap:6px;align-items:center;padding-top:10px;font-size:13px;color:var(--ink2)'><input type='checkbox' id='cbAff' style='width:17px;height:17px;accent-color:var(--indigo)'> " + esc(t("affiliate_l")) + "</label></div></div>" +
+    "<div class='row'><button class='btn primary' id='cbSave'>" + esc(opts.onDone ? t("pcard_insert") : t("cb_save")) + "</button><button class='btn' id='cbCancel'>" + esc(t("cancel")) + "</button></div></div></div>";
+  const close = () => { root.innerHTML = ""; };
+  $("#cbCancel").onclick = close;
+  $(".modal-bg", root).onclick = e => { if (e.target.classList.contains("modal-bg")) close(); };
+  const storeSel = $("#cbStore");
+  storeSel.value = sel;
+  const pv = () => {
+    const rets = st.rets.slice();
+    if (sel === "__new" && draft.storeName.trim()) rets.push({ storeName: draft.storeName.trim(), url: draft.url, price: draft.price, originalPrice: draft.originalPrice, inStock: true, isAffiliate: draft.isAffiliate });
+    const tmp = Object.assign({}, prod, { image: st.img, retailers: rets });
+    $("#cbPreview").innerHTML = miniCardPreviewHTML(tmp, sel === "__new" ? draft.storeName.trim() : sel);
+    $("#cbNoLink").style.display = liveRetailers(tmp).length ? "none" : "";
+  };
+  const syncInputs = () => {
+    const o = curObj();
+    $("#cbStoreNameRow").style.display = sel === "__new" ? "" : "none";
+    $("#cbUrl").value = o.url || "";
+    const pv0 = parseFloat(o.price);
+    $("#cbPrice").value = (!isNaN(pv0) && pv0 > 0) ? pv0 : "";
+    $("#cbAff").checked = !!o.isAffiliate;
+    if (sel === "__new") $("#cbStoreName").value = draft.storeName;
+  };
+  bindImgField("cbimg", v => { st.img = v; pv(); });
+  storeSel.addEventListener("change", () => { sel = storeSel.value; syncInputs(); pv(); });
+  $("#cbStoreName").addEventListener("input", e => { draft.storeName = e.target.value; pv(); });
+  $("#cbUrl").addEventListener("input", e => { curObj().url = e.target.value; pv(); });
+  $("#cbPrice").addEventListener("input", e => { curObj().price = e.target.value; pv(); });
+  $("#cbAff").addEventListener("change", e => { curObj().isAffiliate = e.target.checked; pv(); });
+  syncInputs(); pv();
+  $("#cbSave").addEventListener("click", () => {
+    const all = st.rets.slice();
+    if (sel === "__new" && draft.storeName.trim()) all.push({ storeName: draft.storeName.trim(), url: draft.url, price: draft.price, originalPrice: draft.originalPrice, inStock: true, isAffiliate: draft.isAffiliate });
+    const clean = all.filter(r => r && String(r.storeName || "").trim()).map(r => ({
+      storeName: String(r.storeName).trim(), url: String(r.url || "").trim(),
+      price: (r.price === "" || r.price === null || r.price === undefined) ? null : num(r.price),
+      originalPrice: (r.originalPrice === "" || r.originalPrice === null || r.originalPrice === undefined) ? null : num(r.originalPrice),
+      inStock: r.inStock !== false, isAffiliate: !!r.isAffiliate }));
+    const selName = sel === "__new" ? draft.storeName.trim() : sel;
+    const chosen = clean.find(r => r.storeName === selName);
+    if (opts.fromEditor){
+      const iu = $("#pimgUrl");
+      if (iu){ iu.value = st.img; const im = $("#pimgPrev"); if (im){ if (st.img){ im.src = st.img; im.style.display = ""; } else im.style.display = "none"; } }
+      const box = document.getElementById("prod-retailers");
+      if (box){ $(".rows", box).innerHTML = rowsHTML("retailers", clean.map(r => ({ storeName: r.storeName, url: r.url, price: r.price === null ? "" : r.price, originalPrice: r.originalPrice === null ? "" : r.originalPrice, inStock: r.inStock, isAffiliate: r.isAffiliate }))); bindSublist(box); }
+      markDirty();
+      if (opts.onRefresh) opts.onRefresh();
+    } else {
+      prod.image = st.img; prod.retailers = clean; markDirty();
+    }
+    close();
+    if (opts.onDone) opts.onDone(chosen && chosen.url ? chosen.storeName : "");
+    else toast(t("cb_saved"), "ok");
+  });
 }
 function mdApply(ta, kind){
   if (!ta) return;
@@ -2474,7 +2637,7 @@ function blockCardHTML(gb, i){
     const prodOpts = DATA.products.map(pr => "<option value='" + esc(pr.id) + "' " + (gb.productId === pr.id ? "selected" : "") + ">" + esc(pr.name) + "</option>").join("") +
       "<option value='__new__'>" + esc(t("qa_new_opt")) + "</option><option value='__import__'>" + esc(t("imp_btn")) + "</option>";
     const typeOpts = PICK_TYPES.map(x => "<option value='" + esc(x) + "' " + (((prod && prod.awardBadge) || "") === x ? "selected" : "") + ">" + (x || esc(t("badge_none"))) + "</option>").join("");
-    inner = "<div class='note' style='margin-bottom:12px'>" + esc(t("pick_shared_warn")) + " <button type='button' class='btn sm' data-openprod='" + esc(gb.productId) + "'>" + esc(t("open_product")) + "</button></div>" +
+    inner = "<div class='note' style='margin-bottom:12px'>" + esc(t("pick_shared_warn")) + " <button type='button' class='btn sm' data-openprod='" + esc(gb.productId) + "'>" + esc(t("open_product")) + "</button> <button type='button' class='btn sm' data-cardprod='" + esc(gb.productId) + "'>🃏 " + esc(t("cb_t")) + "</button></div>" +
       "<div class='grid2'><div class='field'><label class='fl'>" + esc(t("pick_product_l")) + "</label><select class='inp gb-prod'>" + prodOpts + "</select></div>" +
       "<div class='field'><label class='fl'>" + esc(t("pick_type_l")) + "</label><select class='inp gb-ptype'>" + typeOpts + "</select></div></div>" +
       "<label class='fl'>" + esc(t("body_l")) + " · <span class='gb-wc'>" + wordCountText(gb.body) + " " + esc(t("words_w")) + "</span></label>" + mdToolbarHTML() +
@@ -2548,6 +2711,8 @@ function renderGBList(){
       if (cur) collectArticle(cur);
       editingProductId = opb.dataset.openprod; editingArticleId = null; section = "ed_product"; render();
     });
+    const cpb = $("[data-cardprod]", card);
+    if (cpb) cpb.addEventListener("click", () => { const pr = byId(DATA.products, cpb.dataset.cardprod); if (pr) openCardBuilder(pr, {}); });
     const prodSel = $(".gb-prod", card);
     if (prodSel) prodSel.addEventListener("change", () => {
       if (prodSel.value === "__new__" || prodSel.value === "__import__"){
@@ -2979,7 +3144,7 @@ function mdToHTML(md){
     if (/^##\s+/.test(ln)){ out.push("<h2>" + mdInline(ln.replace(/^##\s+/, "")) + "</h2>"); i++; continue; }
     if (/^###\s+/.test(ln)){ out.push("<h3>" + mdInline(ln.replace(/^###\s+/, "")) + "</h3>"); i++; continue; }
     if (ln.trim() === "---"){ out.push("<hr>"); i++; continue; }
-    const cm = ln.match(/<product-card\s+id="([^"]+)"><\/product-card>/);
+    const cm = ln.match(/<product-card\b[^>]*\bid="([^"]+)"[^>]*><\/product-card>/);
     if (cm){ out.push(productCardHTML(cm[1])); i++; continue; }
     if (/^\s*\|/.test(ln)){
       const rows = [];
@@ -3298,6 +3463,10 @@ function renderProductEditor(c){
     "<div class='field'><label class='fl'>" + esc(t("f_research_status")) + "</label><select class='inp' id='p-rs'>" + RS_STATUSES.map(rs => "<option value='" + rs + "' " + ((p.researchStatus || "researching") === rs ? "selected" : "") + ">" + esc(t("rs_" + rs)) + "</option>").join("") + "</select></div></div>" +
     "<div class='field'><label class='fl'>" + esc(t("f_summary")) + "</label><textarea class='inp' id='p-summary'>" + esc(p.summary) + "</textarea></div>" +
     "<div class='field'><label class='fl'>" + esc(t("f_verdict")) + "</label><textarea class='inp' id='p-verdict'>" + esc(p.verdict || "") + "</textarea></div>" +
+    "<div class='field' style='margin-top:16px'><label class='fl'>🃏 " + esc(t("cb_t")) + "</label>" +
+    "<div class='pcard-prev' id='pCardPrev'></div>" +
+    "<button type='button' class='btn' id='pCardBtn'>🃏 " + esc(t("cb_configure")) + "</button>" +
+    "<div class='hint' style='margin-top:6px'>" + esc(t("cb_panel_hint")) + "</div></div>" +
     "</div>" +
     /* ---- ADVANCED (collapsed by default) ---- */
     "<details class='advbox'><summary>" + esc(t("adv_p_scores")) + "</summary>" +
@@ -3324,7 +3493,23 @@ function renderProductEditor(c){
     "<div class='field'><label class='fl'>" + esc(t("f_asin")) + "</label><input class='inp' id='p-asin' value='" + esc(p.asin || "") + "'></div>" +
     "</details>";
   bindAllSublists(c);
-  bindImgField("pimg", null);
+  /* Product-card panel: the preview is computed from the CURRENT FORM
+     (name/brand/verdict/image fields + the retailers sublist), and the
+     Configure button opens the shared Card Builder in fromEditor mode
+     so its Save writes back into this same form — one product record,
+     persisted by the normal collect/Publish flow. */
+  const formProduct = () => ({ id: p.id, name: $("#p-name").value, brand: $("#p-brand").value,
+    verdict: $("#p-verdict").value, summary: $("#p-summary").value,
+    image: ($("#pimgUrl") ? $("#pimgUrl").value.trim() : (p.image || "")),
+    retailers: collectSublist("prod-retailers") });
+  const renderPCardPrev = () => { const b = $("#pCardPrev"); if (b) b.innerHTML = miniCardPreviewHTML(formProduct(), ""); };
+  bindImgField("pimg", () => renderPCardPrev());
+  ["p-name", "p-brand", "p-verdict", "p-summary"].forEach(id => { const el = document.getElementById(id); if (el) el.addEventListener("input", renderPCardPrev); });
+  const retBox = document.getElementById("prod-retailers");
+  if (retBox) retBox.addEventListener("click", () => renderPCardPrev());
+  const pcb = $("#pCardBtn");
+  if (pcb) pcb.addEventListener("click", () => openCardBuilder(formProduct(), { fromEditor: true, onRefresh: renderPCardPrev }));
+  renderPCardPrev();
   $("#backBtn").addEventListener("click", () => { collectProduct(p); editingProductId = null; go("products"); });
   collectForm = () => collectProduct(p);
 }
