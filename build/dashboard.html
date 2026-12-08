@@ -431,6 +431,8 @@ details.pick summary .hint{font-weight:400}
 .pv-prod{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:12px 0;background:var(--card)}
 /* product-card picker: live mini preview of the site's compact card */
 .pcard-prev{display:flex;gap:12px;align-items:center;border:2px solid #FAECEA;border-color:color-mix(in srgb,var(--indigo) 45%,transparent);border-radius:12px;padding:10px 12px;background:var(--card);margin:0 0 10px;position:relative;overflow:hidden;box-shadow:0 10px 28px rgba(20,10,8,.10),0 2px 6px rgba(20,10,8,.06);transition:transform .25s ease,box-shadow .25s ease}
+.pcard-prev::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 32%,rgba(255,255,255,.22) 48%,rgba(255,255,255,.05) 56%,transparent 72%);transform:translateX(-130%) skewX(-10deg);animation:pcp-shine 5.5s ease-in-out infinite}
+@keyframes pcp-shine{0%{transform:translateX(-130%) skewX(-10deg)}22%{transform:translateX(130%) skewX(-10deg)}100%{transform:translateX(130%) skewX(-10deg)}}
 @media (hover:hover){.pcard-prev:hover{transform:translateY(-2px);box-shadow:0 16px 36px rgba(20,10,8,.16),0 4px 10px rgba(20,10,8,.08)}}
 .pcp-media{flex:0 0 64px;width:64px;height:64px}
 .pcp-media img{width:64px;height:64px;object-fit:cover;border-radius:8px}
@@ -443,9 +445,10 @@ details.pick summary .hint{font-weight:400}
 .pcp-store{display:inline-flex;align-items:center;gap:4px;background:color-mix(in srgb,var(--indigo) 12%,var(--card));border:1px solid color-mix(in srgb,var(--indigo) 32%,transparent);border-radius:999px;padding:2px 9px;font-size:11px;font-weight:700;color:var(--ink)}
 .pcp-store svg{width:12px;height:12px}
 .pcp-price{font-weight:900;font-size:20px;line-height:1.05}
-.pcp-view{display:inline-flex;align-items:center;justify-content:center;background:var(--indigo);color:#fff;border-radius:999px;padding:7px 13px;font-size:12.5px;font-weight:800;line-height:1.2;white-space:nowrap}
+.pcp-view{display:inline-flex;align-items:center;justify-content:center;background:var(--indigo);color:#fff;border-radius:999px;padding:7px 13px;font-size:12.5px;font-weight:800;line-height:1.2;white-space:nowrap;animation:pcp-pulse 2.4s ease-out infinite}
+@keyframes pcp-pulse{0%{box-shadow:0 0 0 0 rgba(176,42,33,.40)}70%{box-shadow:0 0 0 9px rgba(176,42,33,0)}100%{box-shadow:0 0 0 0 rgba(176,42,33,0)}}
 [data-theme="dark"] .pcp-view{background:#8C1D16;color:#fff}
-@media (prefers-reduced-motion:reduce){.pcard-prev{transition:none}.pcard-prev:hover{transform:none}}
+@media (prefers-reduced-motion:reduce){.pcard-prev{transition:none}.pcard-prev::after{display:none;animation:none}.pcard-prev:hover{transform:none}.pcp-view{animation:none}}
 .tag-row.sel{border-color:var(--indigo);box-shadow:0 0 0 1px var(--indigo)}
 .pv-prod .ph{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
 .pv-prod ul{margin:4px 0 8px;padding-inline-start:20px}
@@ -855,6 +858,7 @@ ar:{
   md_used_product:"صورة منتج", md_used_guide:"في دليل", md_used_page:"في صفحة", md_unused:"غير مستعملة",
   md_del_t:"حذف هاد الصورة من المستودع؟", md_del_b:"الحذف كيتصيّف مباشرة لـ GitHub (commit منفصل) وما كيترجعش من هنا.",
   md_up_done:"ترفعات الصورة", md_pick_t:"اختيار صورة من الوسائط", md_none:"لا صور بعد — ارفع وحدة.", md_pick:"اختيار", md_close:"إغلاق", md_size_w:"الحجم",
+  md_img_decode:"ما قدرش المتصفح يقرا هاد الصورة — صيغ بحال HEIC قد ما تكونش مدعومة. اختار صورة JPG أو PNG وحاول مرة أخرى.", md_img_encode:"تقرأت الصورة ولكن ما قدرناش نضغطوها تحت حد GitHub. اختار صورة JPG أو PNG أصغر.", md_file_too_large:"هاد الملف كبير بزاف على حد الرفع ديال GitHub. اختار ملف أصغر.",
   tk_note:"هاد المهام كتحفظ في data.json (حقل tasks) وكتنشر مع الموقع — ماشي غير في هاد المتصفح.", tk_total:"المجموع", tk_doing:"قيد الإنجاز", tk_done:"سالى", tk_todo:"للإنجاز",
   tk_list:"المهام", tk_new:"＋ مهمة جديدة", tk_empty:"لا مهام بعد.", tk_hint:"الحالة كتدور: للإنجاز ← قيد الإنجاز ← سالى. التبديلات كتبقى في الذاكرة حتى «حفظ ونشر».",
   tk_cycle:"بدّل الحالة", tk_del_t:"حذف هاد المهمة؟", tk_del_b1:"غادي تتمسح المهمة «", tk_del_b2:"» ملي تحفظ وتنشر.", tk_deleted:"تحذفات المهمة",
@@ -1151,6 +1155,7 @@ en:{
   md_used_product:"Product image", md_used_guide:"In a guide", md_used_page:"In a page", md_unused:"Unused",
   md_del_t:"Delete this image from the repository?", md_del_b:"Deletion is committed straight to GitHub (a separate commit) and cannot be undone from here.",
   md_up_done:"Image uploaded", md_pick_t:"Pick an image from Media", md_none:"No images yet — upload one.", md_pick:"Pick", md_close:"Close", md_size_w:"Size",
+  md_img_decode:"This image could not be read by the browser — formats such as HEIC may not be supported. Please choose a JPG or PNG image instead.", md_img_encode:"The image was read, but it could not be compressed below GitHub's upload limit. Please choose a smaller JPG or PNG image.", md_file_too_large:"This file is too large for GitHub's upload limit. Please choose a smaller file.",
   tk_note:"These tasks are saved in data.json (the tasks field) and publish with the site — not just in this browser.", tk_total:"Total", tk_doing:"In progress", tk_done:"Done", tk_todo:"To do",
   tk_list:"Tasks", tk_new:"+ New task", tk_empty:"No tasks yet.", tk_hint:"Status cycles: To do → In progress → Done. Changes stay in memory until Save & Publish.",
   tk_cycle:"Cycle status", tk_del_t:"Delete this task?", tk_del_b1:"The task \u201c", tk_del_b2:"\u201d will be removed when you Save & Publish.", tk_deleted:"Task deleted",
@@ -4816,46 +4821,125 @@ function bufToB64(buf){
   for (let i = 0; i < bytes.length; i += 32768) out += String.fromCharCode.apply(null, bytes.subarray(i, i + 32768));
   return btoa(out);
 }
-async function compressImageBlob(blob, force){
-  if (!blob || !/^image\//.test(blob.type || "")) return null;
-  if (uploadOriginal && !force) return null;
-  let bmp;
-  try { bmp = await createImageBitmap(blob); }
-  catch (e) {
+const MEDIA_MAX_PAYLOAD = 950 * 1024;
+const MEDIA_LADDER_DIMENSIONS = [1600, 1200, 900, 700, 550];
+const MEDIA_LADDER_QUALITIES = [0.82, 0.72, 0.62, 0.52, 0.42, 0.32, 0.24];
+function isImageBlob(blob){
+  if (!blob) return false;
+  if (/^image\//i.test(blob.type || "")) return true;
+  return /\.(avif|gif|heic|heif|jpe?g|png|webp)$/i.test(blob.name || "");
+}
+function mediaDecodeError(){
+  const err = new Error(t("md_img_decode"));
+  err.code = "NP_IMAGE_DECODE";
+  return err;
+}
+function mediaEncodeError(){
+  const err = new Error(t("md_img_encode"));
+  err.code = "NP_IMAGE_ENCODE";
+  return err;
+}
+async function decodeImageBlob(blob){
+  let bmp = null;
+  if (typeof createImageBitmap === "function"){
+    try { bmp = await createImageBitmap(blob); } catch (e) { bmp = null; }
+  }
+  if (!bmp){
+    let url = "";
     try {
-      const url = URL.createObjectURL(blob);
-      bmp = await new Promise((res, rej) => { const im = new Image(); im.onload = () => res(im); im.onerror = rej; im.src = url; });
-      setTimeout(() => URL.revokeObjectURL(url), 4000);
-    } catch (e2) { return null; }
+      url = URL.createObjectURL(blob);
+      bmp = await new Promise((res, rej) => {
+        const im = new Image();
+        im.onload = () => res(im);
+        im.onerror = () => rej(mediaDecodeError());
+        im.src = url;
+      });
+    } catch (e) {
+      if (url && URL.revokeObjectURL) URL.revokeObjectURL(url);
+      throw (e && e.code === "NP_IMAGE_DECODE") ? e : mediaDecodeError();
+    }
+    if (url) setTimeout(() => { try { URL.revokeObjectURL(url); } catch (e) {} }, 4000);
   }
-  const w = bmp.width, h = bmp.height;
-  if (!w || !h) return null;
-  const scale = Math.min(1, 1600 / Math.max(w, h));
-  if (scale === 1 && blob.size < 350000) return null;
-  const cw = Math.max(1, Math.round(w * scale)), chh = Math.max(1, Math.round(h * scale));
-  const cv = document.createElement("canvas"); cv.width = cw; cv.height = chh;
-  const ctx = cv.getContext("2d");
-  if (blob.type === "image/jpeg"){ ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, cw, chh); }
-  ctx.drawImage(bmp, 0, 0, cw, chh);
-  if (bmp.close) bmp.close();
-  const toBlob = type => new Promise(res => { try { cv.toBlob(b => res(b), type, 0.82); } catch (e) { res(null); } });
-  let out = await toBlob("image/webp"), ext = "webp";
-  if (out && out.type !== "image/webp"){ out = null; ext = ""; }
-  if (!out){
-    if (blob.type === "image/jpeg" || blob.type === "image/webp"){ out = await toBlob("image/jpeg"); ext = "jpg"; }
-    else return null;
+  const width = Number(bmp && (bmp.width || bmp.naturalWidth)) || 0;
+  const height = Number(bmp && (bmp.height || bmp.naturalHeight)) || 0;
+  if (!width || !height){
+    if (bmp && bmp.close) bmp.close();
+    throw mediaDecodeError();
   }
-  if (!out) return null;
-  if (out.size >= blob.size && scale === 1) return null;
-  return { blob: out, ext: ext, orig: blob.size, size: out.size };
+  return { bmp: bmp, width: width, height: height };
+}
+function canvasToBlob(canvas, type, quality){
+  return new Promise(res => {
+    try { canvas.toBlob(b => res(b || null), type, quality); }
+    catch (e) { res(null); }
+  });
+}
+async function compressImageBlob(blob, force){
+  if (!isImageBlob(blob)) return null;
+  const decoded = await decodeImageBlob(blob);
+  const bmp = decoded.bmp, w = decoded.width, h = decoded.height;
+  const maxDim = Math.max(w, h);
+  try {
+    /* A small, already-web-sized original can go as-is. The "original"
+       option is honoured only below the same hard cap: an original
+       over the cap is never sent to GitHub. */
+    if (!force && blob.size <= MEDIA_MAX_PAYLOAD && (uploadOriginal || maxDim <= MEDIA_LADDER_DIMENSIONS[0])) return null;
+
+    const dimensions = [];
+    MEDIA_LADDER_DIMENSIONS.forEach(limit => {
+      const target = Math.min(limit, maxDim);
+      if (target > 0 && !dimensions.includes(target)) dimensions.push(target);
+    });
+    const formats = [
+      { type: "image/webp", ext: "webp" },
+      { type: "image/jpeg", ext: "jpg" }
+    ];
+    let firstUnderCap = null;
+
+    for (const targetDim of dimensions){
+      const scale = Math.min(1, targetDim / maxDim);
+      const cw = Math.max(1, Math.round(w * scale));
+      const chh = Math.max(1, Math.round(h * scale));
+      for (const format of formats){
+        const cv = document.createElement("canvas");
+        cv.width = cw; cv.height = chh;
+        const ctx = cv.getContext && cv.getContext("2d");
+        if (!ctx || !cv.toBlob) throw mediaEncodeError();
+        if (format.type === "image/jpeg"){
+          ctx.fillStyle = "#fff";
+          ctx.fillRect(0, 0, cw, chh);
+        }
+        ctx.drawImage(bmp, 0, 0, cw, chh);
+        for (const quality of MEDIA_LADDER_QUALITIES){
+          const out = await canvasToBlob(cv, format.type, quality);
+          if (!out || (out.type && out.type !== format.type)) continue;
+          const candidate = { blob: out, ext: format.ext, orig: blob.size, size: out.size };
+          if (out.size > MEDIA_MAX_PAYLOAD) continue;
+          if (!firstUnderCap) firstUnderCap = candidate;
+          if (!force) return candidate;
+          if (out.size < blob.size) return candidate;
+        }
+      }
+    }
+    if (force) return null;
+    if (firstUnderCap) return firstUnderCap;
+    throw mediaEncodeError();
+  } finally {
+    if (bmp && bmp.close) bmp.close();
+  }
 }
 async function uploadFile(file){
-  let blob = file, name = file.name, note = null;
-  if (file.type && file.type.indexOf("image/") === 0){
+  if (!file) throw new Error(t("md_img_decode"));
+  let blob = file, name = file.name || "image", note = null;
+  if (isImageBlob(file)){
     const r = await compressImageBlob(file, false);
     if (r){ blob = r.blob; note = r; name = name.replace(/\.[^.]+$/, "") + "." + r.ext; }
+    if (blob.size > MEDIA_MAX_PAYLOAD) throw mediaEncodeError();
+  } else if (file.size > MEDIA_MAX_PAYLOAD){
+    throw new Error(t("md_file_too_large"));
   }
   const buf = await blob.arrayBuffer();
+  if (buf.byteLength > MEDIA_MAX_PAYLOAD) throw new Error(isImageBlob(file) ? t("md_img_encode") : t("md_file_too_large"));
   const safe = name.replace(/[^\w.\-]+/g, "-");
   const path = MEDIA_DIR + "/" + Date.now() + "-" + safe;
   await gh("/repos/" + REPO + "/contents/" + path, { method: "PUT", headers: { "Content-Type": "application/json" },
@@ -4901,7 +4985,7 @@ function bindImgField(prefix, onchg){
   inp.addEventListener("input", () => { if (prev){ if (inp.value.trim()){ prev.src = inp.value.trim(); prev.style.display = ""; } else prev.style.display = "none"; } if (onchg) onchg(inp.value.trim()); });
   const pk = document.getElementById(prefix + "Pick"); if (pk) pk.addEventListener("click", () => pickMedia(url => set(url)));
   const up = document.getElementById(prefix + "Up"); const fi = document.getElementById(prefix + "File");
-  if (up && fi){ up.addEventListener("click", () => fi.click()); fi.addEventListener("change", async () => { const f = fi.files[0]; if (!f) return; try { const url = await uploadFile(f); set(url); toast(t("md_up_done"), "ok"); } catch (e) { toast(t("save_failed") + e.message, "err"); } }); }
+  if (up && fi){ up.addEventListener("click", () => fi.click()); fi.addEventListener("change", async () => { const f = fi.files[0]; if (!f) return; try { const url = await uploadFile(f); set(url); toast(t("md_up_done"), "ok"); } catch (e) { toast(t("save_failed") + (e && e.message ? e.message : e), "err"); } finally { fi.value = ""; } }); }
   const cl = document.getElementById(prefix + "Clear"); if (cl) cl.addEventListener("click", () => set(""));
 }
 async function pickMedia(cb){
@@ -4915,7 +4999,7 @@ async function pickMedia(cb){
   $("#pmOrig").addEventListener("change", e => { uploadOriginal = e.target.checked; });
   $("#pmUp").onclick = () => {
     const fi = document.createElement("input"); fi.type = "file"; fi.accept = "image/*";
-    fi.addEventListener("change", async () => { const f = fi.files[0]; if (!f) return; try { const url = await uploadFile(f); close(); cb(url); } catch (e) { toast(t("save_failed") + e.message, "err"); } });
+    fi.addEventListener("change", async () => { const f = fi.files[0]; if (!f) return; try { const url = await uploadFile(f); close(); cb(url); } catch (e) { toast(t("save_failed") + (e && e.message ? e.message : e), "err"); } finally { fi.value = ""; } });
     fi.click();
   };
   const items = await listMedia();
@@ -4933,8 +5017,9 @@ async function renderMedia(c){
   $("#mdUpBtn").addEventListener("click", () => $("#mdFile").click());
   $("#mdFile").addEventListener("change", async e => {
     const f = e.target.files[0]; if (!f) return;
-    try { await uploadFile(f); toast(t("md_up_done"), "ok"); renderMedia(c); }
-    catch (err) { toast(t("save_failed") + err.message, "err"); }
+    try { await uploadFile(f); mediaCache = null; toast(t("md_up_done"), "ok"); await renderMedia(c); }
+    catch (err) { toast(t("save_failed") + (err && err.message ? err.message : err), "err"); }
+    finally { e.target.value = ""; }
   });
   const items = await listMedia();
   if (section !== "media") return;
