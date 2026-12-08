@@ -241,6 +241,39 @@ def is_article(a):
     return (a or {}).get("type") == "article"
 
 
+def cat_name(a):
+    """Display name for a record's category (audit fix #3). The record's
+    `category` field should already be the display name — the dashboard
+    collect writes it from the slug — but if it ever holds the slug
+    itself, resolve the real name from CATEGORIES so a slug can never
+    be printed as a category name."""
+    cat = (a or {}).get("category") or ""
+    if cat:
+        for c in CATEGORIES.values():
+            if c["slug"] == cat:
+                return c["name"]
+    return cat
+
+
+def content_product_ids(a):
+    """Every product a content record references: its productIds plus
+    any <product-card id="..."> tokens in its body (audit fix #11 —
+    article cards reference products by token, not only by list)."""
+    ids = list(a.get("productIds") or [])
+    for m in re.finditer(r'<product-card[^>]*\bid="([^"]+)"', a.get("content") or ""):
+        if m.group(1) not in ids:
+            ids.append(m.group(1))
+    return ids
+
+
+# The disclosure line under the finder on every page (audit directive
+# D2: dashboard-controlled via Settings -> Identity; the historical
+# hardcoded text is the fallback when the setting is empty).
+DISCLOSURE_LINE = (str(S.get("disclosureLine") or "").strip()
+                   or "We research everything we recommend. When you buy "
+                      "through links on our site, we may earn a commission.")
+
+
 def item_url(a):
     return f"/articles/{a['slug']}/" if is_article(a) else f"/reviews/{a['slug']}/"
 
@@ -400,8 +433,49 @@ def plate(kind, label, sub="", icon_name=None, ratio="ratio-16x10", cls="", icon
 
 
 # ---------------------------------------------------------------- markdown
+def _affiliate_link_html(slug, text=None):
+    """Safety net for legacy [[go:]] / [[product:]] tokens: the /go/
+    link for a registry affiliate — only when build_go would actually
+    build that redirect page (active, has a URL, not marked broken)."""
+    a = next((x for x in (DATA.get("affiliates") or []) if x.get("slug") == slug), None)
+    if a and a.get("status") == "active" and a.get("url") and a.get("healthStatus") != "broken":
+        label = text or a.get("name") or a.get("merchant") or slug
+        return (f'<a href="/go/{slug}/" rel="sponsored nofollow noopener" '
+                f'target="_blank">{label}</a>')
+    return None
+
+
+def _legacy_tokens(t):
+    """Render legacy [[go:slug|text]] and [[product:slug]] tokens that
+    may survive in older content (audit fix #2 — the dashboard no
+    longer inserts them; the product card is the one insertion path).
+    A token must never reach a reader as raw text: unresolvable tokens
+    degrade to their plain label."""
+    def go_repl(m):
+        slug, text = m.group(1), (m.group(2) or "").strip()
+        return _affiliate_link_html(slug, text or None) or text or slug.replace("-", " ")
+    t = re.sub(r"\[\[go:([\w-]+)(?:\|([^\]]*))?\]\]", go_repl, t)
+
+    def prod_repl(m):
+        slug = m.group(1)
+        pid = None
+        if slug in PRODUCTS:
+            pid = slug
+        elif "prod-" + slug in PRODUCTS:
+            pid = "prod-" + slug
+        else:
+            for p in DATA["products"]:
+                if slugify(p["name"]) == slug:
+                    pid = p["id"]
+                    break
+        if pid:
+            return product_mini_card(pid)
+        return _affiliate_link_html(slug) or slug.replace("-", " ")
+    return re.sub(r"\[\[product:([\w-]+)\]\]", prod_repl, t)
+
+
 def inline(text):
-    t = esc(text)
+    t = _legacy_tokens(esc(text))
     t = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", t)
     t = re.sub(r"(?<!\w)\*(.+?)\*(?!\w)", r"<em>\1</em>", t)
     t = re.sub(r"`([^`]+)`", r"<code>\1</code>", t)
@@ -525,7 +599,7 @@ def _scripts():
 var tt=document.getElementById('themeToggle');
 if(tt){var syncT=function(){tt.setAttribute('aria-pressed',document.documentElement.getAttribute('data-theme')==='dark'?'true':'false');};syncT();tt.addEventListener('click',function(){var cur=document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',cur);try{localStorage.setItem('np-theme',cur);}catch(e){}syncT();});}
 var mpb=document.getElementById('mobilePickBar'),mpc=document.getElementById('mobilePickClose');
-if(mpb&&mpc){try{if(sessionStorage.getItem('np-mpb-closed')==='1'){mpb.style.display='none';}}catch(e){}mpc.addEventListener('click',function(){mpb.style.display='none';try{sessionStorage.setItem('np-mpb-closed','1');}catch(e){}});}
+if(mpb&&mpc){var mpbClosed=false;try{mpbClosed=localStorage.getItem('np-mpb-closed')==='1';}catch(e){}if(mpbClosed){mpb.style.display='none';}else{document.body.classList.add('mpb-on');}mpc.addEventListener('click',function(){mpb.style.display='none';document.body.classList.remove('mpb-on');try{localStorage.setItem('np-mpb-closed','1');}catch(e){}});}
 var b=document.getElementById('menuBtn'),m=document.getElementById('mobileMenu');
 if(b&&m){b.addEventListener('click',function(){var o=m.classList.toggle('open');b.setAttribute('aria-expanded',o?'true':'false');});}
 var form=document.getElementById('finderForm'),inp=document.getElementById('finderInput'),box=document.getElementById('finderResults');
@@ -567,21 +641,24 @@ def build_search_index(shown_articles, shown_editorial=None):
     by_id = {}
     for a in shown_articles:
         idx.append({"t": a["title"], "u": f"/reviews/{a['slug']}/", "k": "GUIDE",
-                    "kw": " ".join([a.get("category", ""), a.get("subcategory", "")]
+                    "kw": " ".join([cat_name(a), a.get("subcategory", "")]
                                    + list(a.get("keywords", [])))})
         by_id[a["id"]] = a
     for a in (shown_editorial or []):
         idx.append({"t": a["title"], "u": f"/articles/{a['slug']}/", "k": "ARTICLE",
-                    "kw": " ".join([a.get("category", ""), a.get("subcategory", "")]
+                    "kw": " ".join([cat_name(a), a.get("subcategory", "")]
                                    + list(a.get("keywords", [])))})
-    art_by_product = {}
+    prod_page = {}
     for a in shown_articles:
-        for pid in a.get("productIds", []):
-            art_by_product.setdefault(pid, a)
+        for pid in content_product_ids(a):
+            prod_page.setdefault(pid, f"{item_url(a)}#pick-{pid}")
+    for a in (shown_editorial or []):
+        for pid in content_product_ids(a):
+            prod_page.setdefault(pid, item_url(a))
     for p in DATA["products"]:
-        a = art_by_product.get(p["id"])
-        if a:
-            idx.append({"t": p["name"], "u": f"/reviews/{a['slug']}/#pick-{p['id']}",
+        u = prod_page.get(p["id"])
+        if u:
+            idx.append({"t": p["name"], "u": u,
                         "k": "Product", "kw": p.get("brand", "")})
     for c in DATA["categories"]:
         idx.append({"t": c["name"], "u": f"/categories/{c['slug']}/", "k": "Category",
@@ -745,7 +822,7 @@ def page(title, desc, path, body, draft=False, noindex=False, head_extra="", og_
 <div class="finder-results" id="finderResults" hidden></div>
 </form>
 </div></div>
-<div class="wrap"><p class="disclosure-line">We research everything we recommend. When you buy through links on our site, we may earn a commission. <a href="/affiliate-disclosure/">Learn more</a></p></div>
+<div class="wrap"><p class="disclosure-line">{esc(DISCLOSURE_LINE)} <a href="/affiliate-disclosure/">Learn more</a></p></div>
 """
     footer = f"""<footer class="site-footer">
 <div class="footer-main"><div class="wrap">
@@ -1033,11 +1110,11 @@ def guide_card(a):
     draft_tag = state_tag(a)
     cov = article_cover(a)
     plate_html = (f'<img src="{esc(cov)}" alt="" loading="lazy" style="width:100%;height:100%;object-fit:cover">'
-                  if cov else plate("icon", "", a['category'], icon_name=ic, ratio="ratio-4x3"))
+                  if cov else plate("icon", "", cat_name(a), icon_name=ic, ratio="ratio-4x3"))
     return f"""<article class="guide-row">
 <a class="gr-plate" href="/reviews/{esc(a['slug'])}/">{plate_html}</a>
 <div class="gr-body">
-<p class="gr-meta">{esc(a['category'])} &middot; Updated {fmt_date(last_updated(a))} &middot; {a['readTimeMinutes']} min read &middot; By {author_link_html(a)}{draft_tag}</p>
+<p class="gr-meta">{esc(cat_name(a))} &middot; Updated {fmt_date(last_updated(a))} &middot; {a['readTimeMinutes']} min read &middot; By {author_link_html(a)}{draft_tag}</p>
 <h3><a href="/reviews/{esc(a['slug'])}/">{esc(a['title'])}</a></h3>
 <p class="gr-excerpt">{esc(a['excerpt'])}</p>
 <a class="gr-more" href="/reviews/{esc(a['slug'])}/">Read the guide &rarr;</a>
@@ -1054,11 +1131,11 @@ def article_row(a):
     dek = a.get("subtitle") or a.get("excerpt", "")
     cov = article_cover(a)
     plate_html = (f'<img src="{esc(cov)}" alt="" loading="lazy" style="width:100%;height:100%;object-fit:cover">'
-                  if cov else plate("icon", "", a['category'], icon_name=ic, ratio="ratio-4x3"))
+                  if cov else plate("icon", "", cat_name(a), icon_name=ic, ratio="ratio-4x3"))
     return f"""<article class="guide-row article-row">
 <a class="gr-plate" href="/articles/{esc(a['slug'])}/">{plate_html}</a>
 <div class="gr-body">
-<p class="gr-meta"><span class="kind-tag">Article</span> &middot; {esc(a['category'])} &middot; {fmt_date(a.get('publishAt') or last_updated(a))} &middot; {a['readTimeMinutes']} min read &middot; By {author_link_html(a)}{draft_tag}</p>
+<p class="gr-meta"><span class="kind-tag">Article</span> &middot; {esc(cat_name(a))} &middot; {fmt_date(a.get('publishAt') or last_updated(a))} &middot; {a['readTimeMinutes']} min read &middot; By {author_link_html(a)}{draft_tag}</p>
 <h3><a href="/articles/{esc(a['slug'])}/">{esc(a['title'])}</a></h3>
 <p class="gr-excerpt">{esc(dek)}</p>
 <a class="gr-more" href="/articles/{esc(a['slug'])}/">Read the article &rarr;</a>
@@ -1178,14 +1255,27 @@ def score_strip(p):
 
 # ---------------------------------------------------------------- pages
 def cat_state_text(c):
-    published_n = sum(1 for a in DATA["articles"]
-                      if a["categorySlug"] == c["slug"] and a["status"] == "published")
-    wip_n = sum(1 for a in DATA["articles"]
-                if a["categorySlug"] == c["slug"] and a["status"] != "published")
-    if published_n:
-        return f"{published_n} published {'guide' if published_n == 1 else 'guides'}"
-    if PREVIEW and wip_n:
-        return f"In research — {wip_n} unpublished {'guide' if wip_n == 1 else 'guides'} (preview)"
+    """Honest per-type counts (audit fix #7): guides and articles are
+    counted separately — "1 published guide · 1 published article" —
+    never lumped together as guides."""
+    def _bits(recs, word):
+        g = sum(1 for a in recs if not is_article(a))
+        e = len(recs) - g
+        bits = []
+        if g:
+            bits.append(f"{g} {word} {'guide' if g == 1 else 'guides'}")
+        if e:
+            bits.append(f"{e} {word} {'article' if e == 1 else 'articles'}")
+        return bits
+    pubs = [a for a in DATA["articles"]
+            if a["categorySlug"] == c["slug"] and a["status"] == "published"]
+    if pubs:
+        return " · ".join(_bits(pubs, "published"))
+    if PREVIEW:
+        wip = [a for a in DATA["articles"]
+               if a["categorySlug"] == c["slug"] and a["status"] != "published"]
+        if wip:
+            return "In research — " + " · ".join(_bits(wip, "unpublished")) + " (preview)"
     return "In research"
 
 
@@ -1212,7 +1302,7 @@ def build_home(published, shown_articles, published_editorial=None):
         featured = f"""<section class="featured"><div class="wrap"><div class="featured-grid">
 <a href="/reviews/{esc(feat['slug'])}/">{_fplate}</a>
 <div class="featured-copy">
-<div class="meta-row"><span class="eyebrow"><b>{esc(feat['category'])}</b><span class="dot">&bull;</span>{feat['readTimeMinutes']} min read</span>{draft_tag}</div>
+<div class="meta-row"><span class="eyebrow"><b>{esc(cat_name(feat))}</b><span class="dot">&bull;</span>{feat['readTimeMinutes']} min read</span>{draft_tag}</div>
 <h2><a href="/reviews/{esc(feat['slug'])}/">{esc(feat['title'])}</a></h2>
 <p class="excerpt">{esc(feat['excerpt'])}</p>
 <div class="byline-strip"><div class="who"><b>By {author_link_html(feat)}</b><span>Research-Based Buying Guides</span></div>
@@ -1499,7 +1589,7 @@ def hub_featured_html(a):
     return f"""<section class="featured"><div class="wrap"><div class="featured-grid">
 <a href="{url}">{plate_html}</a>
 <div class="featured-copy">
-<div class="meta-row"><span class="eyebrow"><b>Featured</b><span class="dot">&bull;</span>{esc(a.get('subcategory') or a['category'])}</span>{state_tag(a)}</div>
+<div class="meta-row"><span class="eyebrow"><b>Featured</b><span class="dot">&bull;</span>{esc(a.get('subcategory') or cat_name(a))}</span>{state_tag(a)}</div>
 <h2><a href="{url}">{esc(a['title'])}</a></h2>
 <p class="excerpt">{esc(a['excerpt'])}</p>
 <div class="byline-strip"><div class="who"><b>By {author_link_html(a)}</b><span>{a['readTimeMinutes']} min read &middot; Updated {fmt_date(last_updated(a))}</span></div>
@@ -1511,7 +1601,10 @@ def build_books_hub(shown_articles, shown_editorial=None):
     cat = CATEGORIES.get(BOOKS_CAT)
     items = hub_items(shown_articles, shown_editorial)
     feat = next((a for a in items if a.get("hubFeatured")), None) or (items[0] if items else None)
-    chips = "".join(f'<a href="#shelf-{slugify(name)}">{esc(name)}</a>' for name, _ in BOOKS_SHELVES)
+    shelf_lists = [(name, [a for a in items if (a.get("subcategory") or "") in subs])
+                   for name, subs in BOOKS_SHELVES]
+    chips = "".join(f'<a href="#shelf-{slugify(name)}">{esc(name)}</a>'
+                    for name, shelf in shelf_lists if shelf)
     hero = f"""<div class="hub-hero"><div class="wrap">
 <p class="crumbs"><a href="/">Home</a><span class="sep">/</span><a href="/categories/{BOOKS_CAT}/">Books, Manga &amp; Comics</a><span class="sep">/</span>The Hub</p>
 <span class="eyebrow"><b>{esc(S['siteName'])}</b><span class="dot">&bull;</span>Featured Section</span>
@@ -1523,8 +1616,7 @@ def build_books_hub(shown_articles, shown_editorial=None):
     if feat:
         parts.append(hub_featured_html(feat))
     if items:
-        for name, subs in BOOKS_SHELVES:
-            shelf = [a for a in items if (a.get("subcategory") or "") in subs]
+        for name, shelf in shelf_lists:
             if not shelf:
                 continue
             rows = "".join(hub_row(a) for a in shelf)
@@ -2046,7 +2138,7 @@ def build_article(a):
 <button class="share-btn" onclick="window.print()" aria-label="Print this guide">{icon("printer")}</button>
 </div>"""
     crumbs = (f'<a href="/">Guides</a><span class="sep">/</span>'
-              f'<a href="/categories/{esc(a["categorySlug"])}/">{esc(a["category"])}</a>'
+              f'<a href="/categories/{esc(a["categorySlug"])}/">{esc(cat_name(a))}</a>'
               f'<span class="sep">/</span>{esc(a["subcategory"])}')
     # mobile pick bar (article pages only)
     mobile_bar = ""
@@ -2066,7 +2158,7 @@ def build_article(a):
         rows = "".join(guide_card(x) for x in rel[:3])
         if same_cat:
             more_link = (f'<a class="view-all" href="/categories/{esc(a["categorySlug"])}/">'
-                         f'More in {esc(a["category"])} &rarr;</a>')
+                         f'More in {esc(cat_name(a))} &rarr;</a>')
         else:
             more_link = '<a class="view-all" href="/categories/">Browse categories &rarr;</a>'
         related = (f'<section class="related"><div class="section-head"><h2>More guides</h2>'
@@ -2078,16 +2170,22 @@ def build_article(a):
     _rec = resolve_author(a)
     _author_ld = ({"@type": "Person", "name": _rec["name"]} if _rec
                   else {"@type": "Organization", "name": a["author"]})
-    art_ld = json.dumps({"@context": "https://schema.org", "@type": "Article",
-                         "headline": a["title"], "description": a.get("seoDescription", a["excerpt"]),
-                         "dateModified": updated,
-                         "author": _author_ld,
-                         "mainEntityOfPage": canon}, ensure_ascii=False)
+    _ld = {"@context": "https://schema.org", "@type": "Article",
+           "headline": a["title"], "description": a.get("seoDescription", a["excerpt"]),
+           "datePublished": a.get("publishAt") or a.get("updatedAt") or updated,
+           "dateModified": updated,
+           "author": _author_ld,
+           "publisher": {"@type": "Organization", "name": S["siteName"], "url": BASE + "/"},
+           "mainEntityOfPage": canon}
+    _img = _resolve_media_url(a.get("ogImage") or a.get("cover") or "")
+    if _img:
+        _ld["image"] = _img
+    art_ld = json.dumps(_ld, ensure_ascii=False)
     bc_ld = json.dumps({"@context": "https://schema.org", "@type": "BreadcrumbList",
                         "itemListElement": [
                             {"@type": "ListItem", "position": 1, "name": "Home",
                              "item": BASE + "/"},
-                            {"@type": "ListItem", "position": 2, "name": a["category"],
+                            {"@type": "ListItem", "position": 2, "name": cat_name(a),
                              "item": BASE + f"/categories/{a['categorySlug']}/"},
                             {"@type": "ListItem", "position": 3, "name": a["title"],
                              "item": canon}]}, ensure_ascii=False)
@@ -2105,9 +2203,7 @@ def build_article(a):
     head_extra += f'\n<script type="application/ld+json">{bc_ld}</script>'
     if faq_ld:
         head_extra += f'\n<script type="application/ld+json">{faq_ld}</script>' 
-    og_image = a.get("ogImage") or ""
-    if og_image and not og_image.startswith("http"):
-        og_image = BASE + og_image
+    og_image = _resolve_media_url(a.get("ogImage") or a.get("cover") or "")
     glance_html = "" if blocks else ""
     body = f"""<header class="article-head">
 <p class="crumbs">{crumbs}</p>
@@ -2119,7 +2215,7 @@ def build_article(a):
 {reading_ctl_html()}
 </div>
 </header>
-<div class="article-hero">{plate("icon", "", a['category'], icon_name=cic, ratio="ratio-16x9")}</div>
+<div class="article-hero">{plate("icon", "", cat_name(a), icon_name=cic, ratio="ratio-16x9")}</div>
 <div class="article-layout">
 <main class="article-main">
 <p class="article-disclosure">We may earn a commission when you buy through links on this page — at no extra cost to you. <a href="/affiliate-disclosure/">Full disclosure</a></p>
@@ -2177,7 +2273,7 @@ def build_article_page(a):
     crumbs = (f'<a href="/">Home</a><span class="sep">/</span>'
               f'<a href="/articles/">Articles</a>'
               f'<span class="sep">/</span>'
-              f'<a href="/categories/{esc(a["categorySlug"])}/">{esc(a["category"])}</a>')
+              f'<a href="/categories/{esc(a["categorySlug"])}/">{esc(cat_name(a))}</a>')
     kw = ""
     if a.get("keywords"):
         chips = "".join(f'<span class="kw-chip">{esc(k)}</span>' for k in a["keywords"])
@@ -2203,25 +2299,29 @@ def build_article_page(a):
     _rec = resolve_author(a)
     _author_ld = ({"@type": "Person", "name": _rec["name"]} if _rec
                   else {"@type": "Organization", "name": a["author"]})
-    art_ld = json.dumps({"@context": "https://schema.org", "@type": "Article",
-                         "headline": a["title"],
-                         "description": a.get("seoDescription", a["excerpt"]),
-                         "dateModified": updated,
-                         "author": _author_ld,
-                         "mainEntityOfPage": canon}, ensure_ascii=False)
+    _ld = {"@context": "https://schema.org", "@type": "Article",
+           "headline": a["title"],
+           "description": a.get("seoDescription", a["excerpt"]),
+           "datePublished": a.get("publishAt") or a.get("updatedAt") or updated,
+           "dateModified": updated,
+           "author": _author_ld,
+           "publisher": {"@type": "Organization", "name": S["siteName"], "url": BASE + "/"},
+           "mainEntityOfPage": canon}
+    _img = _resolve_media_url(a.get("ogImage") or a.get("cover") or "")
+    if _img:
+        _ld["image"] = _img
+    art_ld = json.dumps(_ld, ensure_ascii=False)
     bc_ld = json.dumps({"@context": "https://schema.org", "@type": "BreadcrumbList",
                         "itemListElement": [
                             {"@type": "ListItem", "position": 1, "name": "Home",
                              "item": BASE + "/"},
-                            {"@type": "ListItem", "position": 2, "name": a["category"],
+                            {"@type": "ListItem", "position": 2, "name": cat_name(a),
                              "item": BASE + f"/categories/{a['categorySlug']}/"},
                             {"@type": "ListItem", "position": 3, "name": a["title"],
                              "item": canon}]}, ensure_ascii=False)
     head_extra = (f'<script type="application/ld+json">{art_ld}</script>'
                   f'\n<script type="application/ld+json">{bc_ld}</script>')
-    og_image = a.get("ogImage") or ""
-    if og_image and not og_image.startswith("http"):
-        og_image = BASE + og_image
+    og_image = _resolve_media_url(a.get("ogImage") or a.get("cover") or "")
     dek = a.get("subtitle") or a.get("excerpt", "")
     sidebar = f"""<aside class="article-side">
 <p class="side-support"><a href="/supporters/">Support {esc(S['siteName'])} &rarr;</a></p>
@@ -2236,7 +2336,7 @@ def build_article_page(a):
 {reading_ctl_html()}
 </div>
 </header>
-<div class="article-hero">{plate("icon", "", a['category'], icon_name=cic, ratio="ratio-16x9")}</div>
+<div class="article-hero">{plate("icon", "", cat_name(a), icon_name=cic, ratio="ratio-16x9")}</div>
 <div class="article-layout">
 <main class="article-main">
 {toc}

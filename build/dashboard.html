@@ -635,11 +635,11 @@ ar:{
   sub_ed_message:"قراءة رسالة والرد عليها — الرد كيتصيفط من تطبيق الإيميل ديالك دابا.",
   st_messages_unread:"رسائل غير مقروءة",
   ov_messages_t:"✉️ رسائل التواصل", ov_messages_none:"لا رسائل غير مقروءة — البريد الوارد نظيف.", ov_messages_some1:"عندك ", ov_messages_some2:" رسالة/رسائل غير مقروءة كتسنى.", ov_messages_go:"فتح البريد الوارد",
-  msg_intro:"نموذج التواصل العام كيصيّفط للـ endpoint المهيأ في الإعدادات (settings.contactFormEndpoint). الـ Worker ديال المرحلة 3 غادي يستقبل الإرسالات ويزيدها لهاد البريد تلقائياً — حتى لديك الساعة، الإيميلات اللي كتوصلك مباشرة تقدر تسجلها هنا يدوياً بزر «زيد رسالة». التبديلات كتبقى في الذاكرة حتى تدير «حفظ ونشر».",
+  msg_intro:"نموذج التواصل العام كيصيّفط الإرسالات للـ Worker الحي المهيأ في الإعدادات (الإعدادات ← الأنظمة الحية)، والرسائل كتوصل في البريد المباشر فوق. الردود كتكتب هنا وكتصيّفط من تطبيق الإيميل ديالك. تقدر أيضاً تسجل يدوياً أي إيميل وصلك مباشرة بزر «زيد رسالة». التبديلات كتبقى في الذاكرة حتى تدير «حفظ ونشر».",
   msg_endpoint_set:"الـ endpoint المهيأ دابا: ", msg_endpoint_empty:"حتى endpoint ما مهيأ بعد (settings.contactFormEndpoint خاوي) — النموذج العام ما كيستقبل حتى إرسال دابا.",
   msg_add:"＋ زيد رسالة (إدخال يدوي)", msg_manual_tag:"إدخال يدوي",
   msg_f_unread:"غير المقروءة", msg_f_read:"المقروءة",
-  msg_empty:"البريد الوارد خاوٍ — حتى رسالة ما مسجلة بعد. ملي يخدم الـ Worker ديال المرحلة 3، إرسالات نموذج التواصل غادي تظهر هنا؛ ودابا تقدر تسجل يدوياً أي إيميل وصلك مباشرة.",
+  msg_empty:"البريد الوارد خاوٍ — حتى رسالة ما مسجلة بعد. إرسالات نموذج التواصل كتظهر في البريد المباشر فوق ملي يكون الـ Worker مهيأ؛ وتقدر دابا تسجل يدوياً أي إيميل وصلك مباشرة.",
   msg_empty_filter:"لا رسائل في هاد التصفية.",
   msg_mark_read:"علّم كمقروءة", msg_mark_unread:"علّم كغير مقروءة",
   msg_from_l:"من", msg_email_l:"الإيميل", msg_subject_l:"الموضوع", msg_body_l:"الرسالة", msg_name_l:"الاسم", msg_received_l:"توصلت في", msg_note_l:"ملاحظة خاصة (ما كتنشرش أبداً)", msg_note_ph:"ملاحظة داخلية على هاد الرسالة…",
@@ -760,7 +760,7 @@ ar:{
   f_date:"التاريخ", verified_l:"موثّق — أكدت هاد الدعم بنفسي",
   del_sup_t:"حذف هاد الداعم؟", del_sup_b:"غادي يتحذف من الحائط. كيتمسح نهائياً ملي تحفظ وتنشر.",
   wall_name:"الاسم (على الحائط)", amount_w:"المبلغ", date_w:"التاريخ",
-  cmt_intro:"التعليقات كتتشرّف قبل ما يظهر أي شيء في الموقع، وإيميلات المعلقين ما كتنشرش أبداً. الإرسالات الجديدة غادي توصل هنا ملي يتربط Worker الإرسال الحي (المرحلة 3) — حتى لديك الساعة هاد القائمة كتدبّر مصفوفة <strong>comments</strong> المخزّنة في data.json. التبديلات كتبقى في الذاكرة حتى تدير «حفظ ونشر».",
+  cmt_intro:"التعليقات كتتشرّف قبل ما يظهر أي شيء في الموقع، وإيميلات المعلقين ما كتنشرش أبداً. الإرسالات الجديدة كتوصل للائحة الانتظار الحية (من الـ Worker) فوق ملي يكون مهيأ في الإعدادات؛ ملي كتوافق على تعليق كينتقل للائحة <strong>data.json</strong> أسفله وكيتنشر مع «حفظ ونشر»، والرفض كيحذفو نهائياً.",
   cmt_empty1:"لا تعليقات ", cmt_empty2:".",
   private_note:"(خاص — ما كيتنشرش أبداً)", on_w:"على",
   approve:"وافق", reject:"ارفض", verify_mark:"علّم كداعم موثّق", unverify_mark:"حيّد علامة الداعم",
@@ -769,11 +769,11 @@ ar:{
   body_chars:"حرف", f_page_title:"العنوان", f_body_md:"الجسم (Markdown)",
   setg_identity:"الهوية", setg_identity_sub:"اسم الموقع وشعاره ووصفه — كيظهرو في كل صفحة.",
   setg_money:"الدعم والربح", setg_money_sub:"Ko-fi وAmazon وسطر الإفصاح اللي كيظهر في كل دليل.",
-  setg_vpn:"حماية VPN / النقرات الوهمية", setg_vpn_sub:"الحماية من النقرات الوهمية وغير الصالحة، باش حسابات الأفيلييت وCPA تبقى آمنة. اللوحة كتحفظ غير الإعداد؛ التفعيل كيخدم على طبقات Cloudflare المجانية مع الأنظمة الحية (المرحلة 3).",
+  setg_vpn:"حماية VPN / النقرات الوهمية", setg_vpn_sub:"الحماية من النقرات الوهمية وغير الصالحة، باش حسابات الأفيلييت وCPA تبقى آمنة. اللوحة كتحفظ الإعداد؛ صفحات /go/ كتطبقو مباشرة، والتفعيل على الحافة كيخدم على طبقات Cloudflare المجانية.",
   settings_note:"التبديلات هنا كتطبّق ملي تدير «حفظ ونشر» في الأعلى.",
   st_pub_t:"النشر والموقع", st_site_l:"الموقع", st_dash_l:"لوحة التحكم", st_src_l:"مصدر المحتوى", st_key_l:"حالة مفتاح الدخول", st_key_on:"متصل ✓", st_key_off:"غير متصل",
   st_how_pub:"«حفظ ونشر» كيصيّف data.json لـ GitHub، وCloudflare Pages كيعاود بناء الموقع في حوالي دقيقة. ما كاين حتى خادم أو قاعدة بيانات أخرى.",
-  st_suffix:"لاحقة عنوان الصفحة الرئيسية", st_footer_text:"نص التذييل", st_footer_note:"ملاحظة جانبية في التذييل", st_og:"صورة المشاركة الافتراضية (OG)",
+  st_suffix:"لاحقة عنوان الصفحة الرئيسية", st_footer_text:"نص التذييل", st_footer_note:"ملاحظة جانبية في التذييل", st_disclosure:"سطر الإفصاح تحت البحث", st_og:"صورة المشاركة الافتراضية (OG)",
   st_x:"رابط X (Twitter)", st_yt:"رابط YouTube", st_ig:"رابط Instagram", st_rss:"رابط خلاصة RSS",
   st_social_hint:"الروابط كتظهر في التذييل غير ملي تكون معمّرة.",
   st_verify_note:"أكواد التحقق كتدبّر أيضاً في قسم SEO — نفس الحقول، بلا تكرار. اللصق ديال وسم <meta> كامل كيتحوّل تلقائياً للرمز الخام.",
@@ -783,7 +783,7 @@ ar:{
   setg_commerce:"التجارة والشراكات", setg_commerce_sub:"صفحة الإعلانات والأفيلييت وAdSense.",
   st_adv_t:"صفحة الإعلانات (/advertise/)", st_adv_hero_t:"عنوان البطل", st_adv_hero_b:"مقدمة البطل", st_adv_contact_b:"مقدمة قسم التواصل", st_adv_why:"بطاقات «علاش تعلن معنا»", st_adv_formats:"صيغ الإعلانات", st_adv_steps:"خطوات العملية", st_adv_faq:"الأسئلة الشائعة",
   st_it_t:"العنوان", st_it_b:"النص", st_q:"السؤال", st_a:"الجواب",
-  st_aff_note:"ملاحظة شبكات الأفيلييت", st_aff_note_lbl:"ملاحظة شبكات الأفيلييت — مرجع للإدارة فقط، في انتظار المرحلة 3",
+  st_aff_note:"ملاحظة شبكات الأفيلييت", st_aff_note_lbl:"ملاحظة شبكات الأفيلييت — مرجع للإدارة فقط",
   st_ads_t:"إعلانات AdSense", st_ads_pub:"معرّف الناشر (Publisher ID)", st_ads_pub_hint:"الصيغة: ca-pub- متبوعة بـ 10 أرقام على الأقل. بلا معرّف صالح ما كيظهر حتى أثر للإعلانات وما كيتولّدش ads.txt.",
   st_ads_on:"تفعيل الإعلانات في الموقع", st_ads_mode:"وضع العرض", st_ads_auto:"تلقائي (Auto Ads)", st_ads_manual:"يدوي (وحدات بالخانات)", st_ads_adv:"خيارات متقدمة — خانات الوحدات اليدوية",
   st_slot_in:"وحدة داخل المقال (Slot ID)", st_slot_end:"وحدة نهاية المقال — قبل «ذات صلة» (Slot ID)", st_slot_list:"وحدة القوائم — الرئيسية والأقسام والعروض (Slot ID)",
@@ -854,7 +854,7 @@ ar:{
   mark_ok:"علّم سليم", mark_broken:"علّم مكسور", open_link:"فتح الرابط ↗", never_w:"أبداً", last_checked_w:"آخر تحقق",
   hm_due1:" أدلة مجدولة وصل موعد نشرها — بدّل حالتها لمنشورة.", hm_aff_never1:" روابط أفيلييت ما تحقق منها حتى مرة — افتحها وعلّم حالتها.",
   hm_stale1:" عروض داز على تحقق ثمنها أكثر من 30 يوم.", hm_noseo1:" أدلة بلا وصف SEO.", hm_resorphan1:" منتجات «قيد البحث» ما داخلة في حتى دليل.",
-  md_upload:"＋ رفع صورة", md_refresh:"تحديث", md_empty:"مجلد media/ خاوٍ في المستودع — ارفع أول صورة.",
+  md_upload:"＋ رفع صورة", md_refresh:"تحديث", md_empty:"مجلد media/ خاوٍ في المستودع — ارفع أول صورة.", md_retry:"عاود المحاولة", md_load_err:"ما قدرناش نجيبوا مجلد الوسائط",
   md_used_product:"صورة منتج", md_used_guide:"في دليل", md_used_page:"في صفحة", md_unused:"غير مستعملة",
   md_del_t:"حذف هاد الصورة من المستودع؟", md_del_b:"الحذف كيتصيّف مباشرة لـ GitHub (commit منفصل) وما كيترجعش من هنا.",
   md_up_done:"ترفعات الصورة", md_pick_t:"اختيار صورة من الوسائط", md_none:"لا صور بعد — ارفع وحدة.", md_pick:"اختيار", md_close:"إغلاق", md_size_w:"الحجم",
@@ -863,7 +863,7 @@ ar:{
   tk_list:"المهام", tk_new:"＋ مهمة جديدة", tk_empty:"لا مهام بعد.", tk_hint:"الحالة كتدور: للإنجاز ← قيد الإنجاز ← سالى. التبديلات كتبقى في الذاكرة حتى «حفظ ونشر».",
   tk_cycle:"بدّل الحالة", tk_del_t:"حذف هاد المهمة؟", tk_del_b1:"غادي تتمسح المهمة «", tk_del_b2:"» ملي تحفظ وتنشر.", tk_deleted:"تحذفات المهمة",
   tk_title_l:"العنوان", tk_note_l:"ملاحظة", tk_seed:"زرع مهام البداية", tk_saved:"تحفظات المهمة",
-  nl_note:"المشتركون مخزّنون في data.json حتى يتولى Worker المرحلة 3 الجمع — حتى إيميل ما كيتصيفط من هنا.", nl_total:"المشتركون", nl_export:"تصدير CSV",
+  nl_note:"الـ Worker الحي ما مهيأش، فهاد اللائحة كتدبّر المشتركين المخزّنين في data.json — حتى إيميل ما كيتصيفط من هنا.", nl_total:"المشتركون", nl_export:"تصدير CSV",
   nl_search_ph:"ابحث بإيميل…", nl_none:"لا مشتركون بعد — القائمة كتبدا خاوية بصدق.", nl_no_match:"لا نتائج مطابقة.",
   nl_del_t:"حذف هاد المشترك؟", nl_del_b:"غادي يتمسح من data.json ملي تحفظ وتنشر.", nl_deleted:"تحذف المشترك", nl_deleted_ok:"تحذف المشترك — ما تنساش «حفظ ونشر»",
   sys_repo_t:"المستودع والنشر", sys_data_t:"البيانات والتخزين", sys_feeds_t:"الخلاصات", sys_limits_t:"حدود مرجعية (نص فقط)",
@@ -878,7 +878,7 @@ ar:{
   p2_bulk_tag:"زيد كلمة مفتاحية", p2_bulk_tag_t:"زيد كلمة مفتاحية للعناصر المختارة", p2_bulk_tag_ph:"كلمة مفتاحية واحدة…", p2_bulk_tag_done:"تزادت الكلمة المفتاحية",
   p2_cat_all:"كل الأقسام", p2_recent:"أحدث الأدلة", p2_breakdowns:"التوزيعات", p2_by_cat:"حسب القسم", p2_by_month:"حسب الشهر", p2_by_author:"حسب المؤلف",
   p2_words_total:"مجموع الكلمات", p2_read_mins:"دقائق القراءة", p2_avg_score:"متوسط نقاط المنتجات", p2_commits:"آخر التزامات GitHub (data.json)", p2_commits_fail:"ما قدرناش نجيبو سجل الالتزامات دابا.",
-  p2_qa_new:"＋ دليل جديد", p2_qa_media:"⬆ رفع وسائط", p2_qa_live:"فتح الموقع المباشر ↗", p2_visits_t:"إحصائيات الزيارات (Cloudflare)", p2_visits_b:"أرقام الزيارات الحقيقية كاينة في Cloudflare Web Analytics — اللوحة ما كتخترع حتى رقم.", p2_visits_btn:"فتح إحصائيات الزيارات ↗",
+  p2_qa_new:"＋ محتوى جديد", p2_qa_media:"⬆ رفع وسائط", p2_qa_live:"فتح الموقع المباشر ↗", p2_visits_t:"إحصائيات الزيارات (Cloudflare)", p2_visits_b:"أرقام الزيارات الحقيقية كاينة في Cloudflare Web Analytics — اللوحة ما كتخترع حتى رقم.", p2_visits_btn:"فتح إحصائيات الزيارات ↗",
   p2_freeze:"خطأ: خط النشر متعطّل على ما يبدو — أحدث دليل منشور ما كاينش في الخلاصة المباشرة والخلاصة قديمة.", p2_freeze_info:"ملاحظة: ما قدرناش نتحققو من الخلاصة المباشرة دابا (بلا إنذار كاذب).", p2_freeze_btn:"فتح Cloudflare ↗",
   p2_h_unused_media:"صورة وسائط ما مستعملة في حتى بلاصة: ", p2_h_stale_draft:"مسودة قديمة: ", p2_h_days:" يوم", p2_h_seo_title_missing:"عنوان SEO ناقص: ", p2_h_seo_title_len:"طول عنوان SEO خارج 30–60: ", p2_h_chars:" حرف",
   p2_h_empty_page:"صفحة منشورة بجسم خاوٍ: /", p2_h_aff_stale:"سعر قديم (ما تفحصش من أكثر من 30 يوم): ", p2_h_aff_unknown:"مرجع /go/ مجهول في المحتوى: ", p2_h_aff_paused:"مرجع /go/ موقوف مازال مستعمل: ",
@@ -888,7 +888,7 @@ ar:{
   p2_md_quote:"اقتباس", p2_md_ol:"قائمة مرقمة", p2_md_code:"كود", p2_md_codeblock:"بلوك كود", p2_md_img:"صورة", p2_md_undo:"تراجع", p2_md_redo:"إعادة",
   p2_media_search:"ابحث باسم الملف…", p2_copy_path:"نسخ المسار", p2_copied:"تنسخ", p2_compress:"ضغط في المكان", p2_cmp_ing:"كنضغطو…", p2_cmp_jpg_only:"الضغط في المكان كيخدم غير مع JPEG باش يبقى المسار صحيحاً.",
   p2_off_t:"رد رسمي جديد (بلا تعليق سابق)", p2_off_art:"الدليل / المقال", p2_off_parent:"رد على تعليق (اختياري)", p2_off_none:"— بلا تعليق أب —", p2_off_post:"نشر الرد الرسمي", p2_off_need:"اختر مقالاً واكتب الرد أولاً.", p2_off_done:"تنشر الرد الرسمي",
-  p2_stored_worker_comments:"إشراف مباشر على التعليقات (Worker) — في انتظار المرحلة 3", p2_stored_worker_nl:"خدمة المشتركين المباشرة (Worker) — في انتظار المرحلة 3", p2_stored_engage:"تحليلات التفاعل (Worker + منارة القراءة) — في انتظار المرحلة 3", p2_stored_nl_worker:"حالة Worker النشرة — في انتظار المرحلة 3", p2_stored_tagdesc:"أوصاف الوسوم — في انتظار المرحلة 3 (ما كايناش صفحات وسوم عامة في NormanPicks بعد)",
+  p2_stored_worker_comments:"إشراف مباشر على التعليقات (Worker) — غير مهيأ (الإعدادات ← الأنظمة الحية)", p2_stored_worker_nl:"خدمة المشتركين المباشرة (Worker) — غير مهيأة (الإعدادات ← الأنظمة الحية)", p2_stored_engage:"التفاعل (الرياكشنات + التعليقات) كيخدم بالـ Worker الحي؛ الأرقام المعروضة هنا من data.json", p2_stored_nl_worker:"Worker النشرة — غير مهيأ: دخل الرابط ومفتاح الإدارة في الإعدادات ← الأنظمة الحية؛ حتى لديك الساعة لائحة data.json أسفله هي الاحتياطية", p2_worker_live_nl:"النشرة خدامة بالـ Worker الحي — المشتركون كيتجمعوا تمّا؛ لائحة data.json هي النسخة المخزّنة", p2_stored_tagdesc:"أوصاف الوسوم — مخزّنة في data.json (ما كاينينش صفحات وسوم عامة في NormanPicks)",
   p2_news_fetched:"تجلّبات في ", p2_news_sources:" مصدر سليم من ", p2_write_art:"✎ اكتب مقالاً من هذا", p2_search_feed:"ابحث في العناوين والملخصات…", p2_all_sources:"كل المصادر",
   p2_tr_today:"اليوم", p2_tr_monthly:"شهرياً", p2_tr_yearly:"سنوياً", p2_tr_filtered:"مصفّاة", p2_tr_views:"مشاهدة", p2_tr_traffic:"حجم البحث",
   p2_st_avg_words:"متوسط الكلمات لكل مقال", p2_st_cat_pub:"منشور", p2_st_last_pub:"آخر نشر", p2_st_gaps:"فجوات النشر", p2_st_gap_none:"حتى قسم ما عندو فجوة نشر.", p2_st_gap_empty:"حتى دليل منشور بعد", p2_st_gap_stale:"لا نشر منذ أكثر من 30 يوماً",
@@ -932,11 +932,11 @@ en:{
   sub_ed_message:"Read a message and reply — for now the reply sends from your own mail app.",
   st_messages_unread:"Unread messages",
   ov_messages_t:"✉️ Contact messages", ov_messages_none:"No unread messages — the inbox is clean.", ov_messages_some1:"You have ", ov_messages_some2:" unread message(s) waiting.", ov_messages_go:"Open the inbox",
-  msg_intro:"The public contact form posts to the endpoint configured in settings (settings.contactFormEndpoint). The Phase 3 Worker will receive those submissions and append them to this inbox automatically — until then, emails that reach you directly can be logged here manually with the “Add message” button. Changes stay in memory until you press “Save & Publish”.",
+  msg_intro:"The public contact form posts to the live Worker configured in Settings (Settings → Live services), and submissions arrive in the live inbox above. Replies are written here and sent through your own mail app. You can also log any email that reached you directly with the Add message button. Changes stay in memory until you press Save & Publish.",
   msg_endpoint_set:"Endpoint currently configured: ", msg_endpoint_empty:"No endpoint is configured yet (settings.contactFormEndpoint is empty) — the public form cannot receive submissions yet.",
   msg_add:"＋ Add message (manual entry)", msg_manual_tag:"Manual entry",
   msg_f_unread:"Unread", msg_f_read:"Read",
-  msg_empty:"The inbox is empty — no messages are recorded yet. Once the Phase 3 Worker is live, contact-form submissions will appear here; for now you can manually log any email that reached you directly.",
+  msg_empty:"The inbox is empty — no messages are recorded yet. Contact-form submissions appear in the live inbox above once the Worker is configured; you can also log any email that reached you directly.",
   msg_empty_filter:"No messages in this filter.",
   msg_mark_read:"Mark read", msg_mark_unread:"Mark unread",
   msg_from_l:"From", msg_email_l:"Email", msg_subject_l:"Subject", msg_body_l:"Message", msg_name_l:"Name", msg_received_l:"Received", msg_note_l:"Private note (never published)", msg_note_ph:"Internal note about this message…",
@@ -1057,7 +1057,7 @@ en:{
   f_date:"Date", verified_l:"Verified — I confirmed this support myself",
   del_sup_t:"Remove this supporter?", del_sup_b:"They are removed from the wall, for good once you Save & Publish.",
   wall_name:"Name (shown on the wall)", amount_w:"Amount", date_w:"Date",
-  cmt_intro:"Comments are moderated before anything appears on the site, and commenter emails are never published. New submissions will arrive here once the live submission Worker is connected (Phase 3) — until then this queue manages the <strong>comments</strong> array stored in data.json. Approve/reject changes stay in memory until you press <strong>Save & Publish</strong>.",
+  cmt_intro:"Comments are moderated before anything appears on the site, and commenter emails are never published. New submissions arrive in the live queue (from the Worker) above when it is configured in Settings; approving a comment moves it into the <strong>data.json</strong> list below, published on Save & Publish, and rejecting deletes it for good.",
   cmt_empty1:"No ", cmt_empty2:" comments.",
   private_note:"(private — never published)", on_w:"on",
   approve:"Approve", reject:"Reject", verify_mark:"Mark as verified supporter", unverify_mark:"Remove supporter mark",
@@ -1066,11 +1066,11 @@ en:{
   body_chars:"chars", f_page_title:"Title", f_body_md:"Body (Markdown)",
   setg_identity:"Identity", setg_identity_sub:"The site's name, tagline and description — they appear on every page.",
   setg_money:"Support & monetization", setg_money_sub:"Ko-fi, Amazon, and the disclosure line shown on every guide.",
-  setg_vpn:"VPN / invalid-click protection", setg_vpn_sub:"Protection against fake and invalid clicks, so affiliate and CPA accounts stay safe. This dashboard only stores the setting; enforcement runs on free Cloudflare layers with the live systems (Phase 3).",
+  setg_vpn:"VPN / invalid-click protection", setg_vpn_sub:"Protection against fake and invalid clicks, so affiliate and CPA accounts stay safe. This dashboard stores the setting; the /go/ pages apply it directly, and edge enforcement runs on free Cloudflare layers.",
   settings_note:"Changes here take effect when you press “Save & Publish” at the top.",
   st_pub_t:"Publishing & the site", st_site_l:"Site", st_dash_l:"Dashboard", st_src_l:"Content source", st_key_l:"Access key status", st_key_on:"Connected ✓", st_key_off:"Not connected",
   st_how_pub:"Save & Publish commits data.json to GitHub, and Cloudflare Pages rebuilds the site in about a minute. There is no other server or database.",
-  st_suffix:"Homepage title suffix", st_footer_text:"Footer text", st_footer_note:"Footer side note", st_og:"Default share image (OG)",
+  st_suffix:"Homepage title suffix", st_footer_text:"Footer text", st_footer_note:"Footer side note", st_disclosure:"Finder disclosure line", st_og:"Default share image (OG)",
   st_x:"X (Twitter) URL", st_yt:"YouTube URL", st_ig:"Instagram URL", st_rss:"RSS feed URL",
   st_social_hint:"Links appear in the footer only when filled.",
   st_verify_note:"Verification codes are also managed in the SEO section — the same fields, no duplication. Pasting a full <meta> tag is normalised to the raw token automatically.",
@@ -1080,7 +1080,7 @@ en:{
   setg_commerce:"Commerce & partnerships", setg_commerce_sub:"The Advertise page, affiliates and AdSense.",
   st_adv_t:"Advertise page (/advertise/)", st_adv_hero_t:"Hero title", st_adv_hero_b:"Hero intro", st_adv_contact_b:"Contact section intro", st_adv_why:"Why advertise with us cards", st_adv_formats:"Ad formats", st_adv_steps:"Process steps", st_adv_faq:"FAQ",
   st_it_t:"Title", st_it_b:"Text", st_q:"Question", st_a:"Answer",
-  st_aff_note:"Affiliate networks note", st_aff_note_lbl:"Affiliate networks note — admin reference only, awaiting Phase 3",
+  st_aff_note:"Affiliate networks note", st_aff_note_lbl:"Affiliate networks note — admin reference only",
   st_ads_t:"AdSense Ads", st_ads_pub:"Publisher ID", st_ads_pub_hint:"Format: ca-pub- followed by at least 10 digits. With no valid ID there are zero ad traces and no ads.txt is generated.",
   st_ads_on:"Enable ads on the site", st_ads_mode:"Display mode", st_ads_auto:"Automatic (Auto Ads)", st_ads_manual:"Manual (slot units)", st_ads_adv:"Advanced options — manual slot IDs",
   st_slot_in:"In-article unit (Slot ID)", st_slot_end:"End-of-article unit — before Related (Slot ID)", st_slot_list:"Listings unit — home, categories and deals (Slot ID)",
@@ -1151,7 +1151,7 @@ en:{
   mark_ok:"Mark OK", mark_broken:"Mark broken", open_link:"Open link ↗", never_w:"never", last_checked_w:"Last checked",
   hm_due1:" scheduled guides are past their publish time — set them to Published.", hm_aff_never1:" affiliate links have never been checked — open each one and mark its health.",
   hm_stale1:" deals were price-verified more than 30 days ago.", hm_noseo1:" guides have no SEO description.", hm_resorphan1:" products are still Researching and appear in no guide.",
-  md_upload:"+ Upload image", md_refresh:"Refresh", md_empty:"The media/ folder is empty in the repository — upload the first image.",
+  md_upload:"+ Upload image", md_refresh:"Refresh", md_empty:"The media/ folder is empty in the repository — upload the first image.", md_retry:"Retry", md_load_err:"Could not load the media folder",
   md_used_product:"Product image", md_used_guide:"In a guide", md_used_page:"In a page", md_unused:"Unused",
   md_del_t:"Delete this image from the repository?", md_del_b:"Deletion is committed straight to GitHub (a separate commit) and cannot be undone from here.",
   md_up_done:"Image uploaded", md_pick_t:"Pick an image from Media", md_none:"No images yet — upload one.", md_pick:"Pick", md_close:"Close", md_size_w:"Size",
@@ -1160,7 +1160,7 @@ en:{
   tk_list:"Tasks", tk_new:"+ New task", tk_empty:"No tasks yet.", tk_hint:"Status cycles: To do → In progress → Done. Changes stay in memory until Save & Publish.",
   tk_cycle:"Cycle status", tk_del_t:"Delete this task?", tk_del_b1:"The task \u201c", tk_del_b2:"\u201d will be removed when you Save & Publish.", tk_deleted:"Task deleted",
   tk_title_l:"Title", tk_note_l:"Note", tk_seed:"Seed starter tasks", tk_saved:"Task saved",
-  nl_note:"Subscribers are stored in data.json until the Phase 3 Worker takes over collection — no emails are sent from here.", nl_total:"Subscribers", nl_export:"Export CSV",
+  nl_note:"The live Worker is not configured, so this section manages the subscribers stored in data.json — no emails are sent from here.", nl_total:"Subscribers", nl_export:"Export CSV",
   nl_search_ph:"Search by email…", nl_none:"No subscribers yet — the list honestly starts empty.", nl_no_match:"No matching results.",
   nl_del_t:"Delete this subscriber?", nl_del_b:"They will be removed from data.json when you Save & Publish.", nl_deleted:"Subscriber deleted", nl_deleted_ok:"Subscriber deleted — remember Save & Publish",
   sys_repo_t:"Repository & publishing", sys_data_t:"Data & storage", sys_feeds_t:"Feeds", sys_limits_t:"Reference limits (text only)",
@@ -1175,7 +1175,7 @@ en:{
   p2_bulk_tag:"Add keyword", p2_bulk_tag_t:"Add a keyword to the selected items", p2_bulk_tag_ph:"One keyword…", p2_bulk_tag_done:"Keyword added",
   p2_cat_all:"All categories", p2_recent:"Most recent guides", p2_breakdowns:"Breakdowns", p2_by_cat:"By category", p2_by_month:"By month", p2_by_author:"By author",
   p2_words_total:"Total words", p2_read_mins:"Reading minutes", p2_avg_score:"Average product score", p2_commits:"Latest GitHub commits (data.json)", p2_commits_fail:"Could not load the commit history right now.",
-  p2_qa_new:"+ New guide", p2_qa_media:"⬆ Upload media", p2_qa_live:"Open live site ↗", p2_visits_t:"Visit statistics (Cloudflare)", p2_visits_b:"Real visit numbers live in Cloudflare Web Analytics — this dashboard invents none.", p2_visits_btn:"Open visit statistics ↗",
+  p2_qa_new:"+ New content", p2_qa_media:"⬆ Upload media", p2_qa_live:"Open live site ↗", p2_visits_t:"Visit statistics (Cloudflare)", p2_visits_b:"Real visit numbers live in Cloudflare Web Analytics — this dashboard invents none.", p2_visits_btn:"Open visit statistics ↗",
   p2_freeze:"Error: the publish pipeline looks stuck — the newest published guide is missing from the live feed and the feed is stale.", p2_freeze_info:"Note: the live feed could not be checked just now (no false alarm).", p2_freeze_btn:"Open Cloudflare ↗",
   p2_h_unused_media:"Media image used nowhere: ", p2_h_stale_draft:"Stale draft: ", p2_h_days:" days", p2_h_seo_title_missing:"SEO title missing: ", p2_h_seo_title_len:"SEO title length outside 30–60: ", p2_h_chars:" chars",
   p2_h_empty_page:"Published page with an empty body: /", p2_h_aff_stale:"Stale price (not checked in over 30 days): ", p2_h_aff_unknown:"Unknown /go/ slug referenced in content: ", p2_h_aff_paused:"Paused /go/ entry still referenced: ",
@@ -1185,7 +1185,7 @@ en:{
   p2_md_quote:"Quote", p2_md_ol:"Numbered list", p2_md_code:"Code", p2_md_codeblock:"Code block", p2_md_img:"Image", p2_md_undo:"Undo", p2_md_redo:"Redo",
   p2_media_search:"Search by filename…", p2_copy_path:"Copy path", p2_copied:"Copied", p2_compress:"Compress in place", p2_cmp_ing:"Compressing…", p2_cmp_jpg_only:"In-place compression works on JPEG only, so the path stays truthful.",
   p2_off_t:"New official reply (no existing comment)", p2_off_art:"Guide / article", p2_off_parent:"Reply to a comment (optional)", p2_off_none:"— No parent comment —", p2_off_post:"Post official reply", p2_off_need:"Pick an article and write the reply first.", p2_off_done:"Official reply posted",
-  p2_stored_worker_comments:"Live comment moderation (Worker) — awaiting Phase 3", p2_stored_worker_nl:"Live subscriber service (Worker) — awaiting Phase 3", p2_stored_engage:"Engagement analytics (Worker + read beacon) — awaiting Phase 3", p2_stored_nl_worker:"Newsletter Worker status — awaiting Phase 3", p2_stored_tagdesc:"Tag descriptions — awaiting Phase 3 (no public tag pages in NormanPicks yet)",
+  p2_stored_worker_comments:"Live comment moderation (Worker) — not configured (Settings → Live services)", p2_stored_worker_nl:"Live subscriber service (Worker) — not configured (Settings → Live services)", p2_stored_engage:"Engagement (reactions + comments) runs through the live Worker; the counts shown here come from data.json", p2_stored_nl_worker:"Newsletter Worker — not configured: set the endpoint and admin key in Settings → Live services; until then the data.json list is the stored fallback", p2_worker_live_nl:"The newsletter runs on the live Worker — subscribers are collected there; the data.json list is the stored copy", p2_stored_tagdesc:"Tag descriptions — stored in data.json (NormanPicks has no public tag pages)",
   p2_news_fetched:"Fetched at ", p2_news_sources:" sources OK of ", p2_write_art:"✎ Write an article from this", p2_search_feed:"Search titles and summaries…", p2_all_sources:"All sources",
   p2_tr_today:"Today", p2_tr_monthly:"Monthly", p2_tr_yearly:"Yearly", p2_tr_filtered:"Filtered", p2_tr_views:"views", p2_tr_traffic:"search volume",
   p2_st_avg_words:"Average words per article", p2_st_cat_pub:"published", p2_st_last_pub:"Last published", p2_st_gaps:"Publishing gaps", p2_st_gap_none:"No category has a publishing gap.", p2_st_gap_empty:"Nothing published yet", p2_st_gap_stale:"Nothing published in over 30 days",
@@ -2101,7 +2101,7 @@ function renderArticles(c){
     GUIDE_STATUSES.map(st => "<option value='" + st + "' " + (artFilter.status === st ? "selected" : "") + ">" + esc(t(st)) + "</option>").join("") + "</select>" +
     "<select class='inp' id='fCatF' data-nodirty style='width:auto'><option value='all'>" + esc(t("p2_cat_all")) + "</option>" +
     DATA.categories.map(x => "<option value='" + esc(x.slug) + "' " + (artFilter.cat === x.slug ? "selected" : "") + ">" + esc(x.name) + "</option>").join("") + "</select>" +
-    "<select class='inp' id='fTypeF' data-nodirty style='width:auto'>" + [["all","tf_all"],["guide","tf_guides"],["article","tf_articles"]].map(x => "<option value='" + x[0] + "' " + (artFilter.type === x[0] ? "selected" : "") + ">" + esc(t(x[1])) + "</option>").join("") + "</select>" +
+    "<select class='inp' id='fTypeF' data-nodirty style='width:auto'>" + [["all","tf_all"],["article","tf_articles"],["guide","tf_guides"]].map(x => "<option value='" + x[0] + "' " + (artFilter.type === x[0] ? "selected" : "") + ">" + esc(t(x[1])) + "</option>").join("") + "</select>" +
     "<button class='btn' id='btnQuick'>" + esc(t("quick_guide")) + "</button>" +
     "<button class='btn primary' id='btnNew'>" + esc(t("new_content")) + "</button></div>" +
     "<div id='bulkBar'></div><div id='artList'></div>";
@@ -2165,7 +2165,7 @@ function renderArticles(c){
         "<div class='art-thumb'>" + ((a.cover || a.ogImage) ? "<img src='" + esc(a.cover || a.ogImage) + "' alt='' style='width:100%;height:100%;object-fit:cover;border-radius:8px'>" : "<div class='plate'>" + esc(plateText(a.category || "NP")) + "</div>") + "</div>" +
         "<div class='art-main'><div class='t'>" + esc(a.title) + "</div><div class='art-meta'>" + statusChip(a.status) + typeChip(a) +
         (due ? "<span class='chip due'>" + esc(t("due_chip")) + "</span>" : "") +
-        "<span>" + esc(a.category || "") + "</span><span>/reviews/" + esc(a.slug) + "/</span><span>" + esc(t("updated_w")) + " " + esc(a.updatedAt || "") + "</span><span>" + (a.productIds || []).length + " " + esc(t("picks_n")) + "</span></div></div>" +
+        "<span>" + esc(a.category || "") + "</span><span>" + (isArticleType(a) ? "/articles/" : "/reviews/") + esc(a.slug) + "/</span><span>" + esc(t("updated_w")) + " " + esc(a.updatedAt || "") + "</span><span>" + (a.productIds || []).length + " " + esc(t("picks_n")) + "</span></div></div>" +
         "<div class='art-actions'><button class='btn sm' data-tog='" + esc(a.id) + "'>" + esc(t(a.status === "published" ? "p2_hide" : "p2_publish")) + "</button>" +
         "<button class='btn sm' data-edit='" + esc(a.id) + "'>" + esc(t("edit")) + "</button>" +
         "<button class='btn sm' data-dup='" + esc(a.id) + "'>" + esc(t("dup_btn")) + "</button>" +
@@ -2215,8 +2215,8 @@ function newContentFlow(){
   const root = $("#modalRoot");
   root.innerHTML = "<div class='modal-bg'><div class='modal'><h3>" + esc(t("new_content_t")) + "</h3>" +
     "<div class='row' style='flex-direction:column;align-items:stretch'>" +
-    "<button class='btn primary' id='ncGuide' style='justify-content:flex-start;padding:14px'>📰 " + esc(t("chip_guide")) + " — " + esc(t("new_guide_c")) + "</button>" +
-    "<button class='btn' id='ncArticle' style='justify-content:flex-start;padding:14px'>📝 " + esc(t("chip_article")) + " — " + esc(t("new_article_c")) + "</button>" +
+    "<button class='btn primary' id='ncArticle' style='justify-content:flex-start;padding:14px'>📝 " + esc(t("chip_article")) + " — " + esc(t("new_article_c")) + "</button>" +
+    "<button class='btn' id='ncGuide' style='justify-content:flex-start;padding:14px'>📰 " + esc(t("chip_guide")) + " — " + esc(t("new_guide_c")) + "</button>" +
     "<button class='btn' id='ncCancel'>" + esc(t("cancel")) + "</button></div></div></div>";
   const close = () => { root.innerHTML = ""; };
   $("#ncCancel").onclick = close;
@@ -2313,7 +2313,7 @@ function exportGuide(a){
 
 /* ---------------- Guide Builder editor ---------------- */
 function mdToolbarHTML(){
-  const btns = [["undo", "↩ " + t("p2_md_undo")], ["redo", "↪ " + t("p2_md_redo")], ["b", "B"], ["i", "I"], ["h2", "H2"], ["h3", "H3"], ["p", "¶"], ["quote", "❝ " + t("p2_md_quote")], ["ul", "• List"], ["ol", "1. " + t("p2_md_ol")], ["code", "<> " + t("p2_md_code")], ["codeblock", "{ } " + t("p2_md_codeblock")], ["table", "Table"], ["hr", "―"], ["link", "Link"], ["img", "🖼 " + t("p2_md_img")], ["buy", "🛒 " + t("p2_aff_pick")], ["card", "Product card"]];
+  const btns = [["undo", "↩ " + t("p2_md_undo")], ["redo", "↪ " + t("p2_md_redo")], ["b", "B"], ["i", "I"], ["h2", "H2"], ["h3", "H3"], ["p", "¶"], ["quote", "❝ " + t("p2_md_quote")], ["ul", "• List"], ["ol", "1. " + t("p2_md_ol")], ["code", "<> " + t("p2_md_code")], ["codeblock", "{ } " + t("p2_md_codeblock")], ["table", "Table"], ["hr", "―"], ["link", "Link"], ["img", "🖼 " + t("p2_md_img")], ["card", "Product card"]];
   return "<div class='md-tb'>" + btns.map(x => "<button type='button' data-md='" + x[0] + "'>" + esc(x[1]) + "</button>").join("") + "</div>";
 }
 function taInsert(ta, text){
@@ -2323,30 +2323,11 @@ function taInsert(ta, text){
   ta.focus(); markDirty();
   ta.dispatchEvent(new Event("input", { bubbles: true }));
 }
-function openAffPicker(ta){
-  const root = $("#modalRoot");
-  if (!DATA.affiliates.length){
-    root.innerHTML = "<div class='modal-bg'><div class='modal'><h3>" + esc(t("p2_aff_pick_t")) + "</h3><p>" + esc(t("p2_aff_none")) + "</p><div class='row'><button class='btn' id='apClose'>" + esc(t("cancel")) + "</button></div></div></div>";
-    $("#apClose").onclick = () => { root.innerHTML = ""; };
-    return;
-  }
-  root.innerHTML = "<div class='modal-bg'><div class='modal' style='max-width:560px'><h3>" + esc(t("p2_aff_pick_t")) + "</h3>" +
-    "<div class='field'><label class='fl'>" + esc(t("p2_aff_pick_txt")) + "</label><input class='inp' id='apTxt'></div>" +
-    DATA.affiliates.slice().sort((x, y) => String(x.name || x.slug).localeCompare(String(y.name || y.slug))).map(a =>
-      "<div class='tag-row'><span class='tn'>" + esc(a.name || a.slug) + "</span><span class='chip'>" + esc(a.slug) + "</span><span>" + esc(a.merchant || a.network || "") + "</span><span class='sp' style='flex:1'></span>" +
-      "<button class='btn sm primary' data-apgo='" + esc(a.slug) + "'>" + esc(t("p2_aff_pick")) + "</button>" +
-      "<button class='btn sm' data-apcard='" + esc(a.slug) + "'>[[product:]]</button></div>").join("") +
-    "<div class='row'><button class='btn' id='apClose'>" + esc(t("cancel")) + "</button></div></div></div>";
-  const close = () => { root.innerHTML = ""; };
-  $("#apClose").onclick = close;
-  $(".modal-bg", root).onclick = e => { if (e.target.classList.contains("modal-bg")) close(); };
-  $$("[data-apgo]", root).forEach(b => b.addEventListener("click", () => {
-    const txt = $("#apTxt").value.trim();
-    taInsert(ta, txt ? "[[go:" + b.dataset.apgo + "|" + txt + "]]" : "[[go:" + b.dataset.apgo + "]]");
-    close();
-  }));
-  $$("[data-apcard]", root).forEach(b => b.addEventListener("click", () => { taInsert(ta, "[[product:" + b.dataset.apcard + "]]"); close(); }));
-}
+/* Audit fix #2: the old affiliate-token picker (which inserted
+   [[go:]] / [[product:]] tokens) is REMOVED. The product card is the
+   single insertion path — see openProductCardPicker / openCardBuilder.
+   The generator still renders any legacy token safely if one survives
+   in older content, so nothing can publish as raw token text. */
 /* Product-card picker for the Markdown toolbar's "Product card" tool:
    pick an existing product, quick-create one inline, or import one
    from a link — the <product-card> tag lands at the cursor either way,
@@ -2527,7 +2508,6 @@ function mdApply(ta, kind){
   if (kind === "undo"){ try { document.execCommand("undo"); } catch (e) {} ta.focus(); return; }
   else if (kind === "redo"){ try { document.execCommand("redo"); } catch (e) {} ta.focus(); return; }
   else if (kind === "img"){ pickMedia(url => { taInsert(ta, "![" + (sel || "") + "](" + url + ")"); }); return; }
-  else if (kind === "buy"){ openAffPicker(ta); return; }
   else if (kind === "p"){
     const ls = v.lastIndexOf("\n", s0 - 1) + 1;
     let le = v.indexOf("\n", s0); if (le < 0) le = v.length;
@@ -3433,6 +3413,16 @@ function importFromLinkFlow(onDone){
   };
   const lk = $("#imp-link"); if (lk) lk.focus();
 }
+/* The product list's price reads the SAME source the site renders
+   (audit fix #5): the first retailer carrying a real price. The old
+   product-level msrp/currentPrice fields were never read by the
+   generator and are no longer shown or collected anywhere. */
+function prodListPrice(p){
+  const r = (p.retailers || []).find(x => x.price != null && x.price !== "");
+  if (!r) return "—";
+  const v = Number(r.price);
+  return "$" + (Number.isInteger(v) ? String(v) : v.toFixed(2)) + (r.storeName ? " · " + r.storeName : "");
+}
 function renderProducts(c){
   const counts = { all: DATA.products.length };
   RS_STATUSES.forEach(rs => { counts[rs] = DATA.products.filter(x => (x.researchStatus || "researching") === rs).length; });
@@ -3442,7 +3432,7 @@ function renderProducts(c){
     "<div class='toolbar'><span class='grow'></span><button class='btn primary' id='btnQuickAdd'>" + esc(t("quick_add")) + "</button><button class='btn' id='btnImport'>" + esc(t("imp_btn")) + "</button><button class='btn' id='btnNew'>" + esc(t("new_product")) + "</button></div>" +
     (shown.length ? shown.map(p =>
       artRow(plateText(p.brand || p.name), p.name,
-        rsChip(p.researchStatus) + "<span>" + esc(p.brand) + " · " + esc(p.model) + (p.awardBadge ? " · " + esc(p.awardBadge) : "") + "</span><span>$" + esc(p.currentPrice) + " / $" + esc(p.msrp) + "</span><span class='score-badge'>" + esc(p.rating) + " / 5</span>",
+        rsChip(p.researchStatus) + "<span>" + esc(p.brand) + " · " + esc(p.model) + (p.awardBadge ? " · " + esc(p.awardBadge) : "") + "</span><span>" + esc(prodListPrice(p)) + "</span><span class='score-badge'>" + esc(p.rating) + " / 5</span>",
         editDelBtns(p.id), "")
     ).join("") : "<div class='empty'>" + esc(t("no_results")) + "</div>");
   $$(".tabs [data-rsf]", c).forEach(b => b.addEventListener("click", () => { prodFilter = b.dataset.rsf; render(); }));
@@ -3487,9 +3477,7 @@ function renderProductEditor(c){
     "<label class='fl'>" + esc(t("specs_l")) + "</label>" + sublistHTML("specs", "prod-specs", p.specs || [], t("add_spec")) +
     "</details>" +
     "<details class='advbox'><summary>" + esc(t("adv_p_prices")) + "</summary>" +
-    "<div class='grid3'><div class='field'><label class='fl'>" + esc(t("f_msrp")) + "</label><input class='inp' id='p-msrp' type='number' step='0.01' value='" + esc(p.msrp) + "'></div>" +
-    "<div class='field'><label class='fl'>" + esc(t("f_price")) + "</label><input class='inp' id='p-price' type='number' step='0.01' value='" + esc(p.currentPrice) + "'></div>" +
-    "<div class='field'><label class='fl'>" + esc(t("f_rating")) + "</label><input class='inp' id='p-rating' type='number' step='0.1' min='0' max='5' value='" + esc(p.rating) + "'></div></div>" +
+    "<div class='field'><label class='fl'>" + esc(t("f_rating")) + "</label><input class='inp' id='p-rating' type='number' step='0.1' min='0' max='5' style='max-width:220px' value='" + esc(p.rating) + "'></div>" +
     "<div class='field'><label class='fl'>" + esc(t("f_checked")) + "</label><input class='inp' id='p-checked' type='date' value='" + esc(p.priceCheckedAt || "") + "'><div class='hint'>" + esc(t("checked_hint")) + "</div></div>" +
     "<label class='fl'>" + esc(t("retailers_l")) + "</label>" + sublistHTML("retailers", "prod-retailers", p.retailers || [], t("add_retailer")) +
     "</details>" +
@@ -3525,7 +3513,7 @@ function renderProductEditor(c){
 function collectProduct(p){
   p.name = $("#p-name").value.trim(); p.brand = $("#p-brand").value.trim(); p.model = $("#p-model").value.trim();
   p.awardBadge = $("#p-badge").value; p.asin = $("#p-asin").value.trim();
-  p.msrp = num($("#p-msrp").value); p.currentPrice = num($("#p-price").value); p.rating = num($("#p-rating").value);
+  p.rating = num($("#p-rating").value);
   const pimg = $("#pimgUrl"); p.image = pimg ? pimg.value.trim() : (p.image || "");
   p.researchStatus = $("#p-rs").value;
   p.priceCheckedAt = $("#p-checked").value;
@@ -4003,9 +3991,10 @@ function renderComments(c){
 /* ---------------- Messages (contact inbox) ----------------
    Records live in DATA.messages[]: {id, name, email, subject, body,
    receivedAt, read, repliedAt, replyText, note}. The public contact
-   form posts to settings.contactFormEndpoint; the Phase 3 Worker will
-   append submissions here. Until then the owner can log emails that
-   reached him directly with the manual-entry button. Replies are
+   form posts to settings.contactFormEndpoint; the live Worker stores
+   submissions and the live inbox above reads them from it. The owner
+   can also log emails that reached him directly with the
+   manual-entry button. Replies are
    stored on the record and sent through the owner's mail app
    (mailto:) — server sending arrives with the custom domain. */
 let msgFilter = "all";
@@ -4557,6 +4546,7 @@ function renderSettings(c){
         "<div class='field'><label class='fl'>" + esc(t("f_site_desc")) + "</label><textarea class='inp' id='set-desc'>" + esc(S.description || "") + "</textarea></div>" +
         "<div class='field'><label class='fl'>" + esc(t("st_footer_text")) + "</label><textarea class='inp' id='set-footer'>" + esc(S.footerText || "") + "</textarea></div>" +
         "<div class='field'><label class='fl'>" + esc(t("st_footer_note")) + "</label><input class='inp' id='set-note' value='" + esc(S.footerNote || "") + "'></div>" +
+        "<div class='field'><label class='fl'>" + esc(t("st_disclosure")) + "</label><input class='inp' id='set-disclosure' value='" + esc(S.disclosureLine || "") + "'></div>" +
         imgFieldHTML("setog", t("st_og"), S.ogImage || "") +
         "<div class='grid2'><div class='field'><label class='fl'>" + esc(t("st_x")) + "</label><input class='inp' id='set-x' dir='ltr' value='" + esc(S.socials.x || "") + "'></div>" +
         "<div class='field'><label class='fl'>" + esc(t("st_yt")) + "</label><input class='inp' id='set-yt' dir='ltr' value='" + esc(S.socials.youtube || "") + "'></div></div>" +
@@ -4657,6 +4647,7 @@ function renderSettings(c){
     S.baseUrl = $("#set-base").value.trim(); S.contactEmail = $("#set-email").value.trim();
     S.description = $("#set-desc").value.trim(); S.footerText = $("#set-footer").value.trim();
     S.footerNote = $("#set-note").value.trim();
+    S.disclosureLine = $("#set-disclosure").value.trim();
     const og = $("#setogUrl"); S.ogImage = og ? og.value.trim() : (S.ogImage || "");
     S.socials = { x: $("#set-x").value.trim(), youtube: $("#set-yt").value.trim(), instagram: $("#set-ig").value.trim(), rss: $("#set-rss").value.trim() };
     S.searchVerification = { google: svExtract($("#set-svg").value), bing: svExtract($("#set-svb").value) };
@@ -4813,6 +4804,7 @@ const MEDIA_DIR = "media";
 let mediaCache = null;
 let mediaQ = "";
 let mediaLoadError = false;
+let mediaLoadErrorMsg = "";
 let uploadOriginal = false;
 let FEED_CACHE = {};
 function fmtSize(n){ if (n == null) return ""; if (n < 1024) return n + " B"; if (n < 1048576) return Math.round(n / 102.4) / 10 + " KB"; return Math.round(n / 104857.6) / 10 + " MB"; }
@@ -4952,9 +4944,9 @@ async function listMedia(){
   if (mediaCache) return mediaCache;
   try {
     const items = await gh("/repos/" + REPO + "/contents/" + MEDIA_DIR + "?ref=" + BRANCH);
-    mediaLoadError = false;
+    mediaLoadError = false; mediaLoadErrorMsg = "";
     mediaCache = (Array.isArray(items) ? items : []).filter(x => x.type === "file" && x.name !== ".gitkeep");
-  } catch (e) { mediaLoadError = true; return []; }
+  } catch (e) { mediaLoadError = true; mediaLoadErrorMsg = (e && e.message) ? e.message : String(e); return []; }
   return mediaCache;
 }
 function mediaUsedLabels(m){
@@ -5004,6 +4996,7 @@ async function pickMedia(cb){
   };
   const items = await listMedia();
   const g = $("#pmGrid"); if (!g) return;
+  if (mediaLoadError){ g.innerHTML = "<div class='empty'>" + esc(t("md_load_err")) + (mediaLoadErrorMsg ? "<br><span class='mono' dir='ltr'>" + esc(mediaLoadErrorMsg) + "</span>" : "") + "<div style='margin-top:10px'><button class='btn sm' id='pmRetry'>" + esc(t("md_retry")) + "</button></div></div>"; const rb = $("#pmRetry"); if (rb) rb.onclick = () => { mediaCache = null; pickMedia(cb); }; return; }
   if (!items.length){ g.innerHTML = "<div class='empty'>" + esc(t("md_none")) + "</div>"; return; }
   g.innerHTML = "<div class='media-grid'>" + items.map(m => "<div class='media-item'><img src='" + esc(m.download_url || "") + "' alt=''><div class='mi-b'><div class='mi-n'>" + esc(m.name) + "</div><div class='mi-size'>" + esc(fmtSize(m.size)) + "</div><button class='btn sm primary' data-pick='" + esc("/" + m.path) + "' style='margin-top:7px'>" + esc(t("md_pick")) + "</button></div></div>").join("") + "</div>";
   $$("[data-pick]", g).forEach(b => b.onclick = () => { close(); cb(b.dataset.pick); });
@@ -5024,7 +5017,8 @@ async function renderMedia(c){
   const items = await listMedia();
   if (section !== "media") return;
   const grid = $("#mdGrid"); if (!grid) return;
-  if (mediaLoadError || !items.length){ grid.innerHTML = "<div class='empty'>" + esc(t("md_empty")) + "</div>"; return; }
+  if (mediaLoadError){ grid.innerHTML = "<div class='empty'>" + esc(t("md_load_err")) + (mediaLoadErrorMsg ? "<br><span class='mono' dir='ltr'>" + esc(mediaLoadErrorMsg) + "</span>" : "") + "<div style='margin-top:10px'><button class='btn sm' id='mdRetry'>" + esc(t("md_retry")) + "</button></div></div>"; const rb = $("#mdRetry"); if (rb) rb.addEventListener("click", () => { mediaCache = null; renderMedia(c); }); return; }
+  if (!items.length){ grid.innerHTML = "<div class='empty'>" + esc(t("md_empty")) + "</div>"; return; }
   const draw = () => {
     const q = mediaQ.trim().toLowerCase();
     const shown = items.filter(m => !q || m.name.toLowerCase().includes(q));
@@ -5079,7 +5073,7 @@ async function renderMedia(c){
 const SEED_TASKS = [
   { id: "fix-1", title: "Verify prices on the headphones guide", note: "Re-check retailer prices and priceCheckedAt before publishing.", status: "todo" },
   { id: "fix-2", title: "Add the first affiliate registry entries", note: "Registry starts empty on purpose; /go/ pages exist only for active entries with a destination URL.", status: "todo" },
-  { id: "fix-3", title: "Connect the Phase 3 Worker", note: "Live comment intake + newsletter collection move off data.json then.", status: "todo" }
+  { id: "fix-3", title: "Live Worker connected", note: "Comment intake, contact messages and newsletter collection run through the live Worker; data.json keeps the approved and stored records.", status: "done" }
 ];
 function seedTasks(){ return JSON.parse(JSON.stringify(SEED_TASKS)); }
 function taskStatus(st){
@@ -5532,7 +5526,7 @@ async function renderSystems(c){
     kv("Subscribers", (DATA.subscribers || []).length + " (in data.json)") + kv("Tasks", (DATA.tasks || []).length + " (in data.json)") +
     kv("Media", MEDIA_DIR + "/ (GitHub Contents API)") + "</div></div>" +
     "<div class='card'><h3>🛰️ " + esc(t("sys_feeds_t")) + "</h3><div id='sysLive'><div class='skel'></div></div></div>" +
-    "<div class='stored-note'>" + esc(t("p2_stored_nl_worker")) + "</div>" +
+    "<div class='stored-note'>" + esc(workerConfigured("newsletterEndpoint") ? t("p2_worker_live_nl") : t("p2_stored_nl_worker")) + "</div>" +
     "<div class='card'><h3>⚙️ " + esc(t("p2_sys_runs")) + "</h3><div id='sysRuns'><div class='skel'></div></div></div>" +
     "<div class='card'><h3>☁️ " + esc(t("p2_sys_cf")) + "</h3><p style='color:var(--ink2);font-size:14px;line-height:1.7;margin-bottom:10px'>" + esc(t("p2_sys_cf_b")) + "</p>" +
     "<a class='btn sm' href='https://dash.cloudflare.com/' target='_blank' rel='noopener'>" + esc(t("p2_sys_cf_btn")) + "</a></div>" +
@@ -5588,7 +5582,7 @@ async function renderSystems(c){
       "<div class='kvline'><b>" + esc(t("p2_sys_service")) + "</b><span>" + esc(t("p2_sys_usage")) + " · " + esc(t("p2_sys_limit")) + "</span></div>" +
       row("GitHub media/ files", mediaN, "repo < 1 GB (reference)") +
       row("data.json records", String(DATA.articles.length + DATA.products.length + DATA.deals.length + (DATA.comments || []).length + (DATA.subscribers || []).length), "—") +
-      row("Subscribers (data.json)", String((DATA.subscribers || []).length), "Phase 3 Worker") +
+      row("Subscribers (data.json)", String((DATA.subscribers || []).length), workerConfigured("newsletterEndpoint") ? "Live Worker" : "data.json only") +
       row("Cloudflare Pages builds", "—", "500 builds/month, free plan (reference)");
   })();
 }
