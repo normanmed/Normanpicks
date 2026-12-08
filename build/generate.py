@@ -6,7 +6,7 @@ static site whose presentation is aligned to the REAL Wirecutter's design
 language (observed live at phone width, 2026-12-08): white ground,
 near-black ink, bold sans headlines, serif body text, borderless ruled
 rows, rounded corners, plain-text pick badges, and one accent — deal
-green #0E7A4F — where Wirecutter uses crimson. All content stays honest:
+crimson #B02A21, Wirecutter's accent. All content stays honest:
 no fake prices, authors, lab claims or photos; price/buy areas render
 only when real retailer data exists.
 
@@ -24,7 +24,8 @@ import re
 import shutil
 import sys
 import urllib.parse
-from datetime import date, datetime
+from datetime import date, datetime, timezone
+from email.utils import format_datetime
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PREVIEW = os.environ.get("PREVIEW") == "1"
@@ -140,6 +141,8 @@ _ICON_PATHS = {
     "facebook": '<path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>',
     "twitter": '<path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z"/>',
     "mail": '<rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
+    "sun": '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+    "moon": '<path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a7 7 0 0 0 11 11Z"/>',
     "printer": '<path d="M6 9V3h12v6"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/>',
 }
 
@@ -166,13 +169,19 @@ def initials(name):
     return str(name)[:2].upper()
 
 
-def plate(kind, label, sub="", icon_name=None, ratio="ratio-16x10", cls=""):
+def plate(kind, label, sub="", icon_name=None, ratio="ratio-16x10", cls="", icon_bound=None):
     """Designed image slot in Wirecutter's image areas — rounded, no
-    external photos, no fake product imagery."""
+    external photos, no fake product imagery. icon_bound (px) is applied
+    as an INLINE STYLE on .plate-ic so the bound cannot be lost to
+    stylesheet cascade changes (structural fix for the featured icon)."""
     if kind == "brand":
         inner = f'<span class="plate-brand">{esc(label)}<span>.</span></span>'
     elif icon_name:
-        inner = f'<span class="plate-ic">{icon(icon_name, "ic")}</span>'
+        style = ""
+        if icon_bound:
+            b = int(icon_bound)
+            style = f' style="width:{b}px;height:{b}px;max-width:{b}px;max-height:{b}px"'
+        inner = f'<span class="plate-ic"{style}>{icon(icon_name, "ic")}</span>'
     else:
         inner = f'<span class="plate-brand">{esc(label)}<span>.</span></span>'
     chip = f'<span class="plate-chip">{esc(sub)}</span>' if sub else ""
@@ -289,6 +298,10 @@ def _scripts():
     Without JS the finder form simply submits to /categories/."""
     js = """<script>
 (function(){
+var tt=document.getElementById('themeToggle');
+if(tt){tt.addEventListener('click',function(){var cur=document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',cur);try{localStorage.setItem('np-theme',cur);}catch(e){}});}
+var mpb=document.getElementById('mobilePickBar'),mpc=document.getElementById('mobilePickClose');
+if(mpb&&mpc){mpc.addEventListener('click',function(){mpb.style.display='none';});}
 var b=document.getElementById('menuBtn'),m=document.getElementById('mobileMenu');
 if(b&&m){b.addEventListener('click',function(){var o=m.classList.toggle('open');b.setAttribute('aria-expanded',o?'true':'false');});}
 var form=document.getElementById('finderForm'),inp=document.getElementById('finderInput'),box=document.getElementById('finderResults');
@@ -351,7 +364,7 @@ def build_search_index(shown_articles):
     return idx
 
 
-def page(title, desc, path, body, draft=False, noindex=False):
+def page(title, desc, path, body, draft=False, noindex=False, head_extra="", og_image=""):
     canonical = BASE + path
     robots = '<meta name="robots" content="noindex">' if (noindex or PREVIEW) else ""
     today = date.today()
@@ -361,6 +374,9 @@ def page(title, desc, path, body, draft=False, noindex=False):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<script>(function(){{try{{var t=localStorage.getItem('np-theme');if(!t){{t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}}document.documentElement.setAttribute('data-theme',t);}}catch(e){{document.documentElement.setAttribute('data-theme','light');}}}})();</script>
+<link rel="alternate" type="application/rss+xml" title="NormanPicks Guides" href="/feed.xml">
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(desc)}">
 <link rel="canonical" href="{esc(canonical)}">
@@ -369,6 +385,8 @@ def page(title, desc, path, body, draft=False, noindex=False):
 <meta property="og:type" content="website">
 <meta property="og:url" content="{esc(canonical)}">
 <meta property="og:site_name" content="{esc(S['siteName'])}">
+{('<meta property="og:image" content="' + esc(og_image) + '">') if og_image else ""}
+{head_extra}
 {robots}
 <link rel="stylesheet" href="/style.css">
 </head>
@@ -378,7 +396,7 @@ def page(title, desc, path, body, draft=False, noindex=False):
 <div class="masthead"><div class="wrap">
 <div class="mast-left"><button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false">{icon("menu")}</button></div>
 <a class="wordmark" href="/">Norman<span>Picks</span></a>
-<div class="mast-right"><a class="btn small" href="/deals/">Deals</a></div>
+<div class="mast-right"><button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">{icon("sun", "ic ic-sun")}{icon("moon", "ic ic-moon")}</button><a class="btn small" href="/deals/">Deals</a></div>
 </div></div>
 <div class="mobile-menu" id="mobileMenu"><div class="wrap">{mnav}</div></div>
 </header>
@@ -488,6 +506,10 @@ def product_card(pid):
             f'<p class="pick-price"><a href="{esc(r["url"])}" rel="sponsored nofollow noopener" '
             f'target="_blank">{money0(r["price"])} from {esc(r["storeName"])} &rarr;</a></p>'
             for r in live_retailers)
+        r0 = live_retailers[0]
+        prices += (f'<p><a class="btn accent buy-btn" href="{esc(r0["url"])}" '
+                   f'rel="sponsored nofollow noopener" target="_blank">'
+                   f'Check price at {esc(r0["storeName"])} — {money0(r0["price"])}</a></p>')
     return f"""<article class="pick" id="pick-{esc(p['id'])}">
 <div class="pick-plate">{plate("brand", initials(p['brand']), f"Model {p['model']}", ratio="ratio-16x9")}</div>
 {badge_html(p.get('awardBadge', 'Pick'))}
@@ -508,7 +530,7 @@ def guide_card(a):
     """A borderless, ruled guide row (Wirecutter's list style)."""
     cat = CATEGORIES.get(a["categorySlug"])
     ic = cat.get("iconName", "book-open") if cat else "book-open"
-    draft_tag = ' <span class="draft-tag">Draft</span>' if a["status"] == "draft" else ""
+    draft_tag = state_tag(a)
     return f"""<article class="guide-row">
 <a class="gr-plate" href="/reviews/{esc(a['slug'])}/">{plate("icon", "", a['category'], icon_name=ic, ratio="ratio-4x3")}</a>
 <div class="gr-body">
@@ -528,7 +550,7 @@ def article_for_product(pid, shown_articles):
 
 
 def deal_card(d, shown_articles):
-    draft_tag = ' <span class="draft-tag">Draft</span>' if d["status"] == "draft" else ""
+    draft_tag = state_tag(d)
     badge = "Staff Pick" if d.get("staffPick") else d["category"]
     low = ' <span class="low-tag">Historical low</span>' if d.get("isHistoricalLow") else ""
     pid = "prod-" + d["id"].replace("deal-", "", 1)
@@ -564,19 +586,56 @@ def deal_card(d, shown_articles):
 
 
 def visible(item):
+    # published shows in both builds; researching / in-review / draft /
+    # scheduled show ONLY in the preview build.
     return item["status"] == "published" or PREVIEW
+
+
+STATE_LABELS = {"researching": "Researching", "in-review": "In Review",
+                "draft": "Draft", "scheduled": "Scheduled"}
+
+
+def state_tag(item):
+    """State tag for any non-published item shown in preview (extends the
+    old draft-only tag). Scheduled items show their publishAt date."""
+    st = item.get("status")
+    if not st or st == "published":
+        return ""
+    label = STATE_LABELS.get(st, st.replace("-", " ").title())
+    if st == "scheduled" and item.get("publishAt"):
+        label = f"Scheduled — {fmt_date(item['publishAt'])}"
+    return f' <span class="draft-tag state-tag">{esc(label)}</span>'
+
+
+def last_updated(a):
+    dates = [u.get("date", "") for u in a.get("updates", []) if u.get("date")]
+    return max(dates) if dates else a.get("updatedAt", "")
+
+
+def score_strip(p):
+    """C1: compact research-score strip — up to 3 mini labelled bars."""
+    scores = p.get("researchScores", [])[:3]
+    if not scores:
+        return ""
+    rows = ""
+    for sc in scores:
+        pct = max(0.0, min(100.0, float(sc["score"]) / float(sc["maxScore"]) * 100))
+        rows += (f'<span class="mini-score"><span class="ms-label">{esc(sc["category"])}</span>'
+                 f'<span class="mini-track"><span class="mini-fill" style="display:block;width:{pct:.0f}%"></span></span>'
+                 f'<span class="ms-val">{sc["score"]:g} / {sc["maxScore"]:g}</span></span>')
+    return f'<span class="glance-scores">{rows}</span>' 
 
 
 # ---------------------------------------------------------------- pages
 def cat_state_text(c):
     published_n = sum(1 for a in DATA["articles"]
                       if a["categorySlug"] == c["slug"] and a["status"] == "published")
-    draft_n = sum(1 for a in DATA["articles"]
-                  if a["categorySlug"] == c["slug"] and a["status"] == "draft")
+    wip_n = sum(1 for a in DATA["articles"]
+                if a["categorySlug"] == c["slug"] and a["status"] != "published")
     if published_n:
         return f"{published_n} published {'guide' if published_n == 1 else 'guides'}"
-    if PREVIEW and draft_n:
-        return f"In research — {draft_n} draft {'guide' if draft_n == 1 else 'guides'} (preview)"
+    if PREVIEW and wip_n:
+        return f"In research — {wip_n} unpublished {'guide' if wip_n == 1 else 'guides'} (preview)"
     return "In research"
 
 
@@ -590,9 +649,9 @@ def build_home(published, shown_articles):
     if feat:
         fcat = CATEGORIES.get(feat["categorySlug"])
         fic = fcat.get("iconName", "book-open") if fcat else "book-open"
-        draft_tag = ' <span class="draft-tag">Draft</span>' if feat["status"] == "draft" else ""
+        draft_tag = state_tag(feat)
         featured = f"""<section class="featured"><div class="wrap"><div class="featured-grid">
-<a href="/reviews/{esc(feat['slug'])}/">{plate("icon", "", "Lead Guide", icon_name=fic, ratio="ratio-4x3")}</a>
+<a href="/reviews/{esc(feat['slug'])}/">{plate("icon", "", "Lead Guide", icon_name=fic, ratio="ratio-4x3", icon_bound=64)}</a>
 <div class="featured-copy">
 <div class="meta-row"><span class="eyebrow"><b>{esc(feat['category'])}</b><span class="dot">&bull;</span>{feat['readTimeMinutes']} min read</span>{draft_tag}</div>
 <h2><a href="/reviews/{esc(feat['slug'])}/">{esc(feat['title'])}</a></h2>
@@ -602,7 +661,7 @@ def build_home(published, shown_articles):
 </div></div></div></section>"""
     else:
         featured = f"""<section class="featured"><div class="wrap"><div class="featured-grid">
-{plate("icon", "", "Featured Guide", icon_name="shield-check", ratio="ratio-4x3", cls="plate-empty")}
+{plate("icon", "", "Featured Guide", icon_name="shield-check", ratio="ratio-4x3", cls="plate-empty", icon_bound=64)}
 <div class="featured-copy">
 <div class="meta-row"><span class="eyebrow"><b>Featured Guide</b><span class="dot">&bull;</span>In Research</span></div>
 <h2>Nothing featured yet.</h2>
@@ -678,7 +737,11 @@ def build_home(published, shown_articles):
 <div><span class="eyebrow">Brands we cover</span><div class="brand-plates">{brand_plates}</div></div>
 </div></section>
 """
-    write("index.html", page(f"{S['siteName']} — {S['tagline']}", S["description"], "/", body))
+    ws_ld = json.dumps({"@context": "https://schema.org", "@type": "WebSite",
+                        "name": S["siteName"], "url": BASE + "/",
+                        "description": S["description"]}, ensure_ascii=False)
+    write("index.html", page(f"{S['siteName']} — {S['tagline']}", S["description"], "/", body,
+                             head_extra=f'<script type="application/ld+json">{ws_ld}</script>'))
 
 
 def light_head(crumbs, title, desc):
@@ -731,10 +794,16 @@ def build_categories_index():
 <div class="wrap">
 <div class="cat-index" style="margin:14px 0 46px">{rows}</div>
 </div>"""
+    il_ld = json.dumps({"@context": "https://schema.org", "@type": "ItemList",
+                        "itemListElement": [
+                            {"@type": "ListItem", "position": i + 1, "name": c["name"],
+                             "url": BASE + f"/categories/{c['slug']}/"}
+                            for i, c in enumerate(DATA["categories"])]}, ensure_ascii=False)
     write("categories/index.html",
           page(f"Categories | {S['siteName']}",
                "All NormanPicks buying-guide categories, with the honest state of each.",
-               "/categories/", body))
+               "/categories/", body,
+               head_extra=f'<script type="application/ld+json">{il_ld}</script>'))
 
 
 def generated_comparison(a):
@@ -753,10 +822,20 @@ def generated_comparison(a):
             if s["category"] not in cats:
                 cats.append(s["category"])
     for cat in cats[:5]:
-        cells = ""
+        vals = []
         for p in prods:
             s = next((x for x in p.get("researchScores", []) if x["category"] == cat), None)
-            cells += f'<td class="c">{("<strong>" + format(s["score"], "g") + " / " + format(s["maxScore"], "g") + "</strong>") if s else "&mdash;"}</td>'
+            vals.append((float(s["score"]) / float(s["maxScore"])) if s else None)
+        best = max([v for v in vals if v is not None], default=None)
+        cells = ""
+        for p, v in zip(prods, vals):
+            s = next((x for x in p.get("researchScores", []) if x["category"] == cat), None)
+            if not s:
+                cells += '<td class="c">&mdash;</td>'
+            elif v == best:
+                cells += f'<td class="c"><strong>{format(s["score"], "g")} / {format(s["maxScore"], "g")}</strong></td>'
+            else:
+                cells += f'<td class="c">{format(s["score"], "g")} / {format(s["maxScore"], "g")}</td>'
         rows.append(f"<tr><th>Research: {esc(cat)}</th>{cells}</tr>")
     rows.append('<tr><th>Our verdict</th>' + "".join(
         f'<td>{esc(p["verdict"])}</td>' for p in prods) + "</tr>")
@@ -768,29 +847,28 @@ def generated_comparison(a):
             f'<tbody>{"".join(rows)}</tbody></table></div>')
 
 
+def parse_sections(content):
+    """Split markdown into ordered (heading, body) sections on ## lines.
+    The preamble (before the first ##) gets heading ""."""
+    sections = []
+    heading, buf = "", []
+    for ln in content.split("\n"):
+        if ln.startswith("## "):
+            sections.append((heading, "\n".join(buf).strip()))
+            heading, buf = ln[3:].strip(), []
+        else:
+            buf.append(ln)
+    sections.append((heading, "\n".join(buf).strip()))
+    return sections
+
+
 def build_article(a):
     toc_map = {t["title"]: t["id"] for t in a.get("tableOfContents", [])}
-    toc_items = "".join(
-        f'<li><a href="#{esc(t["id"])}">{esc(t["title"])}</a></li>' for t in a.get("tableOfContents", []))
-    toc = (f'<details class="toc-bar"><summary>Sections in this article {icon("chevron-down")}</summary>'
-           f'<ul>{toc_items}</ul></details>') if toc_items else ""
-
-    # split FAQ section out of the markdown for accordion rendering
-    content = a["content"]
-    faq_html = ""
-    m = re.search(r"\n## (Frequently Asked Questions)\s*\n", content)
-    if m:
-        faq_md = content[m.end():]
-        content = content[:m.start()]
-        faq_id = toc_map.get("Frequently Asked Questions", "frequently-asked-questions")
-        faq_html = f'<h2 id="{esc(faq_id)}">Frequently Asked Questions</h2>' + render_faq(faq_md)
-    content_html = md(content, toc_map=toc_map, product_renderer=product_card)
-    content_html += generated_comparison(a)
-    content_html += faq_html
-
+    updated = last_updated(a)
     cat = CATEGORIES.get(a["categorySlug"])
     cic = cat.get("iconName", "book-open") if cat else "book-open"
-    # picks at a glance: borderless ruled rows, plain-text badges
+
+    # --- picks at a glance (verdict block), with C1 score strips
     vb_rows = ""
     for pid in a.get("productIds", []):
         p = PRODUCTS.get(pid)
@@ -798,9 +876,147 @@ def build_article(a):
             continue
         vb_rows += (f'<div class="glance-row">{badge_html(p.get("awardBadge", "Pick"))}'
                     f'<a class="glance-name" href="#pick-{esc(pid)}">{esc(p["name"])}</a>'
-                    f'<a class="glance-link" href="#pick-{esc(pid)}">See the pick &rarr;</a></div>')
-    verdict_box = (f'<div class="glance"><h2>Our picks at a glance</h2>{vb_rows}</div>'
+                    f'<a class="glance-link" href="#pick-{esc(pid)}">See the pick &rarr;</a>'
+                    f'{score_strip(p)}</div>')
+    top_pick = PRODUCTS.get(a["productIds"][0]) if a.get("productIds") else None
+    verdict_line = ""
+    if top_pick:
+        verdict_line = (f'<p class="glance-verdict"><strong>Our verdict:</strong> '
+                        f'{esc(top_pick["verdict"])}</p>')
+    verdict_box = (f'<div class="glance"><h2 id="our-picks-at-a-glance">Our picks at a glance</h2>'
+                   f'{vb_rows}{verdict_line}'
+                   f'<p class="glance-method">How these picks were researched: '
+                   f'<a href="/how-we-review/">How We Review</a></p></div>'
                    ) if vb_rows else ""
+
+    def faq_block_html(faq_md, faq_heading):
+        fid = toc_map.get(faq_heading, "frequently-asked-questions")
+        return f'<h2 id="{esc(fid)}">Frequently Asked Questions</h2>' + render_faq(faq_md)
+
+    def section_md(heading, body):
+        text = (f"## {heading}\n\n{body}" if heading else body)
+        return md(text, toc_map=toc_map, product_renderer=product_card)
+
+    blocks = a.get("blocks") or []
+    toc_entries = []  # (id, title) in rendered order
+    if blocks:
+        sections = parse_sections(a["content"])
+        used = set()  # indexes into sections
+        def find_section(pred):
+            for i, (h, b) in enumerate(sections):
+                if i not in used and pred(h, b):
+                    return i
+            return None
+        parts = []
+        published_deal_pids = set()
+        for d in DATA["deals"]:
+            if d.get("status") == "published":
+                published_deal_pids.add("prod-" + d["id"].replace("deal-", "", 1))
+        for blk in blocks:
+            bt = blk.get("type")
+            if bt == "verdict":
+                if verdict_box:
+                    parts.append(verdict_box)
+                    toc_entries.append(("our-picks-at-a-glance", "Our picks at a glance"))
+            elif bt == "prose":
+                h = blk.get("heading", "")
+                i = find_section(lambda hh, bb, h=h: hh == h)
+                if i is not None:
+                    used.add(i)
+                    parts.append(section_md(sections[i][0], sections[i][1]))
+                    if h:
+                        toc_entries.append((toc_map.get(h, slugify(h)), h))
+            elif bt == "pick":
+                pid = blk.get("productId", "")
+                tag = f'<product-card id="{pid}"></product-card>'
+                i = find_section(lambda hh, bb, tag=tag: tag in bb)
+                if i is not None:
+                    used.add(i)
+                    parts.append(section_md(sections[i][0], sections[i][1]))
+                    h = sections[i][0]
+                    if h:
+                        toc_entries.append((toc_map.get(h, slugify(h)), h))
+                    if pid in published_deal_pids:
+                        parts.append('<p class="deal-chip"><a href="/deals/">'
+                                     'Price drop on this pick — see the deal</a></p>')
+            elif bt == "comparison":
+                i = find_section(lambda hh, bb: "comparison" in hh.lower())
+                gen = generated_comparison(a)
+                if i is not None and not a.get("comparisonAuto"):
+                    used.add(i)
+                    parts.append(section_md(sections[i][0], sections[i][1]))
+                elif gen:
+                    parts.append(gen)
+                toc_entries.append((toc_map.get("Comparison", "comparison")
+                                    if i is None else toc_map.get(sections[i][0], slugify(sections[i][0])),
+                                    "Comparison"))
+                if i is not None and a.get("comparisonAuto") and gen:
+                    used.add(i)
+            elif bt == "faq":
+                i = find_section(lambda hh, bb: hh == "Frequently Asked Questions")
+                if i is not None:
+                    used.add(i)
+                    parts.append(faq_block_html(sections[i][1], sections[i][0]))
+                    toc_entries.append((toc_map.get("Frequently Asked Questions",
+                                                    "frequently-asked-questions"),
+                                        "Frequently Asked Questions"))
+            elif bt == "look-forward":
+                text = (blk.get("text") or "").strip()
+                i = find_section(lambda hh, bb: hh == "What to look forward to")
+                if i is not None:
+                    used.add(i)
+                if text:
+                    parts.append('<h2 id="what-to-look-forward-to">What to look forward to</h2>'
+                                 + md(text, toc_map=toc_map, product_renderer=product_card))
+                    toc_entries.append(("what-to-look-forward-to", "What to look forward to"))
+                elif i is not None:
+                    parts.append('<h2 id="what-to-look-forward-to">What to look forward to</h2>'
+                                 + md(sections[i][1], toc_map=toc_map,
+                                      product_renderer=product_card))
+                    toc_entries.append(("what-to-look-forward-to", "What to look forward to"))
+            elif bt == "updates":
+                if a.get("updates"):
+                    items = "".join(
+                        f'<li><strong>{fmt_date(u.get("date", ""))}</strong> — {esc(u.get("note", ""))}</li>'
+                        for u in a["updates"])
+                    parts.append(f'<h2 id="update-history">Update history</h2>'
+                                 f'<ul class="update-list">{items}</ul>')
+                    toc_entries.append(("update-history", "Update history"))
+        # safety: sections not covered by any block, in original order
+        for i, (h, b) in enumerate(sections):
+            if i in used or (not h and not b):
+                continue
+            if h == "Frequently Asked Questions":
+                parts.append(faq_block_html(b, h))
+                toc_entries.append((toc_map.get(h, "frequently-asked-questions"), h))
+            else:
+                parts.append(section_md(h, b))
+                if h:
+                    toc_entries.append((toc_map.get(h, slugify(h)), h))
+        content_html = "\n".join(parts)
+    else:
+        # legacy rendering (no blocks in data)
+        content = a["content"]
+        faq_html = ""
+        m = re.search(r"\n## (Frequently Asked Questions)\s*\n", content)
+        if m:
+            faq_md = content[m.end():]
+            content = content[:m.start()]
+            faq_id = toc_map.get("Frequently Asked Questions", "frequently-asked-questions")
+            faq_html = f'<h2 id="{esc(faq_id)}">Frequently Asked Questions</h2>' + render_faq(faq_md)
+        content_html = (verdict_box + md(content, toc_map=toc_map, product_renderer=product_card)
+                        + generated_comparison(a) + faq_html)
+        toc_entries = [(t["id"], t["title"]) for t in a.get("tableOfContents", [])]
+
+    if blocks:
+        body_content = content_html
+    else:
+        body_content = content_html
+    toc_items = "".join(
+        f'<li><a href="#{esc(tid)}">{esc(ttl)}</a></li>' for tid, ttl in toc_entries)
+    toc = (f'<details class="toc-bar"><summary>Sections in this article {icon("chevron-down")}</summary>'
+           f'<ul>{toc_items}</ul></details>') if toc_items else ""
+
     # sidebar quick picks
     qp = ""
     for pid in a.get("productIds", []):
@@ -815,9 +1031,8 @@ def build_article(a):
 <div class="side-widget"><h3>{icon("shield-check")} Quick Picks</h3>{qp}</div>
 <div class="side-widget fill"><h3>{icon("coffee")} Support the Research</h3>
 <p>NormanPicks is reader-supported. Support buys products for hands-on testing — and it never influences a recommendation. Ever.</p>
-<a class="btn green" href="{esc(kofi_url)}" rel="noopener">Support on Ko-fi</a></div>
+<a class="btn accent" href="{esc(kofi_url)}" rel="noopener">Support on Ko-fi</a></div>
 </aside>"""
-    # share row: real share URLs only
     canon = BASE + f"/reviews/{a['slug']}/"
     q_url = urllib.parse.quote(canon, safe="")
     q_title = urllib.parse.quote(a["title"], safe="")
@@ -830,12 +1045,39 @@ def build_article(a):
     crumbs = (f'<a href="/">Guides</a><span class="sep">/</span>'
               f'<a href="/categories/{esc(a["categorySlug"])}/">{esc(a["category"])}</a>'
               f'<span class="sep">/</span>{esc(a["subcategory"])}')
+    # mobile pick bar (article pages only)
+    mobile_bar = ""
+    if top_pick:
+        mobile_bar = (f'<div class="mobile-pick-bar" id="mobilePickBar">'
+                      f'<span class="mpb-label">Our pick: <b>{esc(top_pick["name"])}</b></span>'
+                      f'<a href="#pick-{esc(top_pick["id"])}">View pick</a>'
+                      f'<button id="mobilePickClose" aria-label="Dismiss pick bar">{icon("x")}</button></div>')
+    # related guides: same category first, else latest shown
+    shown = [x for x in DATA["articles"] if visible(x) and x["id"] != a["id"]]
+    rel = [x for x in shown if x["categorySlug"] == a["categorySlug"]] or shown
+    related = ""
+    if rel:
+        rows = "".join(guide_card(x) for x in rel[:3])
+        related = (f'<section class="related"><div class="section-head"><h2>More guides</h2>'
+                   f'<a class="view-all" href="/categories/{esc(a["categorySlug"])}/">'
+                   f'More in {esc(a["category"])} &rarr;</a></div>'
+                   f'<div class="guide-list">{rows}</div></section>')
+    # JSON-LD Article — no aggregateRating, no fake metrics, no datePublished
+    art_ld = json.dumps({"@context": "https://schema.org", "@type": "Article",
+                         "headline": a["title"], "description": a.get("seoDescription", a["excerpt"]),
+                         "dateModified": updated,
+                         "author": {"@type": "Organization", "name": a["author"]},
+                         "mainEntityOfPage": canon}, ensure_ascii=False)
+    og_image = a.get("ogImage") or ""
+    if og_image and not og_image.startswith("http"):
+        og_image = BASE + og_image
+    glance_html = "" if blocks else ""
     body = f"""<header class="article-head">
 <p class="crumbs">{crumbs}</p>
 <h1>{esc(a['title'])}</h1>
 <p class="dek">{esc(a['subtitle'])}</p>
 <div class="meta-bar">
-<div class="who"><span class="avatar-plate">{esc(initials(a['author']))}</span><div><b>By {esc(a['author'])}</b><span>Updated {fmt_date(a['updatedAt'])} &middot; {a['readTimeMinutes']} min read</span></div></div>
+<div class="who"><span class="avatar-plate">{esc(initials(a['author']))}</span><div><b>By {esc(a['author'])}</b><span>Last updated {fmt_date(updated)} &middot; {a['readTimeMinutes']} min read</span></div></div>
 {share}
 </div>
 </header>
@@ -844,16 +1086,20 @@ def build_article(a):
 <main class="article-main">
 <p class="article-disclosure">{esc(S['affiliateDisclosure'])} <a href="/affiliate-disclosure/">Full disclosure</a></p>
 {toc}
-{verdict_box}
+{"" if blocks else ""}
 <div class="article-body">
-{content_html}
+{body_content}
 </div>
 </main>
 {sidebar}
-</div>"""
+</div>
+{related}
+{mobile_bar}"""
     write(f"reviews/{a['slug']}/index.html",
           page(a["seoTitle"], a["seoDescription"], f"/reviews/{a['slug']}/", body,
-               draft=(a["status"] == "draft")))
+               draft=(a["status"] != "published"),
+               head_extra=f'<script type="application/ld+json">{art_ld}</script>',
+               og_image=og_image))
 
 
 def build_deals(shown_deals, shown_articles):
@@ -865,11 +1111,11 @@ def build_deals(shown_deals, shown_articles):
                  '<strong>No verified deals right now.</strong>'
                  '<p>We only list a deal once its price has been checked. This page fills '
                  'when a real price drop is verified — and empties when it ends.</p></div>')
-    has_draft = any(d["status"] == "draft" for d in shown_deals)
+    has_draft = any(d["status"] != "published" for d in shown_deals)
     crumbs = '<a href="/">Home</a><span class="sep">/</span>Deals'
     body = f"""{light_head(crumbs, "Deals & Price Drops",
                "Price drops on products from our guides, checked against the retailer's own listing before they appear here. Prices change fast; the retailer's price always wins.")}
-<div class="wrap"><section class="block">{cards}</section></div>"""
+<div class="wrap"><p class="deals-disclosure">When you buy through links on this page, NormanPicks may earn a commission at no extra cost to you — it never changes a price or a pick. <a href="/affiliate-disclosure/">Full disclosure</a></p><section class="block">{cards}</section></div>"""
     write("deals/index.html",
           page(f"Deals | {S['siteName']}",
                "Checked price drops on products from NormanPicks guides.",
@@ -901,7 +1147,7 @@ def build_supporters():
     content_html = md(p["body"])
     kofi = ""
     if S.get("kofiUrl"):
-        kofi = f'<p><a class="btn green" href="{esc(S["kofiUrl"])}" rel="noopener" target="_blank">Support on Ko-fi</a></p>'
+        kofi = f'<p><a class="btn accent" href="{esc(S["kofiUrl"])}" rel="noopener" target="_blank">Support on Ko-fi</a></p>'
     if DATA["supporters"]:
         wall_items = "".join(f"<li>{esc(x['name'])}</li>" for x in DATA["supporters"])
         wall = f'<div class="wall"><h3>Supporter wall</h3><ul>{wall_items}</ul></div>'
@@ -958,13 +1204,40 @@ def build_sitemap(published_articles):
     urls += [f"/{slug}/" for slug in
              ["how-we-review", "editorial-policy", "affiliate-disclosure", "about",
               "privacy-policy", "terms", "contact"]]
-    urls += [f"/reviews/{a['slug']}/" for a in published_articles]
     items = "".join(f"  <url><loc>{BASE}{u}</loc></url>\n" for u in urls)
+    for a in published_articles:
+        lm = f"<lastmod>{esc(a['updatedAt'])}</lastmod>" if a.get("updatedAt") else ""
+        items += f"  <url><loc>{BASE}/reviews/{a['slug']}/</loc>{lm}</url>\n"
     write("sitemap.xml",
           '<?xml version="1.0" encoding="UTF-8"?>\n'
           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
           + items + "</urlset>\n")
     write("robots.txt", f"User-agent: *\nAllow: /\n\nSitemap: {BASE}/sitemap.xml\n")
+
+
+def build_feed(published_articles):
+    items = ""
+    for a in published_articles:
+        link = f"{BASE}/reviews/{a['slug']}/"
+        try:
+            dt = datetime.strptime(str(a["updatedAt"])[:10], "%Y-%m-%d").replace(tzinfo=timezone.utc)
+            pub = format_datetime(dt)
+        except Exception:
+            pub = ""
+        items += ("  <item>\n"
+                  f"   <title>{esc(a['title'])}</title>\n"
+                  f"   <link>{esc(link)}</link>\n"
+                  f"   <guid isPermaLink=\"true\">{esc(link)}</guid>\n"
+                  + (f"   <pubDate>{pub}</pubDate>\n" if pub else "")
+                  + f"   <description>{esc(a['excerpt'])}</description>\n"
+                  "  </item>\n")
+    write("feed.xml",
+          '<?xml version="1.0" encoding="UTF-8"?>\n'
+          '<rss version="2.0"><channel>\n'
+          f" <title>{esc(S['siteName'])} Guides</title>\n"
+          f" <link>{BASE}/</link>\n"
+          f" <description>{esc(S['description'])}</description>\n"
+          + items + "</channel></rss>\n")
 
 
 def build_404():
@@ -1015,6 +1288,7 @@ def main():
         build_policy(slug)
     build_go(DATA["affiliates"])
     build_sitemap(published)
+    build_feed(published)
     build_404()
     mode = "PREVIEW (drafts rendered with banner)" if PREVIEW else "default (published only)"
     print(f"Built {os.path.relpath(OUT, ROOT)}/ — {mode}: "

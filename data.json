@@ -388,7 +388,8 @@
         }
       ],
       "asin": "B09XS7JWHH",
-      "verdict": "On the published specifications, manufacturer data and the balance of verified owner feedback, the Sony WH-1000XM5 remains our top recommendation for noise isolation and everyday listening comfort."
+      "verdict": "On the published specifications, manufacturer data and the balance of verified owner feedback, the Sony WH-1000XM5 remains our top recommendation for noise isolation and everyday listening comfort.",
+      "researchStatus": "guide-in-progress"
     },
     {
       "id": "prod-bose-qc-ultra",
@@ -480,7 +481,8 @@
         }
       ],
       "asin": "B0CCZ26B38",
-      "verdict": "If you want maximum travel portability or the most intense noise cancellation on the market, the Bose QuietComfort Ultra is worth every penny of its premium price."
+      "verdict": "If you want maximum travel portability or the most intense noise cancellation on the market, the Bose QuietComfort Ultra is worth every penny of its premium price.",
+      "researchStatus": "guide-in-progress"
     },
     {
       "id": "prod-breville-barista-touch",
@@ -569,7 +571,8 @@
         }
       ],
       "asin": "B0C39K95R7",
-      "verdict": "On its published specifications, assisted-tamping design and the balance of verified owner feedback, the Barista Touch Impress is our top recommendation for home espresso."
+      "verdict": "On its published specifications, assisted-tamping design and the balance of verified owner feedback, the Barista Touch Impress is our top recommendation for home espresso.",
+      "researchStatus": "guide-in-progress"
     },
     {
       "id": "prod-kitchenaid-artisan-5qt",
@@ -651,7 +654,8 @@
         }
       ],
       "asin": "B00005UP2P",
-      "verdict": "On its all-metal construction, published specifications and an unmatched long-term owner record, the KitchenAid Artisan 5-Quart remains an essential lifetime kitchen investment."
+      "verdict": "On its all-metal construction, published specifications and an unmatched long-term owner record, the KitchenAid Artisan 5-Quart remains an essential lifetime kitchen investment.",
+      "researchStatus": "researching"
     },
     {
       "id": "prod-herman-miller-aeron",
@@ -724,7 +728,8 @@
           "isAffiliate": true
         }
       ],
-      "verdict": "If you suffer from back fatigue or work long hours at a workstation, the Aeron chair remains the benchmark investment in lifelong physical health."
+      "verdict": "If you suffer from back fatigue or work long hours at a workstation, the Aeron chair remains the benchmark investment in lifelong physical health.",
+      "researchStatus": "guide-in-progress"
     }
   ],
   "articles": [
@@ -787,7 +792,45 @@
         "prod-sony-wh1000xm5",
         "prod-bose-qc-ultra"
       ],
-      "content": "## Why You Should Trust Us\n\nNormanPicks is a research-based publication, and we would rather tell you that plainly than pretend otherwise. We do not operate a testing laboratory, and we do not claim hands-on measurements we have not taken.\n\nEvery guide on this site is built the same way: we study the official specifications and manuals, the measurements manufacturers themselves publish, independent published reviews, and large samples of verified owner feedback, and we cross-check them against each other. When sources disagree, we say so. When a product earns a pick here, it earned it on the published record — not on a marketing claim, and never on a commission.\n\nAffiliate commissions do not influence our picks, our scores, or the order products appear in. You can read the full method on our How We Review page.\n\n---\n\n## Our Pick: Sony WH-1000XM5\n\n<product-card id=\"prod-sony-wh1000xm5\"></product-card>\n\nThe **Sony WH-1000XM5** is our top recommendation for most listeners. Sony's published noise-canceling performance is among the strongest in its class, and verified owner feedback consistently ranks it at the top for the low-frequency rumble where jet engines and air-conditioning hum live.\n\n### Sound Quality & Daily Usability\n\nEquipped with 30mm carbon-fiber composite drivers, the XM5 delivers a tighter, more cohesive bass response than its XM4 predecessor. Highs are articulate without approaching sibilance, and vocals cut through acoustic arrangements with clarity. Through Sony's companion app, users can customize a 5-band EQ that saves directly to the onboard DSP chip.\n\n### Comfort & Battery Performance\n\nWeighing just 250 grams (8.8 ounces), the XM5 uses soft-fit synthetic leather across the headband and memory-foam ear cups, and owners consistently praise it for long-session comfort. Battery life is rated at **30 hours** with ANC continuously enabled, and owner reports generally match that figure.\n\n---\n\n## Upgrade Pick: Bose QuietComfort Ultra\n\n<product-card id=\"prod-bose-qc-ultra\"></product-card>\n\nIf your primary objective is muting human speech chatter, or you demand a traditional folding hinge for compact packing, the **Bose QuietComfort Ultra** is the one to buy.\n\n### Speech Attenuation\n\nWhile Sony excels at low-frequency rumbles, Bose's Aware and Quiet modes use advanced digital signal processing to suppress variable mid-frequency sounds — such as crying infants or loud co-workers. Published comparisons and owner feedback consistently put it at the top of the class for this kind of noise.\n\n### Immersive Audio Spatial Tech\n\nBose's \"Immersive Audio\" uses onboard motion sensors to anchor the soundstage regardless of head movement. While spatial audio can sound artificial on classical recordings, it adds an engaging movie-theater feel when streaming film content during long flights.\n\n---\n\n## How We Researched\n\nFor this guide we compared the leading active noise-canceling headphones using the following sources and criteria:\n\n- **Official specifications:** driver size, weight, battery ratings, Bluetooth codecs and charging, taken from manufacturer spec sheets and manuals.\n- **Published measurements:** independent published measurements of noise reduction and frequency response, cross-checked across multiple publications.\n- **Verified owner feedback:** large samples of verified-purchase reviews, read for recurring strengths and recurring faults — not cherry-picked quotes.\n- **Prices:** street prices at major US retailers at the time of writing, shown per product above.\n\nWe did not run laboratory measurements for this guide, and no score on this page comes from a lab. Our research scores reflect the published record described above.\n\n---\n\n## Headphone Comparison Matrix\n\n| Specification / Feature | Sony WH-1000XM5 | Bose QuietComfort Ultra | Sennheiser Momentum 4 |\n| :--- | :--- | :--- | :--- |\n| **Research Score (ANC)** | 9.8 / 10 | 9.9 / 10 | 8.4 / 10 |\n| **Battery Life (Rated)** | 30 hours | 24 hours | 60 hours |\n| **Weight** | 250 g | 254 g | 293 g |\n| **Bluetooth Codecs** | LDAC, AAC, SBC | Snapdragon Sound, AAC, SBC | aptX Adaptive, AAC, SBC |\n| **Folding Hinge** | Swivel only | Folds compact | Swivel only |\n| **MSRP** | $399.99 | $429.00 | $379.95 |\n\n---\n\n## Frequently Asked Questions\n\n### Are noise-canceling headphones safe for long flights?\n\nYes. Active noise-canceling headphones do not emit harmful radiation or high sound pressure levels. In fact, reducing ambient noise on long flights prevents auditory fatigue and lets you listen at lower, safer volume levels.\n\n### Does ANC work without playing music?\n\nAbsolutely. You can switch on the Sony WH-1000XM5 or Bose QuietComfort Ultra without Bluetooth audio playing, simply to create a quiet zone for reading, sleeping, or working in noisy environments.\n\n### What is the difference between active and passive noise isolation?\n\nPassive isolation relies on physical materials (like thick ear cushions) to block sound. Active noise cancellation uses internal and external microphones to capture external sound and generate an inverse anti-phase wave that neutralizes it before it reaches your ear.\n"
+      "content": "## Why You Should Trust Us\n\nNormanPicks is a research-based publication, and we would rather tell you that plainly than pretend otherwise. We do not operate a testing laboratory, and we do not claim hands-on measurements we have not taken.\n\nEvery guide on this site is built the same way: we study the official specifications and manuals, the measurements manufacturers themselves publish, independent published reviews, and large samples of verified owner feedback, and we cross-check them against each other. When sources disagree, we say so. When a product earns a pick here, it earned it on the published record — not on a marketing claim, and never on a commission.\n\nAffiliate commissions do not influence our picks, our scores, or the order products appear in. You can read the full method on our How We Review page.\n\n---\n\n## Our Pick: Sony WH-1000XM5\n\n<product-card id=\"prod-sony-wh1000xm5\"></product-card>\n\nThe **Sony WH-1000XM5** is our top recommendation for most listeners. Sony's published noise-canceling performance is among the strongest in its class, and verified owner feedback consistently ranks it at the top for the low-frequency rumble where jet engines and air-conditioning hum live.\n\n### Sound Quality & Daily Usability\n\nEquipped with 30mm carbon-fiber composite drivers, the XM5 delivers a tighter, more cohesive bass response than its XM4 predecessor. Highs are articulate without approaching sibilance, and vocals cut through acoustic arrangements with clarity. Through Sony's companion app, users can customize a 5-band EQ that saves directly to the onboard DSP chip.\n\n### Comfort & Battery Performance\n\nWeighing just 250 grams (8.8 ounces), the XM5 uses soft-fit synthetic leather across the headband and memory-foam ear cups, and owners consistently praise it for long-session comfort. Battery life is rated at **30 hours** with ANC continuously enabled, and owner reports generally match that figure.\n\n---\n\n## Upgrade Pick: Bose QuietComfort Ultra\n\n<product-card id=\"prod-bose-qc-ultra\"></product-card>\n\nIf your primary objective is muting human speech chatter, or you demand a traditional folding hinge for compact packing, the **Bose QuietComfort Ultra** is the one to buy.\n\n### Speech Attenuation\n\nWhile Sony excels at low-frequency rumbles, Bose's Aware and Quiet modes use advanced digital signal processing to suppress variable mid-frequency sounds — such as crying infants or loud co-workers. Published comparisons and owner feedback consistently put it at the top of the class for this kind of noise.\n\n### Immersive Audio Spatial Tech\n\nBose's \"Immersive Audio\" uses onboard motion sensors to anchor the soundstage regardless of head movement. While spatial audio can sound artificial on classical recordings, it adds an engaging movie-theater feel when streaming film content during long flights.\n\n---\n\n## How We Researched\n\nFor this guide we compared the leading active noise-canceling headphones using the following sources and criteria:\n\n- **Official specifications:** driver size, weight, battery ratings, Bluetooth codecs and charging, taken from manufacturer spec sheets and manuals.\n- **Published measurements:** independent published measurements of noise reduction and frequency response, cross-checked across multiple publications.\n- **Verified owner feedback:** large samples of verified-purchase reviews, read for recurring strengths and recurring faults — not cherry-picked quotes.\n- **Prices:** street prices at major US retailers at the time of writing, shown per product above.\n\nWe did not run laboratory measurements for this guide, and no score on this page comes from a lab. Our research scores reflect the published record described above.\n\n---\n\n## Headphone Comparison Matrix\n\n| Specification / Feature | Sony WH-1000XM5 | Bose QuietComfort Ultra | Sennheiser Momentum 4 |\n| :--- | :--- | :--- | :--- |\n| **Research Score (ANC)** | 9.8 / 10 | 9.9 / 10 | 8.4 / 10 |\n| **Battery Life (Rated)** | 30 hours | 24 hours | 60 hours |\n| **Weight** | 250 g | 254 g | 293 g |\n| **Bluetooth Codecs** | LDAC, AAC, SBC | Snapdragon Sound, AAC, SBC | aptX Adaptive, AAC, SBC |\n| **Folding Hinge** | Swivel only | Folds compact | Swivel only |\n| **MSRP** | $399.99 | $429.00 | $379.95 |\n\n---\n\n## Frequently Asked Questions\n\n### Are noise-canceling headphones safe for long flights?\n\nYes. Active noise-canceling headphones do not emit harmful radiation or high sound pressure levels. In fact, reducing ambient noise on long flights prevents auditory fatigue and lets you listen at lower, safer volume levels.\n\n### Does ANC work without playing music?\n\nAbsolutely. You can switch on the Sony WH-1000XM5 or Bose QuietComfort Ultra without Bluetooth audio playing, simply to create a quiet zone for reading, sleeping, or working in noisy environments.\n\n### What is the difference between active and passive noise isolation?\n\nPassive isolation relies on physical materials (like thick ear cushions) to block sound. Active noise cancellation uses internal and external microphones to capture external sound and generate an inverse anti-phase wave that neutralizes it before it reaches your ear.\n",
+      "publishAt": "",
+      "ogImage": "",
+      "updates": [],
+      "comparisonAuto": false,
+      "blocks": [
+        {
+          "type": "verdict"
+        },
+        {
+          "type": "prose",
+          "heading": "Why You Should Trust Us"
+        },
+        {
+          "type": "pick",
+          "productId": "prod-sony-wh1000xm5"
+        },
+        {
+          "type": "pick",
+          "productId": "prod-bose-qc-ultra"
+        },
+        {
+          "type": "comparison"
+        },
+        {
+          "type": "prose",
+          "heading": "How We Researched"
+        },
+        {
+          "type": "faq"
+        },
+        {
+          "type": "look-forward",
+          "text": ""
+        },
+        {
+          "type": "updates"
+        }
+      ]
     },
     {
       "id": "art-best-espresso-machines",
@@ -836,7 +879,38 @@
       "productIds": [
         "prod-breville-barista-touch"
       ],
-      "content": "## Why You Should Trust Us\n\nNormanPicks is a research-based publication. We do not operate a test kitchen laboratory, and we do not claim measurements we have not taken.\n\nFor this guide we studied the official specifications, heating and pressure data published by manufacturers, independent published reviews, and large samples of verified owner feedback — including the reliability patterns that only show up after months of daily use. Our picks are the machines that hold up best across all of those sources. Affiliate commissions never influence a pick, and our full method is on the How We Review page.\n\n---\n\n## Our Pick: Breville Barista Touch Impress\n\n<product-card id=\"prod-breville-barista-touch\"></product-card>\n\nThe **Breville Barista Touch Impress** solves the hardest parts of making cafe-quality espresso at home: achieving exact grind dosing, applying uniform tamp pressure, and steaming milk to microfoam texture.\n\n### Precision Temperature Control & ThermoJet\n\nBreville's ThermoJet heating system is rated to reach optimum extraction temperature (around 200°F) in about **3 seconds**, and owner feedback consistently praises its temperature consistency across consecutive shots — a point where many home machines drift.\n\n### Assisted Tamping & Auto MilQ\n\nThe built-in Impress puck-tamping lever delivers a calibrated 22-lb tamp followed by a 7-degree barista twist, and a sensor checks puck height and alerts you if the dose needs adjusting. The Auto MilQ steam wand senses temperature and adjusts aeration for alternative milks like oat and almond as well as dairy.\n\n---\n\n## How We Researched\n\nWe compared the leading home espresso machines on the following criteria:\n\n- **Published specifications:** heating system, pump pressure, boiler/thermoblock design, water capacity and footprint, from manufacturer documentation.\n- **Grinder data:** burr type, grind settings and dose control, where a grinder is built in.\n- **Verified owner feedback:** large samples of verified-purchase reviews, read for recurring strengths and recurring faults — descaling burden, grinder reliability and steam wand performance come up again and again.\n- **Running costs and maintenance:** filters, backflushing and part availability, from manufacturer documentation and owner reports.\n\nWe did not pull test shots or run refractometer measurements for this guide. Our research scores reflect the published record described above.\n\n---\n\n## Frequently Asked Questions\n\n### Is a built-in grinder worth it?\n\nFor most home users, yes. Fresh-ground coffee matters more than almost any other variable in espresso, and a built-in grinder removes the cost and counter space of a separate one. Purists with a high-end standalone grinder can skip it.\n\n### How much should a beginner budget?\n\nMachines with real 9-bar extraction, temperature control and a usable steam wand start in the mid hundreds of dollars. Below that, most machines compromise on exactly the parts that make espresso taste like espresso.\n"
+      "content": "## Why You Should Trust Us\n\nNormanPicks is a research-based publication. We do not operate a test kitchen laboratory, and we do not claim measurements we have not taken.\n\nFor this guide we studied the official specifications, heating and pressure data published by manufacturers, independent published reviews, and large samples of verified owner feedback — including the reliability patterns that only show up after months of daily use. Our picks are the machines that hold up best across all of those sources. Affiliate commissions never influence a pick, and our full method is on the How We Review page.\n\n---\n\n## Our Pick: Breville Barista Touch Impress\n\n<product-card id=\"prod-breville-barista-touch\"></product-card>\n\nThe **Breville Barista Touch Impress** solves the hardest parts of making cafe-quality espresso at home: achieving exact grind dosing, applying uniform tamp pressure, and steaming milk to microfoam texture.\n\n### Precision Temperature Control & ThermoJet\n\nBreville's ThermoJet heating system is rated to reach optimum extraction temperature (around 200°F) in about **3 seconds**, and owner feedback consistently praises its temperature consistency across consecutive shots — a point where many home machines drift.\n\n### Assisted Tamping & Auto MilQ\n\nThe built-in Impress puck-tamping lever delivers a calibrated 22-lb tamp followed by a 7-degree barista twist, and a sensor checks puck height and alerts you if the dose needs adjusting. The Auto MilQ steam wand senses temperature and adjusts aeration for alternative milks like oat and almond as well as dairy.\n\n---\n\n## How We Researched\n\nWe compared the leading home espresso machines on the following criteria:\n\n- **Published specifications:** heating system, pump pressure, boiler/thermoblock design, water capacity and footprint, from manufacturer documentation.\n- **Grinder data:** burr type, grind settings and dose control, where a grinder is built in.\n- **Verified owner feedback:** large samples of verified-purchase reviews, read for recurring strengths and recurring faults — descaling burden, grinder reliability and steam wand performance come up again and again.\n- **Running costs and maintenance:** filters, backflushing and part availability, from manufacturer documentation and owner reports.\n\nWe did not pull test shots or run refractometer measurements for this guide. Our research scores reflect the published record described above.\n\n---\n\n## Frequently Asked Questions\n\n### Is a built-in grinder worth it?\n\nFor most home users, yes. Fresh-ground coffee matters more than almost any other variable in espresso, and a built-in grinder removes the cost and counter space of a separate one. Purists with a high-end standalone grinder can skip it.\n\n### How much should a beginner budget?\n\nMachines with real 9-bar extraction, temperature control and a usable steam wand start in the mid hundreds of dollars. Below that, most machines compromise on exactly the parts that make espresso taste like espresso.\n",
+      "publishAt": "",
+      "ogImage": "",
+      "updates": [],
+      "comparisonAuto": false,
+      "blocks": [
+        {
+          "type": "verdict"
+        },
+        {
+          "type": "prose",
+          "heading": "Why You Should Trust Us"
+        },
+        {
+          "type": "pick",
+          "productId": "prod-breville-barista-touch"
+        },
+        {
+          "type": "prose",
+          "heading": "How We Researched"
+        },
+        {
+          "type": "faq"
+        },
+        {
+          "type": "look-forward",
+          "text": ""
+        },
+        {
+          "type": "updates"
+        }
+      ]
     },
     {
       "id": "art-best-ergonomic-office-chairs",
@@ -880,7 +954,35 @@
       "productIds": [
         "prod-herman-miller-aeron"
       ],
-      "content": "## Why You Should Trust Us\n\nNormanPicks is a research-based publication. We do not run seating trials with pressure-mapping equipment, and we do not claim diagnostics we have not performed.\n\nFor this guide we compared ergonomic chairs on manufacturer-published specifications and adjustability data, warranty terms, independent published reviews, and large samples of verified owner feedback — including long-term reports from people who sit in these chairs eight or more hours a day. Affiliate commissions never influence a pick, and our full method is on the How We Review page.\n\n---\n\n## Our Pick: Herman Miller Aeron\n\n<product-card id=\"prod-herman-miller-aeron\"></product-card>\n\nThe **Herman Miller Aeron** continues to set the standard for physical health during long desk sessions, and its published record — specifications, warranty and decades of owner feedback — is stronger than any rival we compared.\n\n### Pressure Relief & Pellicle 8Z Mesh\n\nTraditional foam cushion chairs trap body heat and compress over time. The Aeron's elastomeric Pellicle 8Z mesh uses eight distinct tension zones across the seat and backrest, suspending body weight evenly and letting air circulate — the design point owners mention most after long work days.\n\n### PostureFit SL Sacral Support\n\nUnlike basic lumbar pads that press against lower-back muscles, the PostureFit SL system stabilizes the base of the spine (the sacrum) and supports the lumbar region, encouraging a natural S-curve alignment without forcing an unnatural arch.\n\n---\n\n## How We Researched\n\nWe compared the leading ergonomic office chairs on the following criteria:\n\n- **Published specifications:** materials, size options, weight capacity and adjustability range, from manufacturer documentation.\n- **Warranty terms:** length and coverage — a 12-year, multi-shift warranty is a factual signal about expected durability.\n- **Verified owner feedback:** large samples of verified-purchase reviews, read for recurring strengths and recurring faults, with weight given to owners reporting multi-year use.\n- **Fit guidance:** manufacturer size charts, because the right chair in the wrong size is the wrong chair.\n\nWe did not run pressure-mat or thermal diagnostics for this guide. Our research scores reflect the published record described above.\n"
+      "content": "## Why You Should Trust Us\n\nNormanPicks is a research-based publication. We do not run seating trials with pressure-mapping equipment, and we do not claim diagnostics we have not performed.\n\nFor this guide we compared ergonomic chairs on manufacturer-published specifications and adjustability data, warranty terms, independent published reviews, and large samples of verified owner feedback — including long-term reports from people who sit in these chairs eight or more hours a day. Affiliate commissions never influence a pick, and our full method is on the How We Review page.\n\n---\n\n## Our Pick: Herman Miller Aeron\n\n<product-card id=\"prod-herman-miller-aeron\"></product-card>\n\nThe **Herman Miller Aeron** continues to set the standard for physical health during long desk sessions, and its published record — specifications, warranty and decades of owner feedback — is stronger than any rival we compared.\n\n### Pressure Relief & Pellicle 8Z Mesh\n\nTraditional foam cushion chairs trap body heat and compress over time. The Aeron's elastomeric Pellicle 8Z mesh uses eight distinct tension zones across the seat and backrest, suspending body weight evenly and letting air circulate — the design point owners mention most after long work days.\n\n### PostureFit SL Sacral Support\n\nUnlike basic lumbar pads that press against lower-back muscles, the PostureFit SL system stabilizes the base of the spine (the sacrum) and supports the lumbar region, encouraging a natural S-curve alignment without forcing an unnatural arch.\n\n---\n\n## How We Researched\n\nWe compared the leading ergonomic office chairs on the following criteria:\n\n- **Published specifications:** materials, size options, weight capacity and adjustability range, from manufacturer documentation.\n- **Warranty terms:** length and coverage — a 12-year, multi-shift warranty is a factual signal about expected durability.\n- **Verified owner feedback:** large samples of verified-purchase reviews, read for recurring strengths and recurring faults, with weight given to owners reporting multi-year use.\n- **Fit guidance:** manufacturer size charts, because the right chair in the wrong size is the wrong chair.\n\nWe did not run pressure-mat or thermal diagnostics for this guide. Our research scores reflect the published record described above.\n",
+      "publishAt": "",
+      "ogImage": "",
+      "updates": [],
+      "comparisonAuto": false,
+      "blocks": [
+        {
+          "type": "verdict"
+        },
+        {
+          "type": "prose",
+          "heading": "Why You Should Trust Us"
+        },
+        {
+          "type": "pick",
+          "productId": "prod-herman-miller-aeron"
+        },
+        {
+          "type": "prose",
+          "heading": "How We Researched"
+        },
+        {
+          "type": "look-forward",
+          "text": ""
+        },
+        {
+          "type": "updates"
+        }
+      ]
     }
   ],
   "deals": [
@@ -979,5 +1081,7 @@
       "seoDescription": "Contact NormanPicks: a contact form is coming soon.",
       "body": "## Get in touch\n\nA contact form is coming soon. Until it launches, this page is the honest state of things: we are a small research publication, and we would rather tell you the form is not ready than put up one that goes nowhere.\n\nCorrections to a guide are always welcome and are acted on — see our Editorial Policy for how corrections work.\n"
     }
-  }
+  },
+  "subscribers": [],
+  "tasks": []
 }

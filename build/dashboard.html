@@ -406,6 +406,41 @@ details.pick summary .hint{font-weight:400}
 .seal-n{font-family:Newsreader,Georgia,serif}
 @media(max-width:760px){ .grid3{grid-template-columns:1fr} }
 
+/* ---------- guide builder / media / feeds additions ---------- */
+.chip.due{background:var(--badbg);color:var(--bad);border-color:#E5B4B0}
+.chip.rs{background:#E8EEF7;color:#274B73;border-color:#C3D2E8}
+[data-theme="dark"] .chip.rs{background:#1B2A3D;color:#9DB9DC;border-color:#33507A}
+.blk{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);padding:16px 18px;margin-bottom:12px}
+.blk-head{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.blk-head .bt{font-weight:800;font-size:14px;background:var(--indigo);color:#fff;border-radius:999px;padding:3px 12px}
+.blk-head .sp{flex:1}
+.blk-head .btn{flex:none}
+.md-tb{display:flex;gap:4px;flex-wrap:wrap;border:1px solid var(--line);border-bottom:0;border-radius:10px 10px 0 0;background:var(--paper2);padding:6px}
+.md-tb button{background:#fff;border:1px solid var(--line);border-radius:7px;min-width:32px;height:30px;padding:0 8px;font-size:13px;font-weight:700}
+.md-tb button:hover{border-color:var(--indigo);color:var(--indigo)}
+[data-theme="dark"] .md-tb button{background:#1E221E;color:var(--ink)}
+.md-tb + textarea.inp{border-radius:0 0 10px 10px}
+.blk textarea.md{font-family:"IBM Plex Mono",monospace;font-size:13.5px;line-height:1.65;direction:ltr;text-align:left}
+.gb-wc{font-size:12px;color:var(--ink2);font-weight:600}
+.upd-row{display:flex;gap:8px;margin-bottom:8px;align-items:center}
+.upd-row .inp{flex:1;width:auto}
+.pv-verdict{background:var(--card);border:1.5px solid var(--gold);border-radius:12px;padding:16px;margin:0 0 18px}
+.pv-verdict h3{margin-bottom:10px}
+.pv-pickrow{display:flex;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line2);flex-wrap:wrap}
+.pv-pickrow .pn{font-weight:700;flex:1;min-width:160px}
+.pv-prod{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:12px 0;background:var(--card)}
+.pv-prod .ph{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+.pv-prod ul{margin:4px 0 8px;padding-inline-start:20px}
+.pv-prod .cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:760px){.pv-prod .cols{grid-template-columns:1fr}}
+.pv-txt table{border-collapse:collapse;width:100%;font-size:14px;margin:0 0 14px}
+.pv-txt th,.pv-txt td{border:1px solid var(--line);padding:6px 9px;text-align:start}
+.pv-txt ul,.pv-txt ol{margin:0 0 13px;padding-inline-start:22px}
+.pv-lf{background:var(--warnbg);border:1px solid #E8D194;border-radius:12px;padding:14px 16px;margin:16px 0}
+.pv-upd{border-inline-start:3px solid var(--indigo);padding:4px 12px;margin:0 0 10px}
+.feed-nc{border:1.5px dashed var(--line);border-radius:var(--r);padding:26px;text-align:center;color:var(--ink2)}
+.nl-note{background:var(--warnbg);border:1px solid #E8D194;border-radius:var(--r);padding:13px 16px;font-size:14px;margin-bottom:16px;line-height:1.65}
+
 </style>
 </head>
 <body>
@@ -444,6 +479,9 @@ details.pick summary .hint{font-weight:400}
       <button data-sec="articles"><span class="ic">📰</span><span data-i18n="sec_articles">الأدلة والمقالات</span></button>
       <button data-sec="deals"><span class="ic">🏷️</span><span data-i18n="sec_deals">العروض</span></button>
       <button data-sec="comments"><span class="ic">💬</span><span data-i18n="sec_comments">التعليقات</span></button>
+      <button data-sec="news"><span class="ic">🗞️</span><span data-i18n="sec_news">آخر الأخبار</span></button>
+      <button data-sec="trends"><span class="ic">📈</span><span data-i18n="sec_trends">الترند</span></button>
+      <button data-sec="newsletter"><span class="ic">📬</span><span data-i18n="sec_newsletter">النشرة البريدية</span></button>
       <div class="nav-group" data-i18n="nav_g_catalog">الكتالوج</div>
       <button data-sec="products"><span class="ic">📦</span><span data-i18n="sec_products">المنتجات</span></button>
       <button data-sec="categories"><span class="ic">🗂️</span><span data-i18n="sec_categories">الأقسام</span></button>
@@ -452,7 +490,11 @@ details.pick summary .hint{font-weight:400}
       <button data-sec="affiliates"><span class="ic">🛒</span><span data-i18n="sec_affiliates">الأفيلييت وCPA</span></button>
       <button data-sec="supporters"><span class="ic">❤️</span><span data-i18n="sec_supporters">الداعمون</span></button>
       <div class="nav-group" data-i18n="nav_g_site">إدارة الموقع</div>
+      <button data-sec="media"><span class="ic">🖼️</span><span data-i18n="sec_media">الوسائط</span></button>
       <button data-sec="pages"><span class="ic">📄</span><span data-i18n="sec_pages">الصفحات</span></button>
+      <button data-sec="stats"><span class="ic">📊</span><span data-i18n="sec_stats">الإحصائيات</span></button>
+      <button data-sec="systems"><span class="ic">🛰️</span><span data-i18n="sec_systems">الأنظمة</span></button>
+      <button data-sec="tasks"><span class="ic">✅</span><span data-i18n="sec_tasks">المهام والملاحظات</span></button>
       <button data-sec="settings"><span class="ic">⚙️</span><span data-i18n="sec_settings">الإعدادات</span></button>
       <button data-sec="backup"><span class="ic">💾</span><span data-i18n="sec_backup">النسخ الاحتياطي</span></button>
       <button data-sec="activity"><span class="ic">📋</span><span data-i18n="sec_activity">سجل النشاط</span></button>
@@ -496,7 +538,7 @@ const LS_LOG = "np_admin_log";
 const LS_SNAP = "np_admin_snapshot";
 const LS_SEC = "np_admin_sec";
 
-const SECS = ["overview","articles","ed_article","products","ed_product","deals","ed_deal","categories","ed_category","brands","ed_brand","affiliates","ed_affiliate","supporters","ed_supporter","comments","pages","ed_page","settings","backup","activity"];
+const SECS = ["overview","articles","ed_article","products","ed_product","deals","ed_deal","categories","ed_category","brands","ed_brand","affiliates","ed_affiliate","supporters","ed_supporter","comments","pages","ed_page","settings","backup","activity","media","tasks","newsletter","systems","stats","trends","news"];
 const NAV_OF = { ed_article:"articles", ed_product:"products", ed_deal:"deals", ed_category:"categories", ed_brand:"brands", ed_affiliate:"affiliates", ed_supporter:"supporters", ed_page:"pages" };
 
 let LANG = localStorage.getItem("np_admin_lang") || "ar";
@@ -656,7 +698,60 @@ ar:{
   bk_confirm_snap:"تبديل data.json باللقطة ديال ", bk_exported:"تنزّلات النسخة الاحتياطية.", bk_no_snap:"لا لقطة مخزّنة في هاد المتصفح.",
   act_intro:"هاد السجل كيبقى في هاد المتصفح فقط (التخزين المحلي). كيسجل إجراءات اللوحة على هاد الجهاز — ما كيتنشر حتى في شي بلاصة.",
   act_clear:"مسح السجل", act_empty:"لا نشاط مسجل بعد على هاد الجهاز.", no_results:"لا نتائج مطابقة.",
-  guide_w:"دليل", entry_w:"رابط", chars_w:"حرف"
+  guide_w:"دليل", entry_w:"رابط", chars_w:"حرف",
+  researching:"قيد البحث", "in-review":"قيد المراجعة",
+  "banner_researching":"الحالة: قيد البحث — هاد الدليل ما زال في مرحلة جمع المعلومات والمقارنة، ما كاينش في الموقع العام.",
+  "banner_in-review":"الحالة: قيد المراجعة — البحث سالى والدليل كيتراجع قبل ما يولي مسودة قابلة للنشر.",
+  sec_media:"الوسائط", sec_tasks:"المهام والملاحظات", sec_newsletter:"النشرة البريدية", sec_systems:"الأنظمة",
+  sec_stats:"الإحصائيات", sec_trends:"الترند", sec_news:"آخر الأخبار",
+  sub_media:"صور الموقع في مستودع GitHub (مجلد media/) — الرفع كيضغط الصور تلقائياً، والاستعمال كيتحسب من المنتجات والصفحات والأدلة.",
+  sub_tasks:"سجل المهام — كيتحفظ في data.json مع باقي بيانات الموقع.",
+  sub_newsletter:"المشتركون المخزّنون في data.json — البحث والحذف والتصدير من هنا.",
+  sub_systems:"الأنظمة اللي كيخدم بها الموقع: التخزين، النشر، والخلاصات — بلا أرقام مخترعة.",
+  sub_stats:"إحصائيات محسوبة من data.json المحمّل + حركة الزيارات إلا كانت مهيأة في feeds/stats.json.",
+  sub_trends:"الترند من feeds/trends.json إلا كان موجوداً في المستودع.",
+  sub_news:"آخر الأخبار من feeds/news.json إلا كان موجوداً في المستودع.",
+  blocks_t:"بنّاء الدليل — الكتل مرتبة", blocks_hint:"الكتل كتجمع الجسم (Markdown) عند الحفظ بنفس الترتيب. تفاصيل المنتج (الحكم، الإيجابيات/السلبيات، نقاط البحث) كتحفظ على المنتج وكيشاركها فين ما ظهر.",
+  add_block:"زيد كتلة", blk_verdict:"الحكم — نظرة سريعة", blk_prose:"نص", blk_pick:"اختيار (منتج)", blk_comparison:"مقارنة", blk_faq:"الأسئلة الشائعة", blk_lookforward:"نظرة لقدّام", blk_updates:"سجل التحديثات",
+  move_up:"طلّع لفوق", move_down:"نزّل لتحت", remove:"حيّد",
+  verdict_auto:"هاد الكتلة كتبنى تلقائياً من الاختيارات اللي في الدليل: الشارة، الاسم، التقييم وأعلى نقطة بحث لكل اختيار.",
+  prose_heading_l:"عنوان القسم (##) — خليه خاوياً للمقدمة", body_l:"النص (Markdown)", words_w:"كلمة",
+  pick_product_l:"المنتج", comp_auto_l:"توليد جدول المقارنة تلقائياً من بيانات المنتجات (المولّد كيبنيه — القسم اليدوي ما كيدخلش في الجسم)",
+  comp_body_l:"قسم المقارنة اليدوي (Markdown)", faq_hint:"الأسئلة بصيغة ### سؤال؟ متبوعاً بالجواب.",
+  lf_l:"نص النظرة لقدّام", upd_t:"التحديثات", upd_add:"زيد تحديث", upd_note_ph:"شنو تبدّل؟",
+  adv_raw_t:"متقدم: Markdown الخام الكامل", adv_raw_hint:"إلا عدّلتي هنا وحفظتي، الكتل كتعاود الاشتقاق من هاد النص (كتلة النظرة لقدّام وسجل التحديثات كيبقاو كما هما).",
+  preview_btn:"معاينة", pv_t:"معاينة كما يراها القارئ", seo_panel_t:"SEO والمشاركة",
+  f_og_image:"صورة المشاركة (OG)", pick_btn:"اختيار", upload_btn:"رفع", clear_btn:"مسح",
+  f_publish_at:"موعد النشر", publish_at_hint:"كيظهر غير ملي تكون الحالة «مجدولة». الدليل كيولي مستحق النشر ملي يوصل الموعد.",
+  draft_saved_ind:"مسودة محلية محفوظة", draft_t:"كاينة مسودة محلية أحدث",
+  draft_b1:"لقينا مسودة محلية لهاد الدليل محفوظة في هاد المتصفح بتاريخ ", draft_b2:". تسترجعها؟ (غادي تبدّل النسخة اللي على الشاشة.)",
+  draft_ok:"استرجاع المسودة", draft_done:"تسترجعات المسودة المحلية.",
+  dup_btn:"تكرار", exp_btn:"تصدير", dup_done:"تكرار الدليل",
+  bulk_sel:"مختارة", bulk_apply:"طبّق", bulk_status_ph:"تعيين الحالة…", select_all:"اختيار الكل",
+  due_chip:"حان وقت النشر", cnt_chars:"حرف", cnt_short:"قصير", cnt_long:"طويل بزاف", cnt_good:"مزيان",
+  toc_auto:"فهرس المحتويات كيتبنى تلقائياً من عناوين ## في الجسم عند الحفظ.", read_est_w:"زمن القراءة التلقائي",
+  f_research_status:"حالة البحث", rs_researching:"قيد البحث", rs_shortlisted:"في القائمة المختصرة", "rs_guide-in-progress":"دليل قيد الإعداد", rs_published:"منشور", rs_all:"الكل",
+  f_last_checked:"آخر تحقق من الرابط", f_health:"حالة الرابط", health_unknown:"ما تحققش بعد", health_ok:"سليم", health_broken:"مكسور",
+  mark_ok:"علّم سليم", mark_broken:"علّم مكسور", open_link:"فتح الرابط ↗", never_w:"أبداً", last_checked_w:"آخر تحقق",
+  hm_due1:" أدلة مجدولة وصل موعد نشرها — بدّل حالتها لمنشورة.", hm_aff_never1:" روابط أفيلييت ما تحقق منها حتى مرة — افتحها وعلّم حالتها.",
+  hm_stale1:" عروض داز على تحقق ثمنها أكثر من 30 يوم.", hm_noseo1:" أدلة بلا وصف SEO.", hm_resorphan1:" منتجات «قيد البحث» ما داخلة في حتى دليل.",
+  md_upload:"＋ رفع صورة", md_refresh:"تحديث", md_empty:"مجلد media/ خاوٍ في المستودع — ارفع أول صورة.",
+  md_used_product:"صورة منتج", md_used_guide:"في دليل", md_used_page:"في صفحة", md_unused:"غير مستعملة",
+  md_del_t:"حذف هاد الصورة من المستودع؟", md_del_b:"الحذف كيتصيّف مباشرة لـ GitHub (commit منفصل) وما كيترجعش من هنا.",
+  md_up_done:"ترفعات الصورة", md_pick_t:"اختيار صورة من الوسائط", md_none:"لا صور بعد — ارفع وحدة.", md_pick:"اختيار", md_close:"إغلاق", md_size_w:"الحجم",
+  tk_note:"هاد المهام كتحفظ في data.json (حقل tasks) وكتنشر مع الموقع — ماشي غير في هاد المتصفح.", tk_total:"المجموع", tk_doing:"قيد الإنجاز", tk_done:"سالى", tk_todo:"للإنجاز",
+  tk_list:"المهام", tk_new:"＋ مهمة جديدة", tk_empty:"لا مهام بعد.", tk_hint:"الحالة كتدور: للإنجاز ← قيد الإنجاز ← سالى. التبديلات كتبقى في الذاكرة حتى «حفظ ونشر».",
+  tk_cycle:"بدّل الحالة", tk_del_t:"حذف هاد المهمة؟", tk_del_b1:"غادي تتمسح المهمة «", tk_del_b2:"» ملي تحفظ وتنشر.", tk_deleted:"تحذفات المهمة",
+  tk_title_l:"العنوان", tk_note_l:"ملاحظة", tk_seed:"زرع مهام البداية", tk_saved:"تحفظات المهمة",
+  nl_note:"المشتركون مخزّنون في data.json حتى يتولى Worker المرحلة 3 الجمع — حتى إيميل ما كيتصيفط من هنا.", nl_total:"المشتركون", nl_export:"تصدير CSV",
+  nl_search_ph:"ابحث بإيميل…", nl_none:"لا مشتركون بعد — القائمة كتبدا خاوية بصدق.", nl_no_match:"لا نتائج مطابقة.",
+  nl_del_t:"حذف هاد المشترك؟", nl_del_b:"غادي يتمسح من data.json ملي تحفظ وتنشر.", nl_deleted:"تحذف المشترك", nl_deleted_ok:"تحذف المشترك — ما تنساش «حفظ ونشر»",
+  sys_repo_t:"المستودع والنشر", sys_data_t:"البيانات والتخزين", sys_feeds_t:"الخلاصات", sys_limits_t:"حدود مرجعية (نص فقط)",
+  sys_limits_b:"GitHub: خليه تحت 1GB. Cloudflare Pages: 500 بناء/شهر في الخطة المجانية. هاد الأرقام مرجعية من وثائق المنصات — اللوحة ما كتقيس حتى وحدة منها مباشرة.",
+  sys_checked:"آخر فحص", feed_nc_t:"غير مهيأ بعد", feed_nc_b:"NormanPicks ما عندوش بعد مجمّعات خلاصات (fetchers) — هاد الملف ما كاينش في المستودع، فحتى حاجة ما كتتعرض هنا بدل ما نخترعو أرقاماً.",
+  feed_items:"عنصر", stx_traffic_t:"حركة الزيارات", stx_content_t:"المحتوى بالأرقام", stx_by_status:"الأدلة حسب الحالة", stx_by_rs:"المنتجات حسب حالة البحث", stx_words:"مجموع كلمات الأدلة", stx_cats_t:"الأقسام والأدلة فيها",
+  off_reply_btn:"رد رسمي", off_badge:"رد رسمي من الطاقم", off_reply_ph:"اكتب الرد الرسمي…", off_save:"حفظ الرد", off_del:"حذف الرد", off_on:"الرد الرسمي ظاهر مع التعليق الموافق عليه.",
+  pm_up:"رفع جديد", words_l:"كلمات", mins_w:"دقيقة", cmp_done:"الضغط", orig_w:"الأصلية"
 },
 en:{
   login_sub:"Site dashboard — manage guides, products, deals and publishing",
@@ -813,7 +908,60 @@ en:{
   bk_confirm_snap:"Replace data.json with the snapshot from ", bk_exported:"Backup downloaded.", bk_no_snap:"No snapshot stored in this browser.",
   act_intro:"This log lives in this browser only (local storage). It records dashboard actions on this device — it is not published anywhere.",
   act_clear:"Clear log", act_empty:"No activity recorded yet on this device.", no_results:"No matching results.",
-  guide_w:"guide", entry_w:"entry", chars_w:"chars"
+  guide_w:"guide", entry_w:"entry", chars_w:"chars",
+  researching:"Researching", "in-review":"In review",
+  "banner_researching":"Status: Researching — this guide is still gathering and comparing sources; it is not on the public site.",
+  "banner_in-review":"Status: In review — research is done and the guide is being reviewed before it becomes a publishable draft.",
+  sec_media:"Media", sec_tasks:"Tasks & notes", sec_newsletter:"Newsletter", sec_systems:"Systems",
+  sec_stats:"Statistics", sec_trends:"Trends", sec_news:"Latest news",
+  sub_media:"Site images in the GitHub repository (media/ folder) — uploads are compressed automatically, and usage is counted from products, pages and guides.",
+  sub_tasks:"The tasks ledger — saved in data.json with the rest of the site's data.",
+  sub_newsletter:"Subscribers stored in data.json — search, delete and export from here.",
+  sub_systems:"The systems this site runs on: storage, publishing and feeds — with zero invented numbers.",
+  sub_stats:"Statistics computed from the loaded data.json, plus traffic only if feeds/stats.json is configured.",
+  sub_trends:"Trends from feeds/trends.json if present in the repository.",
+  sub_news:"Latest news from feeds/news.json if present in the repository.",
+  blocks_t:"Guide builder — ordered blocks", blocks_hint:"Blocks reassemble the body (Markdown) on save, in this order. Product details (verdict, pros/cons, research scores) are saved on the product and shared wherever it appears.",
+  add_block:"Add block", blk_verdict:"Verdict — at a glance", blk_prose:"Prose", blk_pick:"Pick (product)", blk_comparison:"Comparison", blk_faq:"FAQ", blk_lookforward:"Looking forward", blk_updates:"Update history",
+  move_up:"Move up", move_down:"Move down", remove:"Remove",
+  verdict_auto:"This block is built automatically from the guide's picks: badge, name, rating and the top research score of each pick.",
+  prose_heading_l:"Section heading (##) — leave empty for the preamble", body_l:"Body (Markdown)", words_w:"words",
+  pick_product_l:"Product", comp_auto_l:"Auto-generate the comparison table from product data (the generator builds it — the manual section stays out of the body)",
+  comp_body_l:"Manual comparison section (Markdown)", faq_hint:"Questions in ### Question? format, each followed by its answer.",
+  lf_l:"Looking-forward text", upd_t:"Updates", upd_add:"Add update", upd_note_ph:"What changed?",
+  adv_raw_t:"Advanced: full raw Markdown", adv_raw_hint:"If you edit here and save, the blocks are re-derived from this text (the looking-forward and updates blocks are preserved as they are).",
+  preview_btn:"Preview", pv_t:"Preview — as readers see it", seo_panel_t:"SEO & sharing",
+  f_og_image:"Share image (OG)", pick_btn:"Pick", upload_btn:"Upload", clear_btn:"Clear",
+  f_publish_at:"Publish at", publish_at_hint:"Shown only while the status is Scheduled. The guide becomes due once the time arrives.",
+  draft_saved_ind:"Local draft saved", draft_t:"A newer local draft exists",
+  draft_b1:"We found a local draft of this guide saved in this browser on ", draft_b2:". Restore it? (It replaces what is on screen.)",
+  draft_ok:"Restore draft", draft_done:"Local draft restored.",
+  dup_btn:"Duplicate", exp_btn:"Export", dup_done:"Guide duplicated",
+  bulk_sel:"selected", bulk_apply:"Apply", bulk_status_ph:"Set status…", select_all:"Select all",
+  due_chip:"Due to publish", cnt_chars:"chars", cnt_short:"short", cnt_long:"too long", cnt_good:"good",
+  toc_auto:"The table of contents is rebuilt automatically from the body's ## headings on save.", read_est_w:"Auto read time",
+  f_research_status:"Research status", rs_researching:"Researching", rs_shortlisted:"Shortlisted", "rs_guide-in-progress":"Guide in progress", rs_published:"Published", rs_all:"All",
+  f_last_checked:"Link last checked", f_health:"Link health", health_unknown:"Never checked", health_ok:"OK", health_broken:"Broken",
+  mark_ok:"Mark OK", mark_broken:"Mark broken", open_link:"Open link ↗", never_w:"never", last_checked_w:"Last checked",
+  hm_due1:" scheduled guides are past their publish time — set them to Published.", hm_aff_never1:" affiliate links have never been checked — open each one and mark its health.",
+  hm_stale1:" deals were price-verified more than 30 days ago.", hm_noseo1:" guides have no SEO description.", hm_resorphan1:" products are still Researching and appear in no guide.",
+  md_upload:"+ Upload image", md_refresh:"Refresh", md_empty:"The media/ folder is empty in the repository — upload the first image.",
+  md_used_product:"Product image", md_used_guide:"In a guide", md_used_page:"In a page", md_unused:"Unused",
+  md_del_t:"Delete this image from the repository?", md_del_b:"Deletion is committed straight to GitHub (a separate commit) and cannot be undone from here.",
+  md_up_done:"Image uploaded", md_pick_t:"Pick an image from Media", md_none:"No images yet — upload one.", md_pick:"Pick", md_close:"Close", md_size_w:"Size",
+  tk_note:"These tasks are saved in data.json (the tasks field) and publish with the site — not just in this browser.", tk_total:"Total", tk_doing:"In progress", tk_done:"Done", tk_todo:"To do",
+  tk_list:"Tasks", tk_new:"+ New task", tk_empty:"No tasks yet.", tk_hint:"Status cycles: To do → In progress → Done. Changes stay in memory until Save & Publish.",
+  tk_cycle:"Cycle status", tk_del_t:"Delete this task?", tk_del_b1:"The task \u201c", tk_del_b2:"\u201d will be removed when you Save & Publish.", tk_deleted:"Task deleted",
+  tk_title_l:"Title", tk_note_l:"Note", tk_seed:"Seed starter tasks", tk_saved:"Task saved",
+  nl_note:"Subscribers are stored in data.json until the Phase 3 Worker takes over collection — no emails are sent from here.", nl_total:"Subscribers", nl_export:"Export CSV",
+  nl_search_ph:"Search by email…", nl_none:"No subscribers yet — the list honestly starts empty.", nl_no_match:"No matching results.",
+  nl_del_t:"Delete this subscriber?", nl_del_b:"They will be removed from data.json when you Save & Publish.", nl_deleted:"Subscriber deleted", nl_deleted_ok:"Subscriber deleted — remember Save & Publish",
+  sys_repo_t:"Repository & publishing", sys_data_t:"Data & storage", sys_feeds_t:"Feeds", sys_limits_t:"Reference limits (text only)",
+  sys_limits_b:"GitHub: keep the repository under 1 GB. Cloudflare Pages: 500 builds/month on the free plan. These figures are reference values from the platforms' documentation — the dashboard does not measure any of them directly.",
+  sys_checked:"Last checked", feed_nc_t:"Not configured yet", feed_nc_b:"NormanPicks has no feed fetchers yet — this file is not present in the repository, so nothing is shown here rather than inventing numbers.",
+  feed_items:"items", stx_traffic_t:"Traffic", stx_content_t:"Content by the numbers", stx_by_status:"Guides by status", stx_by_rs:"Products by research status", stx_words:"Total guide words", stx_cats_t:"Categories and their guides",
+  off_reply_btn:"Official reply", off_badge:"Official staff reply", off_reply_ph:"Write the official reply…", off_save:"Save reply", off_del:"Delete reply", off_on:"The official reply shows with the approved comment.",
+  pm_up:"Upload new", words_l:"words", mins_w:"min", cmp_done:"Compressed", orig_w:"original"
 }
 };
 function t(k){ return (STR[LANG] && STR[LANG][k]) || STR.ar[k] || k; }
@@ -902,8 +1050,9 @@ async function loadData(){
      verbatim on save, so the round-trip preserves the whole file. */
   DATA.settings = DATA.settings || {};
   DATA.settings.vpnProtection = DATA.settings.vpnProtection || { enabled: false, mode: "clicks" };
-  ["categories", "brands", "products", "articles", "deals", "affiliates", "supporters", "comments"].forEach(k => { if (!Array.isArray(DATA[k])) DATA[k] = []; });
+  ["categories", "brands", "products", "articles", "deals", "affiliates", "supporters", "comments", "subscribers", "tasks"].forEach(k => { if (!Array.isArray(DATA[k])) DATA[k] = []; });
   DATA.pages = DATA.pages || {};
+  try { dataLoadedTs = Date.now(); } catch (e) {}
   /* Note: if data.json had no "comments" key, it now exists in memory and
      will be created (empty) in the file on the first save. */
 }
@@ -994,6 +1143,7 @@ $("#disconnectBtn").addEventListener("click", () => {
 });
 $$("#mainNav button").forEach(b => b.addEventListener("click", () => go(b.dataset.sec)));
 function go(sec){
+  if (typeof stopDraftTimer === "function") stopDraftTimer();
   if (collectForm){ try { collectForm(); } catch (e) {} collectForm = null; }
   if (!String(sec).startsWith("ed_")){
     editingArticleId = editingProductId = editingDealId = editingCategoryId = null;
@@ -1020,7 +1170,10 @@ $("#publishBtn").addEventListener("click", async () => {
   $("#publishBtn").disabled = true;
   const ok = await commitData("Admin: publish changes from dashboard");
   $("#publishBtn").disabled = !dirty;
-  if (ok) render();
+  if (ok){
+    try { if (section === "ed_article" && editingArticleId) localStorage.removeItem("np_admin_draft_" + editingArticleId); } catch (e) {}
+    render();
+  }
 });
 $("#conflictReload").addEventListener("click", () => reloadAll());
 function render(){
@@ -1049,6 +1202,13 @@ function render(){
   else if (section === "comments") renderComments(c);
   else if (section === "pages") renderPages(c);
   else if (section === "ed_page") renderPageEditor(c);
+  else if (section === "media") renderMedia(c);
+  else if (section === "tasks") renderTasks(c);
+  else if (section === "newsletter") renderNewsletter(c);
+  else if (section === "systems") renderSystems(c);
+  else if (section === "stats") renderStats(c);
+  else if (section === "trends") renderTrends(c);
+  else if (section === "news") renderNews(c);
   else if (section === "settings") renderSettings(c);
   else if (section === "backup") renderBackup(c);
   else if (section === "activity") renderActivity(c);
@@ -1125,8 +1285,11 @@ function collectSublist(id){ const c = document.getElementById(id); return c ? c
 
 /* ---------------- shared list helpers ---------------- */
 function statusChip(s){
-  const cls = s === "published" || s === "active" || s === "approved" ? "pub" : s === "scheduled" ? "sch" : "dft";
+  const cls = s === "published" || s === "active" || s === "approved" ? "pub" : s === "scheduled" || s === "in-review" ? "sch" : "dft";
   return "<span class='chip " + cls + "'>" + esc(t(s) || s) + "</span>";
+}
+function rsChip(rs){
+  return "<span class='chip rs'>" + esc(t("rs_" + (rs || "researching"))) + "</span>";
 }
 function plateText(txt){ const w = String(txt || "?").trim().split(/\s+/); return (w.length > 1 ? (w[0][0] + w[1][0]) : String(txt || "?").slice(0, 2)).toUpperCase(); }
 function artRow(thumbLabel, title, metaHTML, actionsHTML, rowCls){
@@ -1166,6 +1329,17 @@ function renderOverview(c){
   if (dealNoSlug) F.push(["warn", dealNoSlug + t("hm_dealnoslug1")]);
   const pend = CM.filter(x => x.status === "pending").length;
   if (pend) F.push(["warn", pend + t("hm_pending1")]);
+  const dueN = A.filter(a => a.status === "scheduled" && a.publishAt && String(a.publishAt).slice(0, 10) <= today()).length;
+  if (dueN) F.push(["warn", dueN + t("hm_due1")]);
+  const affNever = AF.filter(a => !a.lastChecked).length;
+  if (AF.length && affNever) F.push(["warn", affNever + t("hm_aff_never1")]);
+  const staleDeals = D.filter(d => d.verifiedAt && Math.floor((Date.now() - new Date(d.verifiedAt + "T00:00:00").getTime()) / 86400000) > 30).length;
+  if (staleDeals) F.push(["warn", staleDeals + t("hm_stale1")]);
+  const noSeo = A.filter(a => !String(a.seoDescription || "").trim()).length;
+  if (noSeo) F.push(["warn", noSeo + t("hm_noseo1")]);
+  const guidedIds = new Set(); A.forEach(a => (a.productIds || []).forEach(x => guidedIds.add(x)));
+  const resOrphan = P.filter(x => (x.researchStatus || "researching") === "researching" && !guidedIds.has(x.id)).length;
+  if (resOrphan) F.push(["warn", resOrphan + t("hm_resorphan1")]);
   if (!DATA.settings.kofiUrl) F.push(["warn", t("hm_kofi")]);
   if (!DATA.settings.amazonTag) F.push(["warn", t("hm_amazon")]);
   if (!DATA.settings.contactEmail) F.push(["warn", t("hm_email")]);
@@ -1183,64 +1357,434 @@ function renderOverview(c){
     "<div class='card'><h3>" + esc(t("ov_how_t")) + "</h3><p style='color:var(--ink2);font-size:14.5px;line-height:1.7'>" + esc(t("ov_how_b")) + "</p></div>";
 }
 
-/* ---------------- Articles ---------------- */
+/* ---------------- Articles / Guide Builder ----------------
+   The guide editor is a structured builder over articles.blocks[]:
+   blocks are parsed from / reassembled into the article's Markdown
+   content on save, in order. Product fields edited inside a pick
+   block write through to DATA.products (shared with Products).   */
 let editingArticleId = null;
 let artFilter = { q: "", status: "All" };
-const PICK_TYPES = ["Our Pick", "Upgrade Pick", "Budget Pick", "Also Great", ""];
+let artSel = new Set();
+const GUIDE_STATUSES = ["researching", "in-review", "draft", "scheduled", "published"];
+const PICK_TYPES = ["Our Pick", "Upgrade Pick", "Budget Pick", "Also Great", "Runner-up", ""];
+const RS_STATUSES = ["researching", "shortlisted", "guide-in-progress", "published"];
+let GB = null;               /* working blocks: {type,heading,productId,text,body,sep,headingName,pickType} */
+let gbComparisonAuto = false;
+let gbUpdates = [];
+let gbRawDirty = false;
+let gbRawBase = "";
+let dataLoadedTs = 0;
+let edDraftTimer = null;
+let draftPromptedFor = "";
+
+function wordCountText(txt){ const w = String(txt || "").replace(/<[^>]*>/g, " ").split(/\s+/).filter(Boolean); return w.length; }
+function toLocalInput(iso){
+  if (!iso) return "";
+  const d = new Date(iso); if (isNaN(d.getTime())) return "";
+  const p = n => String(n).padStart(2, "0");
+  return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate()) + "T" + p(d.getHours()) + ":" + p(d.getMinutes());
+}
+function fromLocalInput(v){ if (!v) return ""; const d = new Date(v); return isNaN(d.getTime()) ? "" : d.toISOString(); }
+function isFaqHeading(h){ return /faq|frequently asked/i.test(h || ""); }
+function isCompHeading(h){ return /comparison/i.test(h || ""); }
+function splitGuideSections(content){
+  const lines = String(content || "").split("\n");
+  const sections = []; let cur = null; const pre = [];
+  lines.forEach(ln => {
+    if (/^##\s+/.test(ln)){ if (cur) sections.push(cur); cur = { heading: ln.replace(/^##\s+/, "").trim(), lines: [ln] }; }
+    else if (cur) cur.lines.push(ln); else pre.push(ln);
+  });
+  if (cur) sections.push(cur);
+  return { preamble: pre.join("\n"), sections: sections.map(ch => ({ heading: ch.heading, raw: ch.lines.join("\n") })) };
+}
+function sectionParts(sec){
+  const lines = sec.raw.replace(/\s+$/, "").split("\n").slice(1);
+  while (lines.length && lines[lines.length - 1].trim() === "") lines.pop();
+  let sep = false;
+  if (lines.length && lines[lines.length - 1].trim() === "---"){ sep = true; lines.pop(); while (lines.length && lines[lines.length - 1].trim() === "") lines.pop(); }
+  let body = lines.join("\n").replace(/^\n+/, "").replace(/\s+$/, "");
+  let productId = null;
+  const m = body.match(/<product-card\s+id="([^"]+)"><\/product-card>/);
+  if (m){ productId = m[1]; body = body.replace(m[0], "").replace(/^\n+/, "").replace(/\n{3,}/g, "\n\n").replace(/\s+$/, ""); }
+  return { heading: sec.heading, body: body, sep: sep, productId: productId };
+}
+function pickHeadingParts(heading, product){
+  const m = String(heading || "").match(/^([^:]+):\s*(.+)$/);
+  if (m && PICK_TYPES.includes(m[1].trim())) return { type: m[1].trim(), name: m[2].trim() };
+  return { type: (product && product.awardBadge) || "Our Pick", name: String(heading || (product ? product.name : "")) };
+}
+function buildGB(a){
+  const sp = splitGuideSections(a.content || "");
+  const parts = sp.sections.map(sectionParts);
+  const used = new Set();
+  const findSec = pred => { for (let i = 0; i < parts.length; i++){ if (!used.has(i) && pred(parts[i])){ used.add(i); return parts[i]; } } return null; };
+  let declared = Array.isArray(a.blocks) && a.blocks.length ? a.blocks : null;
+  if (!declared){
+    declared = [{ type: "verdict" }];
+    if (sp.preamble.trim()) declared.push({ type: "prose", heading: "" });
+    parts.forEach(pr => {
+      if (pr.productId) declared.push({ type: "pick", productId: pr.productId });
+      else if (isFaqHeading(pr.heading)) declared.push({ type: "faq" });
+      else if (isCompHeading(pr.heading)) declared.push({ type: "comparison" });
+      else declared.push({ type: "prose", heading: pr.heading });
+    });
+    declared.push({ type: "look-forward", text: "" }, { type: "updates" });
+  }
+  const blocks = [];
+  declared.forEach(b => {
+    const gb = { type: b.type, heading: b.heading || "", productId: b.productId || "", text: b.text || "", body: "", sep: true, headingName: "", pickType: "" };
+    if (b.type === "prose"){
+      if (b.heading === ""){ gb.body = sp.preamble.replace(/\s+$/, ""); gb.sep = false; }
+      else { const sec = findSec(pr => pr.heading === b.heading && !pr.productId); if (sec){ gb.body = sec.body; gb.sep = sec.sep; } }
+    } else if (b.type === "pick"){
+      const sec = findSec(pr => pr.productId === b.productId);
+      const prod = byId(DATA.products, b.productId);
+      if (sec){ gb.body = sec.body; gb.sep = sec.sep; const hp = pickHeadingParts(sec.heading, prod); gb.headingName = hp.name; gb.pickType = hp.type; }
+      else { gb.headingName = prod ? prod.name : b.productId; gb.pickType = prod ? (prod.awardBadge || "Our Pick") : "Our Pick"; }
+    } else if (b.type === "comparison"){
+      const sec = findSec(pr => isCompHeading(pr.heading));
+      if (sec){ gb.body = sec.body; gb.sep = sec.sep; gb.heading = sec.heading; } else gb.heading = "Comparison";
+    } else if (b.type === "faq"){
+      const sec = findSec(pr => isFaqHeading(pr.heading));
+      if (sec){ gb.body = sec.body; gb.sep = sec.sep; gb.heading = sec.heading; } else gb.heading = "Frequently Asked Questions";
+    }
+    blocks.push(gb);
+  });
+  parts.forEach((pr, i) => {
+    if (used.has(i)) return;
+    const prod = pr.productId ? byId(DATA.products, pr.productId) : null;
+    const hp = pr.productId ? pickHeadingParts(pr.heading, prod) : { type: "", name: "" };
+    const gb = { type: pr.productId ? "pick" : "prose", heading: pr.heading, productId: pr.productId || "", text: "", body: pr.body, sep: pr.sep, headingName: hp.name, pickType: hp.type };
+    let idx = blocks.findIndex(x => x.type === "look-forward" || x.type === "updates");
+    if (idx < 0) idx = blocks.length;
+    blocks.splice(idx, 0, gb);
+  });
+  if (!blocks.some(x => x.type === "verdict")) blocks.unshift({ type: "verdict", heading: "", productId: "", text: "", body: "", sep: false, headingName: "", pickType: "" });
+  return blocks;
+}
+function deriveBlocksFromContent(content, preserve){
+  const sp = splitGuideSections(content || "");
+  const blocks = [{ type: "verdict" }];
+  if (sp.preamble.trim()) blocks.push({ type: "prose", heading: "" });
+  sp.sections.forEach(sec => {
+    const pr = sectionParts(sec);
+    if (pr.productId) blocks.push({ type: "pick", productId: pr.productId });
+    else if (isFaqHeading(pr.heading)) blocks.push({ type: "faq" });
+    else if (isCompHeading(pr.heading)) blocks.push({ type: "comparison" });
+    else blocks.push({ type: "prose", heading: pr.heading });
+  });
+  (preserve || []).forEach(b => {
+    if (b.type === "look-forward" && !blocks.some(x => x.type === "look-forward")) blocks.push({ type: "look-forward", text: b.text || "" });
+    if (b.type === "updates" && !blocks.some(x => x.type === "updates")) blocks.push({ type: "updates" });
+  });
+  if (!blocks.some(x => x.type === "updates")) blocks.push({ type: "updates" });
+  return blocks;
+}
+function gbChunk(gb){
+  let out = "";
+  if (gb.type === "prose"){
+    if (gb.heading === "") out = String(gb.body || "").trim();
+    else out = "## " + gb.heading + (String(gb.body || "").trim() ? "\n\n" + String(gb.body).trim() : "");
+  } else if (gb.type === "pick"){
+    const prod = byId(DATA.products, gb.productId);
+    const type = (prod && prod.awardBadge) || gb.pickType || "Our Pick";
+    const name = gb.headingName || (prod ? prod.name : gb.productId);
+    out = "## " + (type ? type + ": " : "") + name + "\n\n<product-card id=\"" + gb.productId + "\"></product-card>";
+    if (String(gb.body || "").trim()) out += "\n\n" + String(gb.body).trim();
+  } else if (gb.type === "comparison"){
+    if (gbComparisonAuto) return "";
+    if (String(gb.body || "").trim() || gb.heading) out = "## " + (gb.heading || "Comparison") + (String(gb.body || "").trim() ? "\n\n" + String(gb.body).trim() : "");
+  } else if (gb.type === "faq"){
+    out = "## " + (gb.heading || "Frequently Asked Questions") + (String(gb.body || "").trim() ? "\n\n" + String(gb.body).trim() : "");
+  }
+  if (!out) return "";
+  return gb.sep ? out + "\n\n---" : out;
+}
+function assembleContent(){ return (GB || []).map(gbChunk).filter(x => x && x.trim()).join("\n\n"); }
+function contractBlock(gb){
+  if (gb.type === "prose") return { type: "prose", heading: gb.heading || "" };
+  if (gb.type === "pick") return { type: "pick", productId: gb.productId };
+  if (gb.type === "look-forward") return { type: "look-forward", text: gb.text || "" };
+  return { type: gb.type };
+}
+function tocFromContent(content){
+  return splitGuideSections(content || "").sections.map(sec => ({ id: slugify(sec.heading), title: sec.heading, level: 2 }));
+}
+
+/* ---------------- Articles list ---------------- */
 function renderArticles(c){
   c.innerHTML =
     "<div class='toolbar'><div class='grow'><input class='inp' id='fQ' type='search' data-nodirty placeholder='" + esc(t("search_ph")) + "' value='" + esc(artFilter.q) + "'></div>" +
     "<select class='inp' id='fStatus' data-nodirty style='width:auto'><option value='All'>" + esc(t("all_status")) + "</option>" +
-    ["published", "draft", "scheduled"].map(s => "<option value='" + s + "' " + (artFilter.status === s ? "selected" : "") + ">" + esc(t(s)) + "</option>").join("") + "</select>" +
+    GUIDE_STATUSES.map(st => "<option value='" + st + "' " + (artFilter.status === st ? "selected" : "") + ">" + esc(t(st)) + "</option>").join("") + "</select>" +
     "<button class='btn primary' id='btnNew'>" + esc(t("new_article")) + "</button></div>" +
-    "<div id='artList'></div>";
+    "<div id='bulkBar'></div><div id='artList'></div>";
   const draw = () => {
     const q = artFilter.q.toLowerCase();
     const items = DATA.articles.filter(a =>
       (artFilter.status === "All" || a.status === artFilter.status) &&
       (!q || (a.title || "").toLowerCase().includes(q) || (a.category || "").toLowerCase().includes(q)));
-    $("#artList").innerHTML = items.length ? items.map(a =>
-      artRow(plateText(a.category || "NP"), a.title,
-        statusChip(a.status) + "<span>" + esc(a.category || "") + "</span><span>/reviews/" + esc(a.slug) + "/</span><span>" + esc(t("updated_w")) + " " + esc(a.updatedAt || "") + "</span><span>" + (a.productIds || []).length + " " + esc(t("picks_n")) + "</span>",
-        editDelBtns(a.id), a.status === "draft" ? "draft" : a.status === "scheduled" ? "scheduled" : "")
-    ).join("") : "<div class='empty'>" + esc(t("no_results")) + "</div>";
+    const bb = $("#bulkBar");
+    if (artSel.size){
+      bb.innerHTML = "<div class='bulkbar'><span class='bc'>" + artSel.size + " " + esc(t("bulk_sel")) + "</span>" +
+        "<select class='inp' id='bulkStatus' data-nodirty style='width:auto'><option value=''>" + esc(t("bulk_status_ph")) + "</option>" +
+        GUIDE_STATUSES.map(st => "<option value='" + st + "'>" + esc(t(st)) + "</option>").join("") + "</select>" +
+        "<button class='btn sm primary' id='bulkApply'>" + esc(t("bulk_apply")) + "</button>" +
+        "<button class='btn sm danger' id='bulkDel'>" + esc(t("delete")) + "</button>" +
+        "<button class='btn sm' id='bulkClear'>" + esc(t("cancel")) + "</button></div>";
+      $("#bulkApply").addEventListener("click", () => {
+        const st = $("#bulkStatus").value; if (!st) return;
+        DATA.articles.forEach(a => { if (artSel.has(a.id)) a.status = st; });
+        logAction("Bulk status → " + st + " (" + artSel.size + ")");
+        artSel.clear(); setDirty(true); draw();
+      });
+      $("#bulkDel").addEventListener("click", async () => {
+        if (!await confirmDlg(t("del_article_t"), artSel.size + " " + t("bulk_sel"), t("delete"), "danger")) return;
+        DATA.articles = DATA.articles.filter(a => !artSel.has(a.id));
+        logAction("Bulk deleted guides (" + artSel.size + ")");
+        artSel.clear(); setDirty(true); draw();
+      });
+      $("#bulkClear").addEventListener("click", () => { artSel.clear(); draw(); });
+    } else bb.innerHTML = "";
+    $("#artList").innerHTML = items.length ? items.map(a => {
+      const due = a.status === "scheduled" && a.publishAt && String(a.publishAt).slice(0, 10) <= today();
+      return "<div class='art-row " + (a.status === "draft" ? "draft" : a.status === "scheduled" ? "scheduled" : "") + (artSel.has(a.id) ? " selected" : "") + "'>" +
+        "<label class='art-check'><input type='checkbox' data-chk='" + esc(a.id) + "' data-nodirty " + (artSel.has(a.id) ? "checked" : "") + "></label>" +
+        "<div class='art-thumb'><div class='plate'>" + esc(plateText(a.category || "NP")) + "</div></div>" +
+        "<div class='art-main'><div class='t'>" + esc(a.title) + "</div><div class='art-meta'>" + statusChip(a.status) +
+        (due ? "<span class='chip due'>" + esc(t("due_chip")) + "</span>" : "") +
+        "<span>" + esc(a.category || "") + "</span><span>/reviews/" + esc(a.slug) + "/</span><span>" + esc(t("updated_w")) + " " + esc(a.updatedAt || "") + "</span><span>" + (a.productIds || []).length + " " + esc(t("picks_n")) + "</span></div></div>" +
+        "<div class='art-actions'><button class='btn sm' data-edit='" + esc(a.id) + "'>" + esc(t("edit")) + "</button>" +
+        "<button class='btn sm' data-dup='" + esc(a.id) + "'>" + esc(t("dup_btn")) + "</button>" +
+        "<button class='btn sm' data-exp='" + esc(a.id) + "'>" + esc(t("exp_btn")) + "</button>" +
+        "<button class='btn sm danger' data-del='" + esc(a.id) + "'>" + esc(t("delete")) + "</button></div></div>";
+    }).join("") : "<div class='empty'>" + esc(t("no_results")) + "</div>";
+    $$("#artList [data-chk]").forEach(ch => ch.addEventListener("change", () => { if (ch.checked) artSel.add(ch.dataset.chk); else artSel.delete(ch.dataset.chk); draw(); }));
     $$("#artList [data-edit]").forEach(b => b.addEventListener("click", () => { editingArticleId = b.dataset.edit; section = "ed_article"; render(); }));
+    $$("#artList [data-dup]").forEach(b => b.addEventListener("click", () => { duplicateGuide(b.dataset.dup); draw(); }));
+    $$("#artList [data-exp]").forEach(b => b.addEventListener("click", () => { const a = byId(DATA.articles, b.dataset.exp); if (a) exportGuide(a); }));
     $$("#artList [data-del]").forEach(b => b.addEventListener("click", async () => {
       const a = byId(DATA.articles, b.dataset.del);
-      if (await delFlow("articles", a, a.title, "del_article_t", "del_article_b", "article: " + a.title)) render();
+      if (await delFlow("articles", a, a.title, "del_article_t", "del_article_b", "article: " + a.title)){ artSel.delete(a.id); draw(); }
     }));
   };
   draw();
   $("#fQ").addEventListener("input", e => { artFilter.q = e.target.value; draw(); });
   $("#fStatus").addEventListener("change", e => { artFilter.status = e.target.value; draw(); });
   $("#btnNew").addEventListener("click", () => {
-    const a = { id: "art-" + Date.now().toString(36), slug: "", type: "buying-guide", status: "draft", author: "NormanPicks Research Team", title: "", subtitle: "", excerpt: "", category: "", categorySlug: "", subcategory: "", readTimeMinutes: 10, updatedAt: today(), seoTitle: "", seoDescription: "", keywords: [], tableOfContents: [], productIds: [], content: "" };
+    const a = { id: "art-" + Date.now().toString(36), slug: "", type: "buying-guide", status: "draft", author: "NormanPicks Research Team", title: "", subtitle: "", excerpt: "", category: "", categorySlug: "", subcategory: "", readTimeMinutes: 10, updatedAt: today(), seoTitle: "", seoDescription: "", keywords: [], tableOfContents: [], productIds: [], content: "", blocks: [{ type: "verdict" }, { type: "prose", heading: "" }, { type: "updates" }], updates: [], publishAt: "", ogImage: "", comparisonAuto: false };
     DATA.articles.unshift(a); editingArticleId = a.id; setDirty(true); section = "ed_article"; render();
   });
 }
-function pickRowHTML(pid){
-  const p = byId(DATA.products, pid);
-  if (!p) return "";
-  const typeOpts = PICK_TYPES.map(x => "<option value='" + esc(x) + "' " + ((p.awardBadge || "") === x ? "selected" : "") + ">" + (x || esc(t("badge_none"))) + "</option>").join("");
-  return "<details class='pick' data-pick='" + esc(pid) + "'><summary>" + esc(p.name) + " <span class='hint'>(" + esc(p.brand) + ")</span></summary>" +
-    "<div class='grid2'><div class='field'><label class='fl'>" + esc(t("pick_type_l")) + "</label><select class='inp pick-type'>" + typeOpts + "</select></div>" +
-    "<div class='field'><label class='fl'>&nbsp;</label><button type='button' class='btn sm danger rm-pick'>" + esc(t("pick_remove")) + "</button> <button type='button' class='btn sm mv-pick'>" + esc(t("pick_move")) + "</button></div></div>" +
-    "<div class='field'><label class='fl'>" + esc(t("pick_verdict")) + "</label><textarea class='inp pick-verdict'>" + esc(p.verdict || "") + "</textarea></div>" +
-    "<label class='fl'>" + esc(t("pros_l")) + "</label>" + sublistHTML("strings", "pick-pros-" + pid, p.pros || [], t("add_pro")) +
-    "<label class='fl'>" + esc(t("cons_l")) + "</label>" + sublistHTML("strings", "pick-cons-" + pid, p.cons || [], t("add_con")) +
-    "<label class='fl'>" + esc(t("scores_l")) + "</label>" + sublistHTML("scores", "pick-scores-" + pid, p.researchScores || [], t("add_score")) +
-    "</details>";
+function duplicateGuide(id){
+  const src = byId(DATA.articles, id); if (!src) return;
+  const cp = JSON.parse(JSON.stringify(src));
+  let nid = src.id + "-copy", n = 2;
+  while (byId(DATA.articles, nid)) nid = src.id + "-copy-" + (n++);
+  cp.id = nid; cp.slug = (src.slug || "guide") + "-copy"; cp.title = (src.title || "") + (LANG === "en" ? " (copy)" : " (نسخة)");
+  cp.status = "draft"; cp.publishAt = "";
+  DATA.articles.unshift(cp);
+  logAction("Duplicated guide: " + src.title);
+  setDirty(true);
+  toast(t("dup_done") + ": " + cp.title + t("remind"), "ok");
+}
+function exportGuide(a){
+  downloadFile((a.slug || "guide") + ".html", guideStandaloneHTML(a), "text/html");
+  logAction("Exported guide HTML: " + a.title);
+}
+
+/* ---------------- Guide Builder editor ---------------- */
+function mdToolbarHTML(){
+  const btns = [["b", "B"], ["i", "I"], ["h2", "H2"], ["h3", "H3"], ["ul", "• List"], ["table", "Table"], ["hr", "―"], ["link", "Link"], ["card", "Product card"]];
+  return "<div class='md-tb'>" + btns.map(x => "<button type='button' data-md='" + x[0] + "'>" + x[1] + "</button>").join("") + "</div>";
+}
+function mdApply(ta, kind){
+  if (!ta) return;
+  const v = ta.value, s0 = ta.selectionStart || 0, s1 = ta.selectionEnd || 0, sel = v.slice(s0, s1);
+  let rep = null, c0 = 0, c1 = 0;
+  if (kind === "b"){ rep = "**" + (sel || "bold") + "**"; c0 = 2; c1 = rep.length - 2; }
+  else if (kind === "i"){ rep = "*" + (sel || "italic") + "*"; c0 = 1; c1 = rep.length - 1; }
+  else if (kind === "h2" || kind === "h3"){
+    const ls = v.lastIndexOf("\n", s0 - 1) + 1;
+    ta.setRangeText((kind === "h2" ? "## " : "### "), ls, ls, "end"); ta.focus(); markDirty(); return;
+  }
+  else if (kind === "ul"){ rep = "\n- " + (sel || "item") + "\n"; c0 = 3; c1 = rep.length - 1; }
+  else if (kind === "table"){ rep = "\n| Column | Column |\n| :--- | :--- |\n| Value | Value |\n"; c0 = rep.length; c1 = rep.length; }
+  else if (kind === "hr"){ rep = "\n\n---\n\n"; c0 = rep.length; c1 = rep.length; }
+  else if (kind === "link"){ rep = "[" + (sel || "link text") + "](url)"; c0 = rep.length - 4; c1 = rep.length - 1; }
+  else if (kind === "card"){ const a = byId(DATA.articles, editingArticleId); const pid = (a && a.productIds && a.productIds[0]) || (DATA.products[0] && DATA.products[0].id) || ""; rep = "\n<product-card id=\"" + pid + "\"></product-card>\n"; c0 = rep.length; c1 = rep.length; }
+  if (rep == null) return;
+  ta.setRangeText(rep, s0, s1, "end");
+  try { ta.setSelectionRange(s0 + c0, s0 + c1); } catch (e) {}
+  ta.focus(); markDirty();
+  ta.dispatchEvent(new Event("input", { bubbles: true }));
+}
+function blockCardHTML(gb, i){
+  const head = "<div class='blk-head'><span class='bt'>" + esc(t("blk_" + gb.type.replace("-", ""))) + "</span><span class='sp'></span>" +
+    "<button type='button' class='btn sm' data-bact='up' title='" + esc(t("move_up")) + "'>↑</button>" +
+    "<button type='button' class='btn sm' data-bact='down' title='" + esc(t("move_down")) + "'>↓</button>" +
+    "<button type='button' class='btn sm danger' data-bact='rm'>" + esc(t("remove")) + "</button></div>";
+  let inner = "";
+  if (gb.type === "verdict"){
+    const picks = (GB || []).filter(x => x.type === "pick");
+    inner = "<p class='hint' style='margin-bottom:10px'>" + esc(t("verdict_auto")) + "</p>" + (picks.length ? picks.map(g2 => {
+      const pr = byId(DATA.products, g2.productId); if (!pr) return "";
+      const top = (pr.researchScores || []).slice().sort((x, y) => (y.score / (y.maxScore || 10)) - (x.score / (x.maxScore || 10)))[0];
+      return "<div class='pv-pickrow'><span class='chip cat'>" + esc(pr.awardBadge || "—") + "</span><span class='pn'>" + esc(pr.name) + "</span><span class='score-badge'>" + esc(pr.rating) + " / 5</span>" + (top ? "<span class='hint'>" + esc(top.category) + ": " + esc(top.score) + "/" + esc(top.maxScore) + "</span>" : "") + "</div>";
+    }).join("") : "<div class='empty'>" + esc(t("no_results")) + "</div>");
+  } else if (gb.type === "prose"){
+    inner = "<div class='field'><label class='fl'>" + esc(t("prose_heading_l")) + "</label><input class='inp gb-heading' value='" + esc(gb.heading) + "'></div>" +
+      "<label class='fl'>" + esc(t("body_l")) + " · <span class='gb-wc'>" + wordCountText(gb.body) + " " + esc(t("words_w")) + "</span></label>" + mdToolbarHTML() +
+      "<textarea class='inp md gb-body' style='min-height:170px'>" + esc(gb.body) + "</textarea>";
+  } else if (gb.type === "pick"){
+    const prod = byId(DATA.products, gb.productId);
+    const prodOpts = DATA.products.map(pr => "<option value='" + esc(pr.id) + "' " + (gb.productId === pr.id ? "selected" : "") + ">" + esc(pr.name) + "</option>").join("");
+    const typeOpts = PICK_TYPES.map(x => "<option value='" + esc(x) + "' " + (((prod && prod.awardBadge) || "") === x ? "selected" : "") + ">" + (x || esc(t("badge_none"))) + "</option>").join("");
+    inner = "<div class='grid2'><div class='field'><label class='fl'>" + esc(t("pick_product_l")) + "</label><select class='inp gb-prod'>" + prodOpts + "</select></div>" +
+      "<div class='field'><label class='fl'>" + esc(t("pick_type_l")) + "</label><select class='inp gb-ptype'>" + typeOpts + "</select></div></div>" +
+      "<label class='fl'>" + esc(t("body_l")) + " · <span class='gb-wc'>" + wordCountText(gb.body) + " " + esc(t("words_w")) + "</span></label>" + mdToolbarHTML() +
+      "<textarea class='inp md gb-body' style='min-height:150px'>" + esc(gb.body) + "</textarea>" +
+      "<div class='field' style='margin-top:12px'><label class='fl'>" + esc(t("pick_verdict")) + "</label><textarea class='inp gb-verdict'>" + esc(prod ? (prod.verdict || "") : "") + "</textarea></div>" +
+      "<label class='fl'>" + esc(t("pros_l")) + "</label>" + sublistHTML("strings", "gb-pros-" + gb.productId, prod ? (prod.pros || []) : [], t("add_pro")) +
+      "<label class='fl'>" + esc(t("cons_l")) + "</label>" + sublistHTML("strings", "gb-cons-" + gb.productId, prod ? (prod.cons || []) : [], t("add_con")) +
+      "<label class='fl'>" + esc(t("scores_l")) + "</label>" + sublistHTML("scores", "gb-scores-" + gb.productId, prod ? (prod.researchScores || []) : [], t("add_score"));
+  } else if (gb.type === "comparison"){
+    inner = "<label class='checkline'><span class='switch'><input type='checkbox' class='gb-auto' " + (gbComparisonAuto ? "checked" : "") + "><span class='tr'></span></span>" + esc(t("comp_auto_l")) + "</label>" +
+      "<label class='fl'>" + esc(t("comp_body_l")) + "</label>" + mdToolbarHTML() +
+      "<textarea class='inp md gb-body' style='min-height:150px'>" + esc(gb.body) + "</textarea>";
+  } else if (gb.type === "faq"){
+    inner = "<p class='hint' style='margin-bottom:8px'>" + esc(t("faq_hint")) + "</p>" + mdToolbarHTML() +
+      "<textarea class='inp md gb-body' style='min-height:170px'>" + esc(gb.body) + "</textarea>";
+  } else if (gb.type === "look-forward"){
+    inner = "<div class='field'><label class='fl'>" + esc(t("lf_l")) + "</label><textarea class='inp gb-lf'>" + esc(gb.text) + "</textarea></div>";
+  } else if (gb.type === "updates"){
+    inner = "<label class='fl'>" + esc(t("upd_t")) + "</label><div id='gbUpdRows'>" + gbUpdates.map(updRowHTML).join("") + "</div>" +
+      "<button type='button' class='btn sm' id='gbUpdAdd'>+ " + esc(t("upd_add")) + "</button>";
+  }
+  return "<div class='blk' data-bi='" + i + "' data-btype='" + gb.type + "'>" + head + inner + "</div>";
+}
+function updRowHTML(u){
+  return "<div class='upd-row'><input class='inp f-date' type='date' value='" + esc(u.date || "") + "' style='flex:0 0 160px'><input class='inp f-note' placeholder='" + esc(t("upd_note_ph")) + "' value='" + esc(u.note || "") + "'><button type='button' class='icon-btn rm-upd' title='✕'>✕</button></div>";
+}
+function collectUpdRows(){
+  const box = $("#gbUpdRows"); if (!box) return gbUpdates;
+  return $$(".upd-row", box).map(r => ({ date: $(".f-date", r).value, note: $(".f-note", r).value.trim() })).filter(u => u.date || u.note);
+}
+function syncGBFromDOM(){
+  if (!GB) return;
+  $$("#gbList .blk").forEach(card => {
+    const gb = GB[+card.dataset.bi]; if (!gb) return;
+    if (gb.type === "prose"){ gb.heading = $(".gb-heading", card).value.trim(); gb.body = $(".gb-body", card).value; }
+    else if (gb.type === "pick"){
+      gb.body = $(".gb-body", card).value;
+      const prod = byId(DATA.products, gb.productId);
+      if (prod){
+        prod.awardBadge = $(".gb-ptype", card).value;
+        prod.verdict = $(".gb-verdict", card).value.trim();
+        prod.pros = collectSublist("gb-pros-" + gb.productId);
+        prod.cons = collectSublist("gb-cons-" + gb.productId);
+        prod.researchScores = collectSublist("gb-scores-" + gb.productId);
+      }
+    }
+    else if (gb.type === "comparison"){ gb.body = $(".gb-body", card).value; const ac = $(".gb-auto", card); if (ac) gbComparisonAuto = ac.checked; }
+    else if (gb.type === "faq"){ gb.body = $(".gb-body", card).value; }
+    else if (gb.type === "look-forward"){ gb.text = $(".gb-lf", card).value; }
+    else if (gb.type === "updates"){ gbUpdates = collectUpdRows(); }
+  });
+}
+function renderGBList(){
+  const box = $("#gbList"); if (!box || !GB) return;
+  box.innerHTML = GB.map(blockCardHTML).join("");
+  bindAllSublists(box);
+  $$(".blk", box).forEach(card => {
+    const i = +card.dataset.bi;
+    $$("[data-bact]", card).forEach(b => b.addEventListener("click", () => {
+      syncGBFromDOM();
+      const act = b.dataset.bact;
+      if (act === "up" && i > 0){ const tmp = GB[i - 1]; GB[i - 1] = GB[i]; GB[i] = tmp; }
+      else if (act === "down" && i < GB.length - 1){ const tmp = GB[i + 1]; GB[i + 1] = GB[i]; GB[i] = tmp; }
+      else if (act === "rm"){ GB.splice(i, 1); }
+      else return;
+      markDirty(); renderGBList(); updReadEstGuide();
+    }));
+    const prodSel = $(".gb-prod", card);
+    if (prodSel) prodSel.addEventListener("change", () => {
+      syncGBFromDOM();
+      const gb = GB[i]; gb.productId = prodSel.value;
+      const pr = byId(DATA.products, gb.productId); gb.headingName = pr ? pr.name : gb.productId;
+      markDirty(); renderGBList();
+    });
+    $$("[data-md]", card).forEach(b => b.addEventListener("click", () => mdApply($(".gb-body", card), b.dataset.md)));
+    $$(".gb-body", card).forEach(ta => ta.addEventListener("input", () => {
+      const wc = card.querySelector(".gb-wc"); if (wc) wc.textContent = wordCountText(ta.value) + " " + t("words_w");
+      updReadEstGuide();
+    }));
+    const updAdd = $("#gbUpdAdd", card);
+    if (updAdd) updAdd.addEventListener("click", () => { syncGBFromDOM(); gbUpdates.push({ date: today(), note: "" }); renderGBList(); markDirty(); });
+    $$(".rm-upd", card).forEach((b, j) => b.addEventListener("click", () => { syncGBFromDOM(); gbUpdates.splice(j, 1); renderGBList(); markDirty(); }));
+  });
+  const singles = ["verdict", "comparison", "faq", "look-forward", "updates"];
+  $$("#gbAddMenu [data-add]").forEach(b => {
+    b.disabled = singles.includes(b.dataset.add) && GB.some(x => x.type === b.dataset.add);
+  });
+}
+function bindGBAddMenu(){
+  $$("#gbAddMenu [data-add]").forEach(b => b.addEventListener("click", () => {
+    const ty = b.dataset.add;
+    syncGBFromDOM();
+    const gb = { type: ty, heading: ty === "faq" ? "Frequently Asked Questions" : ty === "comparison" ? "Comparison" : "", productId: "", text: "", body: "", sep: true, headingName: "", pickType: "" };
+    if (ty === "pick"){ const sel = $("#gbAddPickSel"); gb.productId = sel ? sel.value : ""; const pr = byId(DATA.products, gb.productId); gb.headingName = pr ? pr.name : ""; if (!gb.productId) return; }
+    GB.push(gb);
+    markDirty(); renderGBList(); updReadEstGuide();
+  }));
+}
+function updReadEstGuide(){
+  const el = $("#readEst"); if (!el) return;
+  let words = 0;
+  if (GB) GB.forEach(gb => { words += wordCountText(gb.body || ""); });
+  const mins = Math.max(1, Math.round(words / 200));
+  el.textContent = mins + " " + t("mins_w") + " (" + words + " " + t("words_l") + ")";
+  const ri = $("#f-read"); if (ri) ri.value = mins;
+}
+function seoCountsGuide(){
+  const st = $("#f-seoTitle"), sd = $("#f-seoDesc");
+  if (!st || !sd) return;
+  const effT = st.value.trim() || ($("#f-title") ? $("#f-title").value.trim() : "");
+  const effD = sd.value.trim() || ($("#f-excerpt") ? $("#f-excerpt").value.trim() : "");
+  const setCnt = (id, n, lo, hi) => {
+    const el = $(id); if (!el) return;
+    el.textContent = n ? (n + " " + t("cnt_chars") + " · " + (n < lo ? t("cnt_short") : n > hi ? t("cnt_long") : t("cnt_good"))) : "";
+    el.className = "cnt " + (!n ? "" : n < lo ? "warn" : n > hi ? "bad" : "good");
+  };
+  setCnt("#seoTCnt", effT.length, 30, 60);
+  setCnt("#seoDCnt", effD.length, 70, 160);
+  const slug = slugify(($("#f-slug") && $("#f-slug").value) || effT);
+  const gpS = $("#gpSlug"); if (gpS) gpS.textContent = "normanpicks / reviews / " + slug;
+  const gpT = $("#gpTitle"); if (gpT) gpT.textContent = effT || "—";
+  const gpD = $("#gpDesc"); if (gpD) gpD.textContent = effD || "—";
+  const scT = $("#scTitle"); if (scT) scT.textContent = effT || "—";
+  const scD = $("#scDesc"); if (scD) scD.textContent = effD || "—";
+  const scI = $("#scImg");
+  if (scI){ const og = $("#ogUrl"); const im = og ? og.value.trim() : ""; if (im){ scI.src = im; scI.style.display = ""; } else scI.style.display = "none"; }
 }
 function renderArticleEditor(c){
   const a = byId(DATA.articles, editingArticleId);
   if (!a){ editingArticleId = null; section = "articles"; render(); return; }
+  GB = buildGB(a);
+  gbComparisonAuto = !!a.comparisonAuto;
+  gbUpdates = JSON.parse(JSON.stringify(a.updates || []));
+  gbRawDirty = false; gbRawBase = "";
   const catOpts = DATA.categories.map(x => "<option value='" + esc(x.slug) + "' " + (a.categorySlug === x.slug ? "selected" : "") + ">" + esc(x.name) + "</option>").join("");
-  const prodOpts = DATA.products.map(p => "<option value='" + esc(p.id) + "'>" + esc(p.name) + "</option>").join("");
   const segBtn = (val, lbl) => "<button type='button' data-st='" + val + "' class='" + (a.status === val ? "on" : "") + "'>" + esc(lbl) + "</button>";
   c.innerHTML =
-    "<div class='toolbar'><button class='btn sm' id='backBtn'>← " + esc(t("sec_articles")) + "</button></div>" +
-    "<div class='status-banner " + (a.status === "published" ? "pub" : a.status === "scheduled" ? "sch" : "dft") + "' id='statusBanner'><span class='sb-txt' id='bannerTxt'></span>" +
-    "<span class='seg' id='statusSeg'>" + segBtn("draft", t("draft")) + segBtn("scheduled", t("scheduled")) + segBtn("published", t("published")) + "</span></div>" +
+    "<div class='toolbar'><button class='btn sm' id='backBtn'>← " + esc(t("sec_articles")) + "</button><span class='grow'></span>" +
+    "<span class='draft-ind' id='draftInd'></span>" +
+    "<button class='btn sm' id='dupBtn'>" + esc(t("dup_btn")) + "</button>" +
+    "<button class='btn sm' id='expBtn'>" + esc(t("exp_btn")) + "</button>" +
+    "<button class='btn sm primary' id='pvBtn'>" + esc(t("preview_btn")) + "</button></div>" +
+    "<div class='status-banner dft' id='statusBanner'><span class='sb-txt' id='bannerTxt'></span>" +
+    "<span class='seg' id='statusSeg'>" + GUIDE_STATUSES.map(st => segBtn(st, t(st))).join("") + "</span></div>" +
+    "<div class='field' id='pubAtRow' style='margin-top:12px'><label class='fl'>" + esc(t("f_publish_at")) + "</label><input class='inp' id='f-publishAt' type='datetime-local' value='" + esc(toLocalInput(a.publishAt)) + "' style='max-width:280px'><div class='hint'>" + esc(t("publish_at_hint")) + "</div></div>" +
     "<div class='ed-grid'>" +
     "<div class='ed-panel'><h3>" + esc(t("guide_w")) + "</h3>" +
     "<div class='field'><label class='fl'>" + esc(t("f_title")) + "</label><input class='inp' id='f-title' value='" + esc(a.title) + "'></div>" +
@@ -1251,69 +1795,68 @@ function renderArticleEditor(c){
     "<div class='field'><label class='fl'>" + esc(t("f_subcategory")) + "</label><input class='inp' id='f-subcategory' value='" + esc(a.subcategory) + "' list='subcatList'><datalist id='subcatList'></datalist></div></div>" +
     "<div class='grid2'><div class='field'><label class='fl'>" + esc(t("f_type")) + "</label><select class='inp' id='f-type'>" + ["buying-guide", "review", "comparison", "news"].map(x => "<option " + (a.type === x ? "selected" : "") + ">" + x + "</option>").join("") + "</select></div>" +
     "<div class='field'><label class='fl'>" + esc(t("f_author")) + "</label><input class='inp' id='f-author' value='" + esc(a.author) + "'></div></div>" +
-    "<div class='grid2'><div class='field'><label class='fl'>" + esc(t("f_read")) + "</label><input class='inp' id='f-read' type='number' value='" + esc(a.readTimeMinutes) + "'></div>" +
+    "<div class='grid2'><div class='field'><label class='fl'>" + esc(t("f_read")) + "</label><input class='inp' id='f-read' type='number' value='" + esc(a.readTimeMinutes) + "' readonly><div class='hint'>" + esc(t("read_est_w")) + ": <span id='readEst'></span></div></div>" +
     "<div class='field'><label class='fl'>" + esc(t("f_updated")) + "</label><input class='inp' id='f-updated' type='date' value='" + esc(a.updatedAt) + "'></div></div>" +
-    "<div class='field'><label class='fl'>" + esc(t("f_keywords")) + "</label><input class='inp' id='f-keywords' value='" + esc((a.keywords || []).join(", ")) + "'></div>" +
-    "<div class='field'><label class='fl'>" + esc(t("f_seo_title")) + "</label><input class='inp' id='f-seoTitle' value='" + esc(a.seoTitle) + "'></div>" +
-    "<div class='field'><label class='fl'>" + esc(t("f_seo_desc")) + "</label><textarea class='inp' id='f-seoDesc'>" + esc(a.seoDescription) + "</textarea></div>" +
+    "<label class='fl'>" + esc(t("f_keywords")) + "</label>" + sublistHTML("strings", "art-keywords", a.keywords || [], t("add_row")) +
+    "<div class='hint'>" + esc(t("toc_auto")) + "</div>" +
     "</div>" +
-    "<div class='ed-panel'><h3>" + esc(t("picks_t")) + "</h3><p class='hint' style='margin-bottom:12px'>" + esc(t("picks_hint")) + "</p>" +
-    "<div id='pickList'>" + (a.productIds || []).map(pickRowHTML).join("") + "</div>" +
-    "<div style='display:flex;gap:8px'><select class='inp' id='addPickSel' style='flex:1'>" + prodOpts + "</select><button type='button' class='btn sm' id='addPickBtn'>+ " + esc(t("picks_n")) + "</button></div>" +
-    "<h3 style='margin-top:22px'>" + esc(t("toc_t")) + "</h3>" + sublistHTML("toc", "art-toc", a.tableOfContents || [], t("add_toc")) +
+    "<div class='ed-panel'><h3>" + esc(t("seo_panel_t")) + "</h3>" +
+    "<div class='field'><label class='fl'>" + esc(t("f_seo_title")) + "</label><input class='inp' id='f-seoTitle' value='" + esc(a.seoTitle) + "'><div class='cnt' id='seoTCnt'></div></div>" +
+    "<div class='field'><label class='fl'>" + esc(t("f_seo_desc")) + "</label><textarea class='inp' id='f-seoDesc'>" + esc(a.seoDescription) + "</textarea><div class='cnt' id='seoDCnt'></div></div>" +
+    imgFieldHTML("og", t("f_og_image"), a.ogImage || "") +
+    "<label class='fl'>Google</label><div class='gprev'><div class='gu' id='gpSlug'></div><div class='gt' id='gpTitle'></div><div class='gd' id='gpDesc'></div></div>" +
+    "<label class='fl' style='margin-top:14px'>Social</label><div class='scprev'><img id='scImg' alt=''><div class='sb'><div class='st' id='scTitle'></div><div class='sd' id='scDesc'></div><div class='su'>NormanPicks</div></div></div>" +
     "</div></div>" +
-    "<div class='ed-panel' style='margin-top:22px'><h3>" + esc(t("body_t")) + "</h3>" +
-    "<div style='display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px'>" +
-    "<button type='button' class='btn sm' data-ins='trust'>" + esc(t("ins_trust")) + "</button>" +
-    "<button type='button' class='btn sm' data-ins='researched'>" + esc(t("ins_researched")) + "</button>" +
-    "<button type='button' class='btn sm' data-ins='faq'>" + esc(t("ins_faq")) + "</button>" +
-    "<button type='button' class='btn sm' data-ins='cards'>" + esc(t("ins_cards")) + "</button></div>" +
-    "<textarea class='inp mdarea' id='f-content'>" + esc(a.content) + "</textarea></div>";
+    "<div style='margin-top:22px'><h3 style='font-size:19px;margin-bottom:6px'>" + esc(t("blocks_t")) + "</h3><p class='hint' style='margin-bottom:12px'>" + esc(t("blocks_hint")) + "</p>" +
+    "<div id='gbList'></div>" +
+    "<div class='toolbar' id='gbAddMenu'><span style='font-weight:700'>" + esc(t("add_block")) + ":</span>" +
+    "<select class='inp' id='gbAddPickSel' data-nodirty style='width:auto'>" + DATA.products.map(pr => "<option value='" + esc(pr.id) + "'>" + esc(pr.name) + "</option>").join("") + "</select>" +
+    ["prose", "pick", "comparison", "faq", "look-forward", "verdict", "updates"].map(ty => "<button type='button' class='btn sm' data-add='" + ty + "'>+ " + esc(t("blk_" + ty.replace("-", ""))) + "</button>").join("") +
+    "</div></div>" +
+    "<details class='advbox' id='advBox'><summary>" + esc(t("adv_raw_t")) + "</summary><div class='hint' style='margin:8px 0'>" + esc(t("adv_raw_hint")) + "</div><textarea class='inp mdarea' id='f-raw'></textarea></details>" +
+    "<div class='card hidden' id='pvPanel' style='margin-top:18px'><h3>" + esc(t("pv_t")) + "</h3><div class='pv-body' style='max-height:none' id='pvBody'></div></div>";
   const banner = () => {
-    const s = a.status;
+    const st = a.status;
     const b = $("#statusBanner");
-    b.className = "status-banner " + (s === "published" ? "pub" : s === "scheduled" ? "sch" : "dft");
-    $("#bannerTxt").textContent = t("banner_" + s);
-    $$("#statusSeg button").forEach(x => x.classList.toggle("on", x.dataset.st === s));
+    b.className = "status-banner " + (st === "published" ? "pub" : (st === "scheduled" || st === "in-review") ? "sch" : "dft");
+    $("#bannerTxt").textContent = t("banner_" + st);
+    $$("#statusSeg button").forEach(x => x.classList.toggle("on", x.dataset.st === st));
+    const row = $("#pubAtRow"); if (row) row.style.display = st === "scheduled" ? "" : "none";
   };
   $$("#statusSeg button").forEach(x => x.addEventListener("click", () => { a.status = x.dataset.st; banner(); markDirty(); }));
   banner();
-  const fillSubs = () => { const cat = DATA.categories.find(x => x.slug === $("#f-category").value); $("#subcatList").innerHTML = cat ? cat.subcategories.map(s => "<option value='" + esc(s) + "'>").join("") : ""; };
+  const fillSubs = () => { const cat = DATA.categories.find(x => x.slug === $("#f-category").value); $("#subcatList").innerHTML = cat ? cat.subcategories.map(s2 => "<option value='" + esc(s2) + "'>").join("") : ""; };
   $("#f-category").addEventListener("change", fillSubs); fillSubs();
   bindAllSublists(c);
-  const bindPicks = () => {
-    $$("#pickList .pick").forEach(d => {
-      $(".rm-pick", d).addEventListener("click", () => { collectPicks(a); a.productIds = a.productIds.filter(x => x !== d.dataset.pick); $("#pickList").innerHTML = a.productIds.map(pickRowHTML).join(""); bindPicks(); bindAllSublists($("#pickList")); markDirty(); });
-      $(".mv-pick", d).addEventListener("click", () => { collectPicks(a); const i = a.productIds.indexOf(d.dataset.pick); if (i < a.productIds.length - 1){ const tmp = a.productIds[i]; a.productIds[i] = a.productIds[i + 1]; a.productIds[i + 1] = tmp; } $("#pickList").innerHTML = a.productIds.map(pickRowHTML).join(""); bindPicks(); bindAllSublists($("#pickList")); markDirty(); });
-    });
-  };
-  bindPicks();
-  $("#addPickBtn").addEventListener("click", () => { const pid = $("#addPickSel").value; if (pid && !a.productIds.includes(pid)){ collectPicks(a); a.productIds.push(pid); $("#pickList").innerHTML = a.productIds.map(pickRowHTML).join(""); bindPicks(); bindAllSublists($("#pickList")); markDirty(); } });
-  $$("[data-ins]", c).forEach(b => b.addEventListener("click", () => {
-    const ta = $("#f-content"); const kind = b.dataset.ins;
-    let ins = "";
-    if (kind === "trust") ins = "\n\n## Why You Should Trust Us\n\nNormanPicks is a research-based publication. We do not operate a testing laboratory, and we do not claim hands-on measurements we have not taken. Every guide is built from official specifications and manuals, manufacturer-published data, independent published reviews and large samples of verified owner feedback, cross-checked against each other. Affiliate commissions never influence our picks, our scores, or the order products appear in.\n";
-    if (kind === "researched") ins = "\n\n## How We Researched\n\nDescribe the sources compared for this guide: which specifications, which published measurements, how much owner feedback, and what would change the pick.\n";
-    if (kind === "faq") ins = "\n\n## Frequently Asked Questions\n\n### Question one?\n\nAnswer.\n\n### Question two?\n\nAnswer.\n";
-    if (kind === "cards") ins = (a.productIds || []).map(pid => "\n\n<product-card id=\"" + pid + "\"></product-card>").join("");
-    if (kind !== "cards" && ta.value.includes(ins.trim().slice(0, 40))){ toast(t("already_there"), "err"); return; }
-    ta.value += ins; markDirty(); ta.focus();
-  }));
+  renderGBList();
+  bindGBAddMenu();
+  updReadEstGuide();
+  bindImgField("og", () => seoCountsGuide());
+  ["#f-seoTitle", "#f-seoDesc", "#f-title", "#f-slug", "#f-excerpt"].forEach(sel => { const el = $(sel); if (el) el.addEventListener("input", seoCountsGuide); });
+  seoCountsGuide();
+  const adv = $("#advBox");
+  adv.addEventListener("toggle", () => {
+    if (adv.open){ syncGBFromDOM(); gbRawBase = assembleContent(); $("#f-raw").value = gbRawBase; gbRawDirty = false; }
+  });
+  $("#f-raw").addEventListener("input", () => { gbRawDirty = $("#f-raw").value !== gbRawBase; });
+  $("#pvBtn").addEventListener("click", () => {
+    const panel = $("#pvPanel");
+    if (panel.classList.contains("hidden")){ collectArticle(a); $("#pvBody").innerHTML = guidePreviewHTML(a); panel.classList.remove("hidden"); }
+    else panel.classList.add("hidden");
+  });
+  $("#dupBtn").addEventListener("click", () => { collectArticle(a); duplicateGuide(a.id); });
+  $("#expBtn").addEventListener("click", () => { collectArticle(a); exportGuide(a); });
   $("#backBtn").addEventListener("click", () => { collectArticle(a); editingArticleId = null; go("articles"); });
   collectForm = () => collectArticle(a);
-}
-function collectPicks(a){
-  $$("#pickList .pick").forEach(d => {
-    const p = byId(DATA.products, d.dataset.pick);
-    if (!p) return;
-    p.awardBadge = $(".pick-type", d).value;
-    p.verdict = $(".pick-verdict", d).value.trim();
-    p.pros = collectSublist("pick-pros-" + p.id);
-    p.cons = collectSublist("pick-cons-" + p.id);
-    p.researchScores = collectSublist("pick-scores-" + p.id);
-  });
+  startDraftTimer();
+  if (!window.__gbInputBound){
+    window.__gbInputBound = true;
+    document.getElementById("content").addEventListener("input", () => { clearTimeout(window.__gbDebT); window.__gbDebT = setTimeout(saveGuideDraft, 1200); });
+  }
+  checkPendingDraft(a);
 }
 function collectArticle(a){
+  if (!$("#f-title")) return;
   a.title = $("#f-title").value.trim();
   a.slug = slugify($("#f-slug").value || a.title);
   a.type = $("#f-type").value;
@@ -1323,31 +1866,182 @@ function collectArticle(a){
   const cat = DATA.categories.find(x => x.slug === $("#f-category").value);
   if (cat){ a.categorySlug = cat.slug; a.category = cat.name; }
   a.subcategory = $("#f-subcategory").value.trim();
-  a.readTimeMinutes = num($("#f-read").value, 10);
   a.updatedAt = $("#f-updated").value || today();
-  a.keywords = $("#f-keywords").value.split(",").map(s => s.trim()).filter(Boolean);
+  a.keywords = collectSublist("art-keywords");
   a.seoTitle = $("#f-seoTitle").value.trim();
   a.seoDescription = $("#f-seoDesc").value.trim();
-  collectPicks(a);
-  a.tableOfContents = collectSublist("art-toc");
-  a.content = $("#f-content").value;
+  const og = $("#ogUrl"); a.ogImage = og ? og.value.trim() : (a.ogImage || "");
+  const pa = $("#f-publishAt"); if (pa) a.publishAt = fromLocalInput(pa.value);
+  syncGBFromDOM();
+  a.updates = gbUpdates.slice();
+  a.comparisonAuto = gbComparisonAuto;
+  const rawEl = $("#f-raw");
+  if (rawEl && gbRawDirty){
+    a.content = rawEl.value;
+    a.blocks = deriveBlocksFromContent(a.content, GB.map(contractBlock));
+    const lf = a.blocks.find(x => x.type === "look-forward");
+    const gblf = GB.find(x => x.type === "look-forward");
+    if (lf && gblf) lf.text = gblf.text || "";
+  } else {
+    a.content = assembleContent();
+    a.blocks = GB.map(contractBlock);
+  }
+  a.productIds = a.blocks.filter(b => b.type === "pick").map(b => b.productId);
+  a.tableOfContents = tocFromContent(a.content);
+  a.readTimeMinutes = Math.max(1, Math.round(wordCountText(a.content) / 200));
 }
-</script>
 
-<script>
-"use strict";
+/* ---------------- Guide autosave drafts (localStorage) ---------------- */
+function guideDraftKey(id){ return "np_admin_draft_" + (id || "new"); }
+function saveGuideDraft(){
+  if (section !== "ed_article" || !GB) return;
+  const a = byId(DATA.articles, editingArticleId); if (!a) return;
+  try {
+    collectArticle(a);
+    const snap = { ts: Date.now(), article: JSON.parse(JSON.stringify(a)), products: {} };
+    (a.productIds || []).forEach(pid => { const pr = byId(DATA.products, pid); if (pr) snap.products[pid] = JSON.parse(JSON.stringify(pr)); });
+    localStorage.setItem(guideDraftKey(a.id), JSON.stringify(snap));
+    const ind = $("#draftInd");
+    if (ind){ const d = new Date(); ind.textContent = t("draft_saved_ind") + " " + String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0"); }
+  } catch (e) {}
+}
+function startDraftTimer(){
+  stopDraftTimer();
+  edDraftTimer = setInterval(() => { if (section === "ed_article" && GB) saveGuideDraft(); }, 5000);
+}
+function stopDraftTimer(){ if (edDraftTimer){ clearInterval(edDraftTimer); edDraftTimer = null; } }
+async function checkPendingDraft(a){
+  let snap = null;
+  try { snap = JSON.parse(localStorage.getItem(guideDraftKey(a.id)) || "null"); } catch (e) {}
+  if (!snap || !snap.article || !snap.ts) return;
+  if (snap.ts <= (dataLoadedTs || 0)) return;
+  const key = guideDraftKey(a.id) + "@" + snap.ts;
+  if (draftPromptedFor === key) return;
+  draftPromptedFor = key;
+  const d = new Date(snap.ts);
+  const when = d.toLocaleDateString(LANG === "en" ? "en-GB" : "ar-MA") + " · " + String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0");
+  const ok = await confirmDlg(t("draft_t"), t("draft_b1") + when + t("draft_b2"), t("draft_ok"), "primary");
+  if (section !== "ed_article" || editingArticleId !== a.id) return;
+  if (ok){
+    const idx = DATA.articles.findIndex(x => x.id === a.id);
+    if (idx >= 0) DATA.articles[idx] = snap.article;
+    Object.keys(snap.products || {}).forEach(pid => {
+      const pi = DATA.products.findIndex(x => x.id === pid);
+      if (pi >= 0) DATA.products[pi] = snap.products[pid];
+    });
+    setDirty(true);
+    render();
+    toast(t("draft_done"), "ok");
+  } else {
+    try { localStorage.removeItem(guideDraftKey(a.id)); } catch (e) {}
+  }
+}
+
+/* ---------------- Guide preview renderer (pvRender equivalent) ---------------- */
+function mdInline(txt){
+  return esc(txt)
+    .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
+    .replace(/(^|[^*\w])\*([^*\n]+)\*/g, "$1<em>$2</em>")
+    .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, "<a href=\"$2\" target=\"_blank\" rel=\"noopener\">$1</a>");
+}
+function productCardHTML(pid){
+  const pr = byId(DATA.products, pid);
+  if (!pr) return "";
+  const scores = (pr.researchScores || []).map(sc =>
+    "<div class='kvline'><b>" + esc(sc.category) + "</b><span>" + esc(sc.score) + " / " + esc(sc.maxScore) + "</span></div>" +
+    "<div class='bar'><i style='width:" + Math.min(100, Math.round(100 * (num(sc.score) / (num(sc.maxScore, 10) || 10)))) + "%'></i></div>" +
+    (sc.basis ? "<div class='hint' style='margin:2px 0 8px'>" + esc(sc.basis) + "</div>" : "")).join("");
+  const list = arr => arr && arr.length ? "<ul>" + arr.map(x => "<li>" + mdInline(x) + "</li>").join("") + "</ul>" : "";
+  return "<div class='pv-prod'><div class='ph'>" + (pr.awardBadge ? "<span class='chip cat'>" + esc(pr.awardBadge) + "</span>" : "") +
+    "<strong>" + esc(pr.name) + "</strong><span class='score-badge'>" + esc(pr.rating) + " / 5</span>" +
+    "<span>$" + esc(pr.currentPrice) + (pr.msrp && pr.msrp !== pr.currentPrice ? " · <s>$" + esc(pr.msrp) + "</s>" : "") + "</span></div>" +
+    (pr.summary ? "<p>" + mdInline(pr.summary) + "</p>" : "") + scores +
+    "<div class='cols'><div><strong>" + esc(t("pros_l")) + "</strong>" + list(pr.pros) + "</div><div><strong>" + esc(t("cons_l")) + "</strong>" + list(pr.cons) + "</div></div>" +
+    (pr.verdict ? "<p style='margin-top:8px'><em>" + mdInline(pr.verdict) + "</em></p>" : "") + "</div>";
+}
+function mdToHTML(md){
+  const lines = String(md || "").split("\n");
+  const out = [];
+  let i = 0;
+  const isBlockStart = ln => /^##\s/.test(ln) || /^###\s/.test(ln) || ln.trim() === "---" || /^\s*\|/.test(ln) || /^\s*-\s+/.test(ln) || /^\s*\d+\.\s+/.test(ln) || /<product-card/.test(ln);
+  while (i < lines.length){
+    const ln = lines[i];
+    if (!ln.trim()){ i++; continue; }
+    if (/^##\s+/.test(ln)){ out.push("<h2>" + mdInline(ln.replace(/^##\s+/, "")) + "</h2>"); i++; continue; }
+    if (/^###\s+/.test(ln)){ out.push("<h3>" + mdInline(ln.replace(/^###\s+/, "")) + "</h3>"); i++; continue; }
+    if (ln.trim() === "---"){ out.push("<hr>"); i++; continue; }
+    const cm = ln.match(/<product-card\s+id="([^"]+)"><\/product-card>/);
+    if (cm){ out.push(productCardHTML(cm[1])); i++; continue; }
+    if (/^\s*\|/.test(ln)){
+      const rows = [];
+      while (i < lines.length && /^\s*\|/.test(lines[i])){ rows.push(lines[i]); i++; }
+      const cells = r => r.trim().replace(/^\||\|$/g, "").split("|").map(x => x.trim());
+      let html = "<table>";
+      rows.forEach((r, ri) => {
+        if (/^\|[\s:\-|]+\|$/.test(r.trim())) return;
+        const tag = ri === 0 ? "th" : "td";
+        html += "<tr>" + cells(r).map(cl => "<" + tag + ">" + mdInline(cl) + "</" + tag + ">").join("") + "</tr>";
+      });
+      out.push(html + "</table>"); continue;
+    }
+    if (/^\s*-\s+/.test(ln)){
+      const items = [];
+      while (i < lines.length && /^\s*-\s+/.test(lines[i])){ items.push(lines[i].replace(/^\s*-\s+/, "")); i++; }
+      out.push("<ul>" + items.map(x => "<li>" + mdInline(x) + "</li>").join("") + "</ul>"); continue;
+    }
+    if (/^\s*\d+\.\s+/.test(ln)){
+      const items = [];
+      while (i < lines.length && /^\s*\d+\.\s+/.test(lines[i])){ items.push(lines[i].replace(/^\s*\d+\.\s+/, "")); i++; }
+      out.push("<ol>" + items.map(x => "<li>" + mdInline(x) + "</li>").join("") + "</ol>"); continue;
+    }
+    const para = [ln]; i++;
+    while (i < lines.length && lines[i].trim() && !isBlockStart(lines[i])){ para.push(lines[i]); i++; }
+    out.push("<p>" + mdInline(para.join(" ")) + "</p>");
+  }
+  return out.join("\n");
+}
+function guidePreviewHTML(a){
+  const picks = (a.blocks || []).filter(b => b.type === "pick");
+  let verdict = "";
+  if ((a.blocks || []).some(b => b.type === "verdict") && picks.length){
+    verdict = "<div class='pv-verdict'><h3>" + esc(t("blk_verdict")) + "</h3>" + picks.map(b => {
+      const pr = byId(DATA.products, b.productId); if (!pr) return "";
+      const top = (pr.researchScores || []).slice().sort((x, y) => (y.score / (y.maxScore || 10)) - (x.score / (x.maxScore || 10)))[0];
+      return "<div class='pv-pickrow'><span class='chip cat'>" + esc(pr.awardBadge || "—") + "</span><span class='pn'>" + esc(pr.name) + "</span><span class='score-badge'>" + esc(pr.rating) + " / 5</span>" + (top ? "<span class='hint'>" + esc(top.category) + ": " + esc(top.score) + "/" + esc(top.maxScore) + "</span>" : "") + "</div>";
+    }).join("") + "</div>";
+  }
+  const lf = (a.blocks || []).find(b => b.type === "look-forward");
+  const lfHTML = lf && lf.text ? "<div class='pv-lf'><strong>" + esc(t("blk_lookforward")) + "</strong><p style='margin-top:6px'>" + mdInline(lf.text) + "</p></div>" : "";
+  const updHTML = (a.updates || []).length ? "<h2>" + esc(t("blk_updates")) + "</h2>" + a.updates.map(u => "<div class='pv-upd'><strong>" + esc(u.date || "") + "</strong> — " + mdInline(u.note || "") + "</div>").join("") : "";
+  return "<span class='pill'>" + esc(a.category || "") + "</span><h1>" + esc(a.title) + "</h1>" +
+    (a.subtitle ? "<p class='dek'>" + esc(a.subtitle) + "</p>" : "") +
+    "<div class='pv-meta'><span>" + esc(a.author || "") + "</span><span>" + esc(t("updated_w")) + " " + esc(a.updatedAt || "") + "</span><span>" + esc(a.readTimeMinutes) + " " + esc(t("mins_w")) + "</span>" + statusChip(a.status) + "</div>" +
+    verdict + "<div class='pv-txt'>" + mdToHTML(a.content) + "</div>" + lfHTML + updHTML;
+}
+function guideStandaloneHTML(a){
+  return "<!doctype html>\n<html lang=\"en\" dir=\"ltr\"><head><meta charset=\"utf-8\"><title>" + esc(a.seoTitle || a.title) + "</title>" +
+    "<sty" + "le>body{font-family:Georgia,serif;max-width:760px;margin:40px auto;padding:0 20px;line-height:1.8;color:#16181D}h1{font-size:30px;line-height:1.2}table{border-collapse:collapse;width:100%}th,td{border:1px solid #ddd;padding:6px 9px;text-align:left}img{max-width:100%}.bar{display:none}</sty" + "le></head><body>" +
+    guidePreviewHTML(a) + "</body></html>";
+}
+
 /* ---------------- Products ---------------- */
 let editingProductId = null;
+let prodFilter = "all";
 function renderProducts(c){
+  const counts = { all: DATA.products.length };
+  RS_STATUSES.forEach(rs => { counts[rs] = DATA.products.filter(x => (x.researchStatus || "researching") === rs).length; });
+  const shown = DATA.products.filter(x => prodFilter === "all" || (x.researchStatus || "researching") === prodFilter);
   c.innerHTML =
+    "<div class='tabs'>" + ["all"].concat(RS_STATUSES).map(rs => "<button data-rsf='" + rs + "' class='" + (prodFilter === rs ? "on" : "") + "'>" + esc(rs === "all" ? t("rs_all") : t("rs_" + rs)) + " (" + counts[rs] + ")</button>").join("") + "</div>" +
     "<div class='toolbar'><span class='grow'></span><button class='btn primary' id='btnNew'>" + esc(t("new_product")) + "</button></div>" +
-    (DATA.products.length ? DATA.products.map(p =>
+    (shown.length ? shown.map(p =>
       artRow(plateText(p.brand || p.name), p.name,
-        "<span>" + esc(p.brand) + " · " + esc(p.model) + (p.awardBadge ? " · " + esc(p.awardBadge) : "") + "</span><span>$" + esc(p.currentPrice) + " / $" + esc(p.msrp) + "</span><span class='score-badge'>" + esc(p.rating) + " / 5</span>",
+        rsChip(p.researchStatus) + "<span>" + esc(p.brand) + " · " + esc(p.model) + (p.awardBadge ? " · " + esc(p.awardBadge) : "") + "</span><span>$" + esc(p.currentPrice) + " / $" + esc(p.msrp) + "</span><span class='score-badge'>" + esc(p.rating) + " / 5</span>",
         editDelBtns(p.id), "")
     ).join("") : "<div class='empty'>" + esc(t("no_results")) + "</div>");
+  $$(".tabs [data-rsf]", c).forEach(b => b.addEventListener("click", () => { prodFilter = b.dataset.rsf; render(); }));
   $("#btnNew").addEventListener("click", () => {
-    const p = { id: "prod-" + Date.now().toString(36), name: "", brand: "", model: "", msrp: 0, currentPrice: 0, rating: 0, awardBadge: "", summary: "", image: "", priceCheckedAt: "", pros: [], cons: [], specs: [], researchScores: [], retailers: [], asin: "", verdict: "" };
+    const p = { id: "prod-" + Date.now().toString(36), name: "", brand: "", model: "", msrp: 0, currentPrice: 0, rating: 0, awardBadge: "", summary: "", image: "", priceCheckedAt: "", pros: [], cons: [], specs: [], researchScores: [], retailers: [], asin: "", verdict: "", researchStatus: "researching" };
     DATA.products.unshift(p); editingProductId = p.id; setDirty(true); section = "ed_product"; render();
   });
   $$("[data-edit]", c).forEach(b => b.addEventListener("click", () => { editingProductId = b.dataset.edit; section = "ed_product"; render(); }));
@@ -1370,10 +2064,11 @@ function renderProductEditor(c){
     "<div class='field'><label class='fl'>" + esc(t("f_model")) + "</label><input class='inp' id='p-model' value='" + esc(p.model) + "'></div></div>" +
     "<div class='grid2'><div class='field'><label class='fl'>" + esc(t("f_badge")) + "</label><select class='inp' id='p-badge'>" + badgeOpts + "</select></div>" +
     "<div class='field'><label class='fl'>" + esc(t("f_asin")) + "</label><input class='inp' id='p-asin' value='" + esc(p.asin || "") + "'></div></div>" +
+    "<div class='field'><label class='fl'>" + esc(t("f_research_status")) + "</label><select class='inp' id='p-rs'>" + RS_STATUSES.map(rs => "<option value='" + rs + "' " + ((p.researchStatus || "researching") === rs ? "selected" : "") + ">" + esc(t("rs_" + rs)) + "</option>").join("") + "</select></div>" +
     "<div class='grid3'><div class='field'><label class='fl'>" + esc(t("f_msrp")) + "</label><input class='inp' id='p-msrp' type='number' step='0.01' value='" + esc(p.msrp) + "'></div>" +
     "<div class='field'><label class='fl'>" + esc(t("f_price")) + "</label><input class='inp' id='p-price' type='number' step='0.01' value='" + esc(p.currentPrice) + "'></div>" +
     "<div class='field'><label class='fl'>" + esc(t("f_rating")) + "</label><input class='inp' id='p-rating' type='number' step='0.1' min='0' max='5' value='" + esc(p.rating) + "'></div></div>" +
-    "<div class='field'><label class='fl'>" + esc(t("f_image")) + "</label><input class='inp' id='p-image' value='" + esc(p.image || "") + "'><div class='hint'>" + esc(t("image_hint")) + "</div></div>" +
+    imgFieldHTML("pimg", t("f_image"), p.image || "") + "<div class='hint' style='margin:-8px 0 12px'>" + esc(t("image_hint")) + "</div>" +
     "<div class='field'><label class='fl'>" + esc(t("f_checked")) + "</label><input class='inp' id='p-checked' type='date' value='" + esc(p.priceCheckedAt || "") + "'><div class='hint'>" + esc(t("checked_hint")) + "</div></div>" +
     "<div class='field'><label class='fl'>" + esc(t("f_summary")) + "</label><textarea class='inp' id='p-summary'>" + esc(p.summary) + "</textarea></div>" +
     "<div class='field'><label class='fl'>" + esc(t("f_verdict")) + "</label><textarea class='inp' id='p-verdict'>" + esc(p.verdict || "") + "</textarea></div>" +
@@ -1386,6 +2081,7 @@ function renderProductEditor(c){
     "<label class='fl'>" + esc(t("retailers_l")) + "</label>" + sublistHTML("retailers", "prod-retailers", p.retailers || [], t("add_retailer")) +
     "</div></div>";
   bindAllSublists(c);
+  bindImgField("pimg", null);
   $("#backBtn").addEventListener("click", () => { collectProduct(p); editingProductId = null; go("products"); });
   collectForm = () => collectProduct(p);
 }
@@ -1393,7 +2089,9 @@ function collectProduct(p){
   p.name = $("#p-name").value.trim(); p.brand = $("#p-brand").value.trim(); p.model = $("#p-model").value.trim();
   p.awardBadge = $("#p-badge").value; p.asin = $("#p-asin").value.trim();
   p.msrp = num($("#p-msrp").value); p.currentPrice = num($("#p-price").value); p.rating = num($("#p-rating").value);
-  p.image = $("#p-image").value.trim(); p.priceCheckedAt = $("#p-checked").value;
+  const pimg = $("#pimgUrl"); p.image = pimg ? pimg.value.trim() : (p.image || "");
+  p.researchStatus = $("#p-rs").value;
+  p.priceCheckedAt = $("#p-checked").value;
   p.summary = $("#p-summary").value.trim(); p.verdict = $("#p-verdict").value.trim();
   p.pros = collectSublist("prod-pros"); p.cons = collectSublist("prod-cons");
   p.specs = collectSublist("prod-specs"); p.researchScores = collectSublist("prod-scores");
@@ -1562,13 +2260,26 @@ function renderAffiliates(c){
   c.innerHTML =
     "<div class='note'>" + t("aff_intro") + "</div>" +
     "<div class='toolbar'><span class='grow'></span><button class='btn primary' id='btnNew'>" + esc(t("new_affiliate")) + "</button></div>" +
-    (DATA.affiliates.length ? DATA.affiliates.map(a =>
-      artRow(plateText(a.name || a.slug), a.name || a.slug,
-        statusChip(a.status) + "<span>/go/" + esc(a.slug) + "/</span><span>" + esc(a.network || "") + "</span><span class='mono' dir='ltr' style='word-break:break-all'>" + esc(a.url) + "</span>",
-        editDelBtns(a.id || a.slug), "")
-    ).join("") : "<div class='empty'>" + esc(t("aff_empty")) + "</div>");
+    (DATA.affiliates.length ? DATA.affiliates.map(a => {
+      const hs = a.healthStatus || "unknown";
+      const hChip = "<span class='chip " + (hs === "ok" ? "pub" : hs === "broken" ? "due" : "dft") + "'>" + esc(t("health_" + hs)) + "</span>";
+      const acts = (a.url ? "<a class='btn sm' href='" + esc(a.url) + "' target='_blank' rel='noopener'>" + esc(t("open_link")) + "</a>" : "") +
+        "<button class='btn sm' data-ok='" + esc(a.id || a.slug) + "'>" + esc(t("mark_ok")) + "</button>" +
+        "<button class='btn sm' data-broken='" + esc(a.id || a.slug) + "'>" + esc(t("mark_broken")) + "</button>" + editDelBtns(a.id || a.slug);
+      return artRow(plateText(a.name || a.slug), a.name || a.slug,
+        statusChip(a.status) + hChip + "<span>/go/" + esc(a.slug) + "/</span><span>" + esc(a.network || "") + "</span><span>" + esc(t("last_checked_w")) + ": " + esc(a.lastChecked || t("never_w")) + "</span><span class='mono' dir='ltr' style='word-break:break-all'>" + esc(a.url) + "</span>",
+        acts, "");
+    }).join("") : "<div class='empty'>" + esc(t("aff_empty")) + "</div>");
+  const stampHealth = (id, hs) => {
+    const a = DATA.affiliates.find(x => (x.id || x.slug) === id); if (!a) return;
+    a.healthStatus = hs; a.lastChecked = today();
+    logAction("Affiliate link marked " + hs + ": " + (a.name || a.slug));
+    setDirty(true); render();
+  };
+  $$("[data-ok]", c).forEach(b => b.addEventListener("click", () => stampHealth(b.dataset.ok, "ok")));
+  $$("[data-broken]", c).forEach(b => b.addEventListener("click", () => stampHealth(b.dataset.broken, "broken")));
   $("#btnNew").addEventListener("click", () => {
-    const a = { id: "aff-" + Date.now().toString(36), slug: "", name: "", network: "", url: "", status: "paused" };
+    const a = { id: "aff-" + Date.now().toString(36), slug: "", name: "", network: "", url: "", status: "paused", lastChecked: "", healthStatus: "unknown" };
     DATA.affiliates.push(a); editingAffiliateId = a.id; setDirty(true); section = "ed_affiliate"; render();
   });
   $$("[data-edit]", c).forEach(b => b.addEventListener("click", () => { editingAffiliateId = b.dataset.edit; section = "ed_affiliate"; render(); }));
@@ -1588,6 +2299,8 @@ function renderAffiliateEditor(c){
     "<div class='grid2'><div class='field'><label class='fl'>" + esc(t("f_slug")) + "</label><input class='inp' id='a-slug' dir='ltr' value='" + esc(a.slug) + "'><div class='hint'>" + esc(t("aff_slug_hint")) + "</div></div>" +
     "<div class='field'><label class='fl'>" + esc(t("f_status")) + "</label><select class='inp' id='a-status'>" + ["active", "paused"].map(s => "<option " + (a.status === s ? "selected" : "") + ">" + s + "</option>").join("") + "</select></div></div>" +
     "<div class='field'><label class='fl'>" + esc(t("f_dest_url")) + "</label><input class='inp' id='a-url' dir='ltr' value='" + esc(a.url || "") + "'></div>" +
+    "<div class='grid2'><div class='field'><label class='fl'>" + esc(t("f_last_checked")) + "</label><input class='inp' id='a-checked' type='date' value='" + esc(a.lastChecked || "") + "'></div>" +
+    "<div class='field'><label class='fl'>" + esc(t("f_health")) + "</label><select class='inp' id='a-health'>" + ["unknown", "ok", "broken"].map(h => "<option value='" + h + "' " + ((a.healthStatus || "unknown") === h ? "selected" : "") + ">" + esc(t("health_" + h)) + "</option>").join("") + "</select></div></div>" +
     "</div>";
   $("#backBtn").addEventListener("click", () => { collectAffiliate(a); editingAffiliateId = null; go("affiliates"); });
   collectForm = () => collectAffiliate(a);
@@ -1595,6 +2308,7 @@ function renderAffiliateEditor(c){
 function collectAffiliate(a){
   a.name = $("#a-name").value.trim(); a.network = $("#a-network").value.trim();
   a.slug = slugify($("#a-slug").value || a.name); a.status = $("#a-status").value; a.url = $("#a-url").value.trim();
+  a.lastChecked = $("#a-checked").value; a.healthStatus = $("#a-health").value;
 }
 
 /* ---------------- Supporters ---------------- */
@@ -1652,7 +2366,11 @@ function renderComments(c){
       (x.verifiedSupporter ? "<span class='chip pub'>" + esc(t("verified_badge")) + "</span> " : "") + statusChip(x.status) + "</div>" +
       "<div class='meta'>" + esc(x.email || "") + " " + esc(t("private_note")) + " · " + esc(t("on_w")) + " /reviews/" + esc(x.articleSlug || "") + "/ · " + esc(x.createdAt || "") + "</div>" +
       "<div class='body'>" + esc(x.body) + "</div>" +
+      (x.officialReply ? "<div class='pv-lf' style='margin:6px 0 0'><span class='chip cat'>" + esc(t("off_badge")) + "</span><div style='margin-top:6px;white-space:pre-wrap'>" + esc(x.officialReply) + "</div><div class='meta'>" + esc(x.officialReplyAt || "") + " · " + esc(t("off_on")) + "</div></div>" : "") +
+      "<div class='offbox'></div>" +
       "<div class='acts'>" +
+      "<button class='btn sm' data-act='offreply'>" + esc(t("off_reply_btn")) + "</button>" +
+      (x.officialReply ? "<button class='btn sm danger' data-act='offdel'>" + esc(t("off_del")) + "</button>" : "") +
       (x.status !== "approved" ? "<button class='btn sm primary' data-act='approve'>" + esc(t("approve")) + "</button>" : "") +
       (x.status !== "rejected" ? "<button class='btn sm' data-act='reject'>" + esc(t("reject")) + "</button>" : "") +
       "<button class='btn sm' data-act='verify'>" + esc(t(x.verifiedSupporter ? "unverify_mark" : "verify_mark")) + "</button>" +
@@ -1666,6 +2384,19 @@ function renderComments(c){
       if (act === "approve"){ cm.status = "approved"; logAction("Comment approved: " + cm.id); }
       if (act === "reject"){ cm.status = "rejected"; logAction("Comment rejected: " + cm.id); }
       if (act === "verify"){ cm.verifiedSupporter = !cm.verifiedSupporter; logAction("Comment supporter mark " + (cm.verifiedSupporter ? "added" : "removed") + ": " + cm.id); }
+      if (act === "offreply"){
+        const box = $(".offbox", card);
+        box.innerHTML = "<div class='field' style='margin-top:10px'><label class='fl'>" + esc(t("off_badge")) + "</label><textarea class='inp' id='offTxt'>" + esc(cm.officialReply || "") + "</textarea></div><button class='btn sm primary' id='offSave'>" + esc(t("off_save")) + "</button>";
+        $("#offSave", box).addEventListener("click", () => {
+          cm.officialReply = $("#offTxt", box).value.trim();
+          cm.officialReplyAt = today();
+          if (!cm.officialReply){ delete cm.officialReply; delete cm.officialReplyAt; }
+          logAction("Official reply " + (cm.officialReply ? "saved" : "cleared") + ": " + cm.id);
+          markDirty(); render();
+        });
+        return;
+      }
+      if (act === "offdel"){ delete cm.officialReply; delete cm.officialReplyAt; logAction("Official reply deleted: " + cm.id); }
       if (act === "delete"){
         if (!await confirmDlg(t("del_comment_t"), t("del_comment_b"), t("delete"), "danger")) return;
         DATA.comments = DATA.comments.filter(x => x !== cm); logAction("Comment deleted: " + cm.id);
@@ -1795,7 +2526,7 @@ function renderBackup(c){
 function normalizeData(){
   DATA.settings = DATA.settings || {};
   DATA.settings.vpnProtection = DATA.settings.vpnProtection || { enabled: false, mode: "clicks" };
-  ["categories", "brands", "products", "articles", "deals", "affiliates", "supporters", "comments"].forEach(k => { if (!Array.isArray(DATA[k])) DATA[k] = []; });
+  ["categories", "brands", "products", "articles", "deals", "affiliates", "supporters", "comments", "subscribers", "tasks"].forEach(k => { if (!Array.isArray(DATA[k])) DATA[k] = []; });
   DATA.pages = DATA.pages || {};
 }
 
@@ -1811,5 +2542,366 @@ function renderActivity(c){
   $("#clearLog").addEventListener("click", () => { try { localStorage.removeItem(LS_LOG); } catch (e) {} render(); });
 }
 </script>
+<script>
+"use strict";
+/* ---------------- Media library (repo media/ via Contents API) ----------------
+   Ported from ShinobuTech's admin (listMedia / mediaUsage / renderMedia /
+   imgFieldHTML / pickMedia / uploadFile / compressImageBlob), adapted:
+   NP's media directory is media/ and usage is counted from product.image
+   references, guide ogImage/content references and page bodies.        */
+const MEDIA_DIR = "media";
+let mediaCache = null;
+let mediaLoadError = false;
+let uploadOriginal = false;
+let FEED_CACHE = {};
+function fmtSize(n){ if (n == null) return ""; if (n < 1024) return n + " B"; if (n < 1048576) return Math.round(n / 102.4) / 10 + " KB"; return Math.round(n / 104857.6) / 10 + " MB"; }
+function bufToB64(buf){
+  const bytes = new Uint8Array(buf); let out = "";
+  for (let i = 0; i < bytes.length; i += 32768) out += String.fromCharCode.apply(null, bytes.subarray(i, i + 32768));
+  return btoa(out);
+}
+async function compressImageBlob(blob, force){
+  if (!blob || !/^image\//.test(blob.type || "")) return null;
+  if (uploadOriginal && !force) return null;
+  let bmp;
+  try { bmp = await createImageBitmap(blob); }
+  catch (e) {
+    try {
+      const url = URL.createObjectURL(blob);
+      bmp = await new Promise((res, rej) => { const im = new Image(); im.onload = () => res(im); im.onerror = rej; im.src = url; });
+      setTimeout(() => URL.revokeObjectURL(url), 4000);
+    } catch (e2) { return null; }
+  }
+  const w = bmp.width, h = bmp.height;
+  if (!w || !h) return null;
+  const scale = Math.min(1, 1600 / Math.max(w, h));
+  if (scale === 1 && blob.size < 350000) return null;
+  const cw = Math.max(1, Math.round(w * scale)), chh = Math.max(1, Math.round(h * scale));
+  const cv = document.createElement("canvas"); cv.width = cw; cv.height = chh;
+  const ctx = cv.getContext("2d");
+  if (blob.type === "image/jpeg"){ ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, cw, chh); }
+  ctx.drawImage(bmp, 0, 0, cw, chh);
+  if (bmp.close) bmp.close();
+  const toBlob = type => new Promise(res => { try { cv.toBlob(b => res(b), type, 0.82); } catch (e) { res(null); } });
+  let out = await toBlob("image/webp"), ext = "webp";
+  if (out && out.type !== "image/webp"){ out = null; ext = ""; }
+  if (!out){
+    if (blob.type === "image/jpeg" || blob.type === "image/webp"){ out = await toBlob("image/jpeg"); ext = "jpg"; }
+    else return null;
+  }
+  if (!out) return null;
+  if (out.size >= blob.size && scale === 1) return null;
+  return { blob: out, ext: ext, orig: blob.size, size: out.size };
+}
+async function uploadFile(file){
+  let blob = file, name = file.name, note = null;
+  if (file.type && file.type.indexOf("image/") === 0){
+    const r = await compressImageBlob(file, false);
+    if (r){ blob = r.blob; note = r; name = name.replace(/\.[^.]+$/, "") + "." + r.ext; }
+  }
+  const buf = await blob.arrayBuffer();
+  const safe = name.replace(/[^\w.\-]+/g, "-");
+  const path = MEDIA_DIR + "/" + Date.now() + "-" + safe;
+  await gh("/repos/" + REPO + "/contents/" + path, { method: "PUT", headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ message: "Media: upload " + safe, branch: BRANCH, content: bufToB64(buf) }) });
+  mediaCache = null;
+  if (note) toast(t("cmp_done") + ": " + fmtSize(note.orig) + " → " + fmtSize(note.size), "ok");
+  return "/" + path;
+}
+async function listMedia(){
+  if (mediaCache) return mediaCache;
+  try {
+    const items = await gh("/repos/" + REPO + "/contents/" + MEDIA_DIR + "?ref=" + BRANCH);
+    mediaLoadError = false;
+    mediaCache = (Array.isArray(items) ? items : []).filter(x => x.type === "file" && x.name !== ".gitkeep");
+  } catch (e) { mediaLoadError = true; return []; }
+  return mediaCache;
+}
+function mediaUsedLabels(m){
+  const labels = [];
+  DATA.products.forEach(pr => { if (pr.image && String(pr.image).includes(m.path)) labels.push(t("md_used_product") + ": " + pr.name); });
+  DATA.articles.forEach(a => { if ((a.ogImage && String(a.ogImage).includes(m.path)) || String(a.content || "").includes(m.path)) labels.push(t("md_used_guide") + ": " + (a.title || a.slug)); });
+  Object.keys(DATA.pages || {}).forEach(k => { if (String(DATA.pages[k].body || "").includes(m.path)) labels.push(t("md_used_page") + ": /" + k + "/"); });
+  return labels;
+}
+function imgFieldHTML(prefix, label, val){
+  return "<div class='field'><label class='fl'>" + esc(label) + "</label>" +
+    "<div style='display:flex;gap:8px;align-items:center;flex-wrap:wrap'>" +
+    "<img id='" + prefix + "Prev' src='" + esc(val || "") + "' alt='' style='width:64px;height:44px;object-fit:cover;border:1px solid var(--line);border-radius:8px;background:var(--paper2);" + (val ? "" : "display:none") + "'>" +
+    "<input class='inp mono' id='" + prefix + "Url' dir='ltr' style='flex:1;min-width:180px' value='" + esc(val || "") + "' placeholder='/media/…'>" +
+    "<button type='button' class='btn sm' id='" + prefix + "Pick'>" + esc(t("pick_btn")) + "</button>" +
+    "<button type='button' class='btn sm' id='" + prefix + "Up'>" + esc(t("upload_btn")) + "</button>" +
+    "<button type='button' class='btn sm' id='" + prefix + "Clear'>" + esc(t("clear_btn")) + "</button>" +
+    "<input type='file' id='" + prefix + "File' accept='image/*' class='hidden'>" +
+    "</div></div>";
+}
+function bindImgField(prefix, onchg){
+  const inp = document.getElementById(prefix + "Url"); if (!inp) return;
+  const prev = document.getElementById(prefix + "Prev");
+  const set = v => { inp.value = v; if (prev){ if (v){ prev.src = v; prev.style.display = ""; } else prev.style.display = "none"; } markDirty(); if (onchg) onchg(v); };
+  inp.addEventListener("input", () => { if (prev){ if (inp.value.trim()){ prev.src = inp.value.trim(); prev.style.display = ""; } else prev.style.display = "none"; } if (onchg) onchg(inp.value.trim()); });
+  const pk = document.getElementById(prefix + "Pick"); if (pk) pk.addEventListener("click", () => pickMedia(url => set(url)));
+  const up = document.getElementById(prefix + "Up"); const fi = document.getElementById(prefix + "File");
+  if (up && fi){ up.addEventListener("click", () => fi.click()); fi.addEventListener("change", async () => { const f = fi.files[0]; if (!f) return; try { const url = await uploadFile(f); set(url); toast(t("md_up_done"), "ok"); } catch (e) { toast(t("save_failed") + e.message, "err"); } }); }
+  const cl = document.getElementById(prefix + "Clear"); if (cl) cl.addEventListener("click", () => set(""));
+}
+async function pickMedia(cb){
+  const root = $("#modalRoot");
+  root.innerHTML = "<div class='modal-bg'><div class='modal' style='max-width:560px'><h3>" + esc(t("md_pick_t")) + "</h3><div id='pmGrid'><div class='skel'></div></div>" +
+    "<label class='checkline'><input type='checkbox' id='pmOrig'> " + esc(t("orig_w")) + "</label>" +
+    "<div class='row' style='margin-top:14px'><button class='btn primary' id='pmUp'>" + esc(t("pm_up")) + "</button><button class='btn' id='pmClose'>" + esc(t("md_close")) + "</button></div></div></div>";
+  const close = () => { root.innerHTML = ""; };
+  $("#pmClose").onclick = close;
+  $(".modal-bg", root).onclick = e => { if (e.target.classList.contains("modal-bg")) close(); };
+  $("#pmOrig").addEventListener("change", e => { uploadOriginal = e.target.checked; });
+  $("#pmUp").onclick = () => {
+    const fi = document.createElement("input"); fi.type = "file"; fi.accept = "image/*";
+    fi.addEventListener("change", async () => { const f = fi.files[0]; if (!f) return; try { const url = await uploadFile(f); close(); cb(url); } catch (e) { toast(t("save_failed") + e.message, "err"); } });
+    fi.click();
+  };
+  const items = await listMedia();
+  const g = $("#pmGrid"); if (!g) return;
+  if (!items.length){ g.innerHTML = "<div class='empty'>" + esc(t("md_none")) + "</div>"; return; }
+  g.innerHTML = "<div class='media-grid'>" + items.map(m => "<div class='media-item'><img src='" + esc(m.download_url || "") + "' alt=''><div class='mi-b'><div class='mi-n'>" + esc(m.name) + "</div><div class='mi-size'>" + esc(fmtSize(m.size)) + "</div><button class='btn sm primary' data-pick='" + esc("/" + m.path) + "' style='margin-top:7px'>" + esc(t("md_pick")) + "</button></div></div>").join("") + "</div>";
+  $$("[data-pick]", g).forEach(b => b.onclick = () => { close(); cb(b.dataset.pick); });
+}
+async function renderMedia(c){
+  c.innerHTML = "<div class='toolbar'><span class='grow'></span>" +
+    "<button class='btn' id='mdRefresh'>" + esc(t("md_refresh")) + "</button>" +
+    "<button class='btn primary' id='mdUpBtn'>" + esc(t("md_upload")) + "</button>" +
+    "<input type='file' id='mdFile' accept='image/*' class='hidden'></div><div id='mdGrid'><div class='skel'></div><div class='skel'></div></div>";
+  $("#mdRefresh").addEventListener("click", () => { mediaCache = null; renderMedia(c); });
+  $("#mdUpBtn").addEventListener("click", () => $("#mdFile").click());
+  $("#mdFile").addEventListener("change", async e => {
+    const f = e.target.files[0]; if (!f) return;
+    try { await uploadFile(f); toast(t("md_up_done"), "ok"); renderMedia(c); }
+    catch (err) { toast(t("save_failed") + err.message, "err"); }
+  });
+  const items = await listMedia();
+  if (section !== "media") return;
+  const grid = $("#mdGrid"); if (!grid) return;
+  if (mediaLoadError || !items.length){ grid.innerHTML = "<div class='empty'>" + esc(t("md_empty")) + "</div>"; return; }
+  grid.innerHTML = "<div class='media-grid'>" + items.map(m => {
+    const uses = mediaUsedLabels(m);
+    return "<div class='media-item'><img src='" + esc(m.download_url || "") + "' alt=''><div class='mi-b'><div class='mi-n'>" + esc(m.name) + "</div>" +
+      "<div class='mi-size'>" + esc(fmtSize(m.size)) + " · /" + esc(m.path) + "</div>" +
+      "<div class='used-in'>" + (uses.length ? uses.map(esc).join("<br>") : esc(t("md_unused"))) + "</div>" +
+      "<button class='btn sm danger' data-mdel='" + esc(m.name) + "' data-msha='" + esc(m.sha) + "' style='margin-top:7px'>" + esc(t("delete")) + "</button></div></div>";
+  }).join("") + "</div>";
+  $$("[data-mdel]", grid).forEach(b => b.addEventListener("click", async () => {
+    if (!await confirmDlg(t("md_del_t"), t("md_del_b"), t("delete"), "danger")) return;
+    try {
+      await gh("/repos/" + REPO + "/contents/" + MEDIA_DIR + "/" + encodeURIComponent(b.dataset.mdel), { method: "DELETE", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ message: "Media: delete " + b.dataset.mdel, branch: BRANCH, sha: b.dataset.msha }) });
+      mediaCache = null;
+      logAction("Media deleted: " + b.dataset.mdel);
+      renderMedia(c);
+    } catch (e) { toast(t("save_failed") + e.message, "err"); }
+  }));
+}
+
+/* ---------------- Tasks ledger (data.tasks) ---------------- */
+const SEED_TASKS = [
+  { id: "fix-1", title: "Verify prices on the headphones guide", note: "Re-check retailer prices and priceCheckedAt before publishing.", status: "todo" },
+  { id: "fix-2", title: "Add the first affiliate registry entries", note: "Registry starts empty on purpose; /go/ pages exist only for active entries with a destination URL.", status: "todo" },
+  { id: "fix-3", title: "Connect the Phase 3 Worker", note: "Live comment intake + newsletter collection move off data.json then.", status: "todo" }
+];
+function seedTasks(){ return JSON.parse(JSON.stringify(SEED_TASKS)); }
+function taskStatus(st){
+  if (st === "doing") return { cls: "doing", label: t("tk_doing"), next: "done" };
+  if (st === "done") return { cls: "done", label: t("tk_done"), next: "todo" };
+  return { cls: "todo", label: t("tk_todo"), next: "doing" };
+}
+function taskForm(id){
+  const tk = id ? (DATA.tasks || []).find(x => x.id === id) : null;
+  const root = $("#modalRoot");
+  root.innerHTML = "<div class='modal-bg'><div class='modal'><h3>" + esc(tk ? t("edit") : t("tk_new")) + "</h3>" +
+    "<div class='field'><label class='fl'>" + esc(t("tk_title_l")) + "</label><input class='inp' id='tkTitle' value='" + esc(tk ? tk.title : "") + "'></div>" +
+    "<div class='field'><label class='fl'>" + esc(t("tk_note_l")) + "</label><textarea class='inp' id='tkNote'>" + esc(tk ? (tk.note || "") : "") + "</textarea></div>" +
+    "<div class='field'><label class='fl'>" + esc(t("f_status")) + "</label><select class='inp' id='tkStatus'>" + ["todo", "doing", "done"].map(x => "<option value='" + x + "' " + ((tk ? tk.status : "todo") === x ? "selected" : "") + ">" + esc(t("tk_" + x)) + "</option>").join("") + "</select></div>" +
+    "<div class='row'><button class='btn primary' id='tkSave'>" + esc(t("save")) + "</button><button class='btn' id='tkCancel'>" + esc(t("cancel")) + "</button></div></div></div>";
+  const close = () => { root.innerHTML = ""; };
+  $("#tkCancel").onclick = close;
+  $(".modal-bg", root).onclick = e => { if (e.target.classList.contains("modal-bg")) close(); };
+  $("#tkSave").onclick = () => {
+    const title = $("#tkTitle").value.trim(); if (!title) return;
+    if (tk){ tk.title = title; tk.note = $("#tkNote").value.trim(); tk.status = $("#tkStatus").value; }
+    else DATA.tasks.push({ id: "task-" + Date.now().toString(36), title: title, note: $("#tkNote").value.trim(), status: $("#tkStatus").value });
+    logAction("Task saved: " + title);
+    setDirty(true); close(); render();
+    toast(t("tk_saved") + t("remind"), "ok");
+  };
+}
+function renderTasks(c){
+  const counts = { todo: 0, doing: 0, done: 0 };
+  (DATA.tasks || []).forEach(tk => { if (counts[tk.status] != null) counts[tk.status]++; });
+  c.innerHTML =
+    "<div class='note'>✅ " + esc(t("tk_note")) + "</div>" +
+    "<div class='stats'>" +
+    "<div class='stat'><div class='n'>" + (DATA.tasks || []).length + "</div><div class='l'>" + esc(t("tk_total")) + "</div></div>" +
+    "<div class='stat'><div class='n'>" + counts.doing + "</div><div class='l'>" + esc(t("tk_doing")) + "</div></div>" +
+    "<div class='stat'><div class='n'>" + counts.done + "</div><div class='l'>" + esc(t("tk_done")) + "</div></div>" +
+    "<div class='stat'><div class='n'>" + counts.todo + "</div><div class='l'>" + esc(t("tk_todo")) + "</div></div></div>" +
+    "<div class='toolbar'><div class='grow' style='font-weight:600'>" + esc(t("tk_list")) + "</div>" +
+    (!(DATA.tasks || []).length ? "<button class='btn' id='tkSeed'>" + esc(t("tk_seed")) + "</button>" : "") +
+    "<button class='btn primary' id='tkNew'>" + esc(t("tk_new")) + "</button></div>" +
+    "<div id='tkList'></div><div class='hint'>" + esc(t("tk_hint")) + "</div>";
+  const list = $("#tkList");
+  const draw = () => {
+    list.innerHTML = "";
+    if (!DATA.tasks.length){ list.innerHTML = "<div class='empty'>" + esc(t("tk_empty")) + "</div>"; return; }
+    DATA.tasks.forEach(tk => {
+      const st = taskStatus(tk.status);
+      const row = document.createElement("div"); row.className = "task-row";
+      row.innerHTML = "<div class='tt'><b dir='auto'>" + esc(tk.title) + "</b>" + (tk.note ? "<div class='nt' dir='auto'>" + esc(tk.note) + "</div>" : "") + "</div>" +
+        "<button class='chip " + st.cls + "' data-act='cycle' title='" + esc(t("tk_cycle")) + "'>" + esc(st.label) + "</button>" +
+        "<div style='display:flex;gap:6px;flex:none'><button class='btn sm' data-act='edit'>" + esc(t("edit")) + "</button><button class='btn sm danger' data-act='del'>" + esc(t("delete")) + "</button></div>";
+      row.querySelector("[data-act='cycle']").onclick = () => { tk.status = st.next; setDirty(true); draw(); renderTasksHead(c); };
+      row.querySelector("[data-act='edit']").onclick = () => taskForm(tk.id);
+      row.querySelector("[data-act='del']").onclick = async () => {
+        if (await confirmDlg(t("tk_del_t"), t("tk_del_b1") + tk.title + t("tk_del_b2"), t("delete"), "danger")){
+          DATA.tasks = DATA.tasks.filter(x => x.id !== tk.id); setDirty(true); render();
+          toast(t("tk_deleted") + t("remind"));
+        }
+      };
+      list.appendChild(row);
+    });
+  };
+  function renderTasksHead(){ /* counts refresh on next full render */ }
+  $("#tkNew").onclick = () => taskForm(null);
+  const seedBtn = $("#tkSeed");
+  if (seedBtn) seedBtn.onclick = () => { DATA.tasks = seedTasks(); setDirty(true); render(); toast(t("tk_saved") + t("remind"), "ok"); };
+  draw();
+}
+
+/* ---------------- Newsletter (data.subscribers) ---------------- */
+let nlQ = "";
+function renderNewsletter(c){
+  const subs = (DATA.subscribers || []).slice().reverse();
+  c.innerHTML =
+    "<div class='nl-note'>📬 " + esc(t("nl_note")) + "</div>" +
+    "<div class='card'><div class='kvline'><b>" + subs.length + "</b><span>" + esc(t("nl_total")) + "</span></div>" +
+    "<div style='display:flex;gap:9px;flex-wrap:wrap;margin-top:12px'><button class='btn primary' id='nlCsv'>" + esc(t("nl_export")) + "</button></div></div>" +
+    "<div class='toolbar'><div class='grow'><input class='inp' id='nlQ' type='search' data-nodirty placeholder='" + esc(t("nl_search_ph")) + "' value='" + esc(nlQ) + "'></div></div>" +
+    "<div id='nlList'></div>";
+  const draw = () => {
+    const box = $("#nlList"); if (!box) return;
+    if (!subs.length){ box.innerHTML = "<div class='empty'>" + esc(t("nl_none")) + "</div>"; return; }
+    const q = nlQ.trim().toLowerCase();
+    const rows = subs.filter(x => !q || String(x.email || "").toLowerCase().includes(q));
+    if (!rows.length){ box.innerHTML = "<div class='empty'>" + esc(t("nl_no_match")) + "</div>"; return; }
+    box.innerHTML = rows.map(x =>
+      "<div class='task-row'><div class='tt'><b dir='ltr'>" + esc(x.email || "") + "</b><div class='nt'><span dir='ltr'>" + esc(x.date || x.ts || x.subscribedAt || "") + "</span>" +
+      (x.source ? " · " + esc(x.source) : "") + (x.status && x.status !== "subscribed" ? " · " + esc(x.status) : "") + "</div></div>" +
+      "<div><button class='btn sm danger' data-nldel='" + esc(x.email || "") + "'>" + esc(t("delete")) + "</button></div></div>").join("");
+    $$("[data-nldel]", box).forEach(b => b.addEventListener("click", async () => {
+      if (!await confirmDlg(t("nl_del_t"), t("nl_del_b"), t("delete"), "danger")) return;
+      DATA.subscribers = DATA.subscribers.filter(x => x.email !== b.dataset.nldel);
+      logAction("Subscriber deleted: " + b.dataset.nldel);
+      setDirty(true); render();
+      toast(t("nl_deleted_ok"), "ok");
+    }));
+  };
+  $("#nlQ").addEventListener("input", e => { nlQ = e.target.value; draw(); });
+  $("#nlCsv").onclick = () => {
+    const cell = v => '"' + String(v == null ? "" : v).replace(/"/g, '""') + '"';
+    const lines = ["email,date,source,status"].concat((DATA.subscribers || []).map(x => [x.email, x.date || x.ts || x.subscribedAt || "", x.source || "", x.status || "subscribed"].map(cell).join(",")));
+    downloadFile("subscribers.csv", "\ufeff" + lines.join("\r\n"), "text/csv;charset=utf-8");
+    logAction("Exported subscribers CSV");
+  };
+  draw();
+}
+
+/* ---------------- Feeds (stats / trends / news shells) ---------------- */
+async function loadFeed(name){
+  if (name in FEED_CACHE) return FEED_CACHE[name];
+  try {
+    const f = await gh("/repos/" + REPO + "/contents/feeds/" + name + "?ref=" + BRANCH);
+    FEED_CACHE[name] = JSON.parse(b64dec(f.content));
+  } catch (e) { FEED_CACHE[name] = null; }
+  return FEED_CACHE[name];
+}
+function feedNotConfiguredHTML(){
+  return "<div class='feed-nc'><h3 style='margin-bottom:8px'>" + esc(t("feed_nc_t")) + "</h3><p>" + esc(t("feed_nc_b")) + "</p></div>";
+}
+function feedItemsOf(data){
+  if (Array.isArray(data)) return data;
+  if (data && Array.isArray(data.items)) return data.items;
+  if (data && Array.isArray(data.headlines)) return data.headlines;
+  return null;
+}
+function renderFeedList(c, data){
+  const items = feedItemsOf(data);
+  if (!items) { c.innerHTML = feedNotConfiguredHTML(); return; }
+  c.innerHTML = "<p class='hint' style='margin-bottom:12px'>" + items.length + " " + esc(t("feed_items")) + "</p>" +
+    (items.length ? items.map(x => {
+      const title = x.title || x.name || x.headline || x.keyword || "";
+      const meta = [x.source || x.site || "", x.date || x.time || x.publishedAt || ""].filter(Boolean).join(" · ");
+      const url = x.url || x.link || "";
+      return "<div class='task-row'><div class='tt'><b dir='auto'>" + (url ? "<a href='" + esc(url) + "' target='_blank' rel='noopener'>" + esc(title) + "</a>" : esc(title)) + "</b>" +
+        (meta ? "<div class='nt'>" + esc(meta) + "</div>" : "") + "</div></div>";
+    }).join("") : "<div class='empty'>" + esc(t("no_results")) + "</div>");
+}
+async function renderNews(c){
+  c.innerHTML = "<div class='skel'></div><div class='skel'></div>";
+  const data = await loadFeed("news.json");
+  if (section !== "news") return;
+  if (!data){ c.innerHTML = feedNotConfiguredHTML(); return; }
+  renderFeedList(c, data);
+}
+async function renderTrends(c){
+  c.innerHTML = "<div class='skel'></div><div class='skel'></div>";
+  const data = await loadFeed("trends.json");
+  if (section !== "trends") return;
+  if (!data){ c.innerHTML = feedNotConfiguredHTML(); return; }
+  renderFeedList(c, data);
+}
+async function renderStats(c){
+  const A = DATA.articles, P = DATA.products;
+  const words = A.reduce((n, a) => n + wordCountText(a.content || ""), 0);
+  const byStatus = GUIDE_STATUSES.map(st => "<div class='kvline'><b>" + esc(t(st)) + "</b><span>" + A.filter(a => a.status === st).length + "</span></div>").join("");
+  const byRs = RS_STATUSES.map(rs => "<div class='kvline'><b>" + esc(t("rs_" + rs)) + "</b><span>" + P.filter(x => (x.researchStatus || "researching") === rs).length + "</span></div>").join("");
+  const catRows = DATA.categories.map(cat => "<div class='kvline'><b>" + esc(cat.name) + "</b><span>" + A.filter(a => a.categorySlug === cat.slug).length + "</span></div>").join("");
+  c.innerHTML =
+    "<div class='card'><h3>" + esc(t("stx_content_t")) + "</h3>" +
+    "<div class='kvline'><b>" + esc(t("stx_words")) + "</b><span>" + words + "</span></div>" +
+    "<div class='kvline'><b>" + esc(t("st_articles")) + "</b><span>" + A.length + "</span></div>" +
+    "<div class='kvline'><b>" + esc(t("st_products")) + "</b><span>" + P.length + "</span></div>" +
+    "<div class='kvline'><b>" + esc(t("nl_total")) + "</b><span>" + (DATA.subscribers || []).length + "</span></div></div>" +
+    "<div class='grid2'><div class='card'><h3>" + esc(t("stx_by_status")) + "</h3>" + byStatus + "</div>" +
+    "<div class='card'><h3>" + esc(t("stx_by_rs")) + "</h3>" + byRs + "</div></div>" +
+    "<div class='card'><h3>" + esc(t("stx_cats_t")) + "</h3>" + catRows + "</div>" +
+    "<div class='card'><h3>" + esc(t("stx_traffic_t")) + "</h3><div id='stxTraffic'><div class='skel'></div></div></div>";
+  const st = await loadFeed("stats.json");
+  const box = $("#stxTraffic");
+  if (!box || section !== "stats") return;
+  if (!st){ box.innerHTML = feedNotConfiguredHTML(); return; }
+  const rows = Object.keys(st).filter(k => typeof st[k] !== "object").map(k => "<div class='kvline'><b>" + esc(k) + "</b><span>" + esc(st[k]) + "</span></div>").join("");
+  box.innerHTML = rows || feedNotConfiguredHTML();
+}
+
+/* ---------------- Systems ---------------- */
+async function renderSystems(c){
+  const stamp = new Date().toLocaleTimeString(LANG === "en" ? "en-GB" : "ar-MA", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+  const kv = (k, v) => "<div class='kvline'><b>" + esc(k) + "</b><span>" + esc(v) + "</span></div>";
+  c.innerHTML =
+    "<div class='grid2'><div class='card'><h3>🗄️ " + esc(t("sys_repo_t")) + "</h3>" +
+    kv("Repository", REPO) + kv("Branch", BRANCH) + kv("Data file", DATA_PATH) +
+    kv("Publishing", "GitHub → Cloudflare Pages (auto-deploy on commit)") +
+    kv("Token", "Fine-grained, localStorage only, sent only to the GitHub API") + "</div>" +
+    "<div class='card'><h3>💾 " + esc(t("sys_data_t")) + "</h3>" +
+    kv("Guides", DATA.articles.length) + kv("Products", DATA.products.length) + kv("Comments", (DATA.comments || []).length + " (in data.json)") +
+    kv("Subscribers", (DATA.subscribers || []).length + " (in data.json)") + kv("Tasks", (DATA.tasks || []).length + " (in data.json)") +
+    kv("Media", MEDIA_DIR + "/ (GitHub Contents API)") + "</div></div>" +
+    "<div class='card'><h3>🛰️ " + esc(t("sys_feeds_t")) + "</h3><div id='sysFeeds'><div class='skel'></div></div></div>" +
+    "<div class='card'><h3>📏 " + esc(t("sys_limits_t")) + "</h3><p style='color:var(--ink2);font-size:14px;line-height:1.7'>" + esc(t("sys_limits_b")) + "</p></div>" +
+    "<div class='hint'>" + esc(t("sys_checked")) + ": <span dir='ltr'>" + esc(stamp) + "</span></div>";
+  const names = ["stats.json", "trends.json", "news.json"];
+  const res = await Promise.all(names.map(n => loadFeed(n)));
+  const box = $("#sysFeeds");
+  if (!box || section !== "systems") return;
+  box.innerHTML = names.map((n, i) => kv("feeds/" + n, res[i] ? "✓ " + t("active") : "— " + t("feed_nc_t"))).join("");
+}
+</script>
+
 </body>
 </html>
