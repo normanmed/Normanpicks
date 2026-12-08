@@ -18,6 +18,7 @@
       "id": "cat-tech",
       "slug": "tech-audio",
       "name": "Tech & Audio",
+      "iconName": "headphones",
       "description": "Headphones, speakers, laptops and personal gadgets, compared on official specifications, manufacturer data and verified owner feedback.",
       "subcategories": [
         "Noise-Canceling Headphones",
@@ -31,6 +32,7 @@
       "id": "cat-kitchen",
       "slug": "kitchen-appliances",
       "name": "Kitchen & Dining",
+      "iconName": "chef-hat",
       "description": "Espresso machines, stand mixers, blenders, knives and cookware, compared on published specifications, capacity and power data, and what verified owners report after months of use.",
       "subcategories": [
         "Espresso Machines",
@@ -44,6 +46,7 @@
       "id": "cat-home",
       "slug": "home-office",
       "name": "Home & Office",
+      "iconName": "briefcase",
       "description": "Ergonomic chairs, standing desks, robot vacuums and air purifiers, compared on adjustability, published performance data and verified owner feedback.",
       "subcategories": [
         "Ergonomic Chairs",
@@ -57,6 +60,7 @@
       "id": "cat-sleep",
       "slug": "sleep-bedding",
       "name": "Sleep & Bedding",
+      "iconName": "bed-double",
       "description": "Mattresses, pillows, sheets and sleep trackers, compared on materials, published specifications and verified owner feedback.",
       "subcategories": [
         "Memory Foam Mattresses",
