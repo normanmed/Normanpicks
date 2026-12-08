@@ -1,0 +1,979 @@
+{
+  "settings": {
+    "siteName": "NormanPicks",
+    "tagline": "We research. You save.",
+    "baseUrl": "https://normanpicks.com",
+    "description": "NormanPicks is a research-based buying guide. We compare products on official specifications, manufacturer data and verified owner feedback, and we tell you exactly how we reached every pick.",
+    "contactEmail": "",
+    "amazonTag": "",
+    "kofiUrl": "",
+    "vpnProtection": {
+      "enabled": true,
+      "mode": "clicks"
+    },
+    "affiliateDisclosure": "NormanPicks is reader-supported. When you buy through links on our site, we may earn an affiliate commission at no extra cost to you. Commissions never influence our recommendations."
+  },
+  "categories": [
+    {
+      "id": "cat-tech",
+      "slug": "tech-audio",
+      "name": "Tech & Audio",
+      "description": "Headphones, speakers, laptops and personal gadgets, compared on official specifications, manufacturer data and verified owner feedback.",
+      "subcategories": [
+        "Noise-Canceling Headphones",
+        "Wireless Earbuds",
+        "Laptops",
+        "OLED TVs",
+        "Smart Home Hubs"
+      ]
+    },
+    {
+      "id": "cat-kitchen",
+      "slug": "kitchen-appliances",
+      "name": "Kitchen & Dining",
+      "description": "Espresso machines, stand mixers, blenders, knives and cookware, compared on published specifications, capacity and power data, and what verified owners report after months of use.",
+      "subcategories": [
+        "Espresso Machines",
+        "Stand Mixers",
+        "Blenders",
+        "Chef Knives",
+        "Air Fryers"
+      ]
+    },
+    {
+      "id": "cat-home",
+      "slug": "home-office",
+      "name": "Home & Office",
+      "description": "Ergonomic chairs, standing desks, robot vacuums and air purifiers, compared on adjustability, published performance data and verified owner feedback.",
+      "subcategories": [
+        "Ergonomic Chairs",
+        "Standing Desks",
+        "Robot Vacuums",
+        "Air Purifiers",
+        "Mattresses"
+      ]
+    },
+    {
+      "id": "cat-sleep",
+      "slug": "sleep-bedding",
+      "name": "Sleep & Bedding",
+      "description": "Mattresses, pillows, sheets and sleep trackers, compared on materials, published specifications and verified owner feedback.",
+      "subcategories": [
+        "Memory Foam Mattresses",
+        "Hybrid Mattresses",
+        "Pillows",
+        "Linen Sheets"
+      ]
+    },
+    {
+      "id": "cat-appliances",
+      "slug": "appliances",
+      "name": "Appliances",
+      "iconName": "washing-machine",
+      "description": "Vacuum cleaners, robot vacuums, air purifiers, washers, dryers and refrigerators, compared on published capacity, power and noise data and what verified owners report after months at home. Guides here are researched the same way as everywhere on NormanPicks: official specifications, manufacturer data and verified owner feedback, cross-checked before any pick is made.",
+      "subcategories": [
+        "Vacuum Cleaners",
+        "Robot Vacuums",
+        "Air Purifiers",
+        "Washers & Dryers",
+        "Refrigerators",
+        "Fans & Air Cooling"
+      ]
+    },
+    {
+      "id": "cat-home-living",
+      "slug": "home-living",
+      "name": "Home & Living",
+      "iconName": "sofa",
+      "description": "Furniture, lighting, storage and decor for the rooms you live in, compared on materials, dimensions and construction data and verified owner feedback on how pieces hold up in daily use. Guides here are researched the same way as everywhere on NormanPicks: official specifications, manufacturer data and verified owner feedback, cross-checked before any pick is made.",
+      "subcategories": [
+        "Furniture",
+        "Lighting",
+        "Storage & Organization",
+        "Decor & Rugs",
+        "Curtains & Window Treatments",
+        "Home Fragrance"
+      ]
+    },
+    {
+      "id": "cat-cleaning",
+      "slug": "cleaning-laundry",
+      "name": "Cleaning & Laundry",
+      "iconName": "sparkles",
+      "description": "Cleaning tools, steam cleaners, detergents and laundry care, compared on published ingredients and performance data and verified owner feedback — including what actually works on real messes. Guides here are researched the same way as everywhere on NormanPicks: official specifications, manufacturer data and verified owner feedback, cross-checked before any pick is made.",
+      "subcategories": [
+        "Cleaning Tools",
+        "Steam Cleaners",
+        "Laundry Detergent",
+        "Ironing & Garment Care",
+        "Cleaning Supplies"
+      ]
+    },
+    {
+      "id": "cat-bath-body",
+      "slug": "bath-body",
+      "name": "Bath & Body",
+      "iconName": "bath",
+      "description": "Shower and bath fixtures, towels, grooming tools and personal care appliances, compared on materials, published specifications and verified owner feedback on comfort and durability. Guides here are researched the same way as everywhere on NormanPicks: official specifications, manufacturer data and verified owner feedback, cross-checked before any pick is made.",
+      "subcategories": [
+        "Shower & Bath Fixtures",
+        "Bath Towels",
+        "Grooming Tools",
+        "Personal Care Appliances",
+        "Bathroom Storage"
+      ]
+    },
+    {
+      "id": "cat-health-fitness",
+      "slug": "health-fitness",
+      "name": "Health & Fitness",
+      "iconName": "heart-pulse",
+      "description": "Home fitness gear, recovery tools, oral care and health tech, compared on published specifications and safety data and verified owner feedback — with no medical claims beyond what the sources support. Guides here are researched the same way as everywhere on NormanPicks: official specifications, manufacturer data and verified owner feedback, cross-checked before any pick is made.",
+      "subcategories": [
+        "Fitness Gear",
+        "Recovery & Massage",
+        "Oral Care",
+        "Health Tech",
+        "Scales & Monitors"
+      ]
+    },
+    {
+      "id": "cat-style-beauty",
+      "slug": "style-beauty",
+      "name": "Style & Beauty",
+      "iconName": "shirt",
+      "description": "Clothing basics, shoes, skincare, hair care and fragrances, compared on materials and ingredient lists, sizing data and verified owner feedback on fit, wear and results over time. Guides here are researched the same way as everywhere on NormanPicks: official specifications, manufacturer data and verified owner feedback, cross-checked before any pick is made.",
+      "subcategories": [
+        "Clothing Basics",
+        "Shoes & Sneakers",
+        "Skincare",
+        "Hair Care",
+        "Fragrances"
+      ]
+    },
+    {
+      "id": "cat-outdoors-garden",
+      "slug": "outdoors-garden",
+      "name": "Outdoors & Garden",
+      "iconName": "sprout",
+      "description": "Patio furniture, gardening tools, grills and outdoor gear, compared on materials, weather-resistance data and verified owner feedback across seasons of use. Guides here are researched the same way as everywhere on NormanPicks: official specifications, manufacturer data and verified owner feedback, cross-checked before any pick is made.",
+      "subcategories": [
+        "Patio Furniture",
+        "Gardening Tools",
+        "Grills & Outdoor Cooking",
+        "Outdoor Gear",
+        "Lawn Care"
+      ]
+    },
+    {
+      "id": "cat-travel",
+      "slug": "travel",
+      "name": "Travel & Luggage",
+      "iconName": "luggage",
+      "description": "Suitcases, backpacks and travel accessories, compared on dimensions, weight, materials and warranty terms and verified owner feedback from people who actually travel with them. Guides here are researched the same way as everywhere on NormanPicks: official specifications, manufacturer data and verified owner feedback, cross-checked before any pick is made.",
+      "subcategories": [
+        "Suitcases & Luggage",
+        "Backpacks",
+        "Travel Accessories",
+        "Packing & Organization",
+        "Travel Pillows"
+      ]
+    },
+    {
+      "id": "cat-pets",
+      "slug": "pets",
+      "name": "Pets",
+      "iconName": "paw-print",
+      "description": "Gear for dogs and cats — feeding, beds, carriers and pet tech — compared on materials, safety data and verified owner feedback, with pick reasoning that puts the animal's welfare first. Guides here are researched the same way as everywhere on NormanPicks: official specifications, manufacturer data and verified owner feedback, cross-checked before any pick is made.",
+      "subcategories": [
+        "Dog Supplies",
+        "Cat Supplies",
+        "Pet Tech",
+        "Feeding & Watering",
+        "Pet Beds & Furniture"
+      ]
+    },
+    {
+      "id": "cat-baby-kids",
+      "slug": "baby-kids",
+      "name": "Baby & Kids",
+      "iconName": "baby",
+      "description": "Baby gear, nursery furniture, safety equipment and toys, compared on published safety standards and certifications, materials and verified parent feedback. Safety sources come first in every guide here. Guides here are researched the same way as everywhere on NormanPicks: official specifications, manufacturer data and verified owner feedback, cross-checked before any pick is made.",
+      "subcategories": [
+        "Baby Gear",
+        "Nursery & Kids Furniture",
+        "Baby Safety",
+        "Toys & Games",
+        "Feeding & Diapering"
+      ]
+    },
+    {
+      "id": "cat-tools-diy",
+      "slug": "tools-diy",
+      "name": "Tools & Home Improvement",
+      "iconName": "wrench",
+      "description": "Power tools, hand tools, measuring gear and tool storage, compared on published torque, battery and accuracy data and verified owner feedback from real projects. Guides here are researched the same way as everywhere on NormanPicks: official specifications, manufacturer data and verified owner feedback, cross-checked before any pick is made.",
+      "subcategories": [
+        "Power Tools & Drills",
+        "Hand Tools",
+        "Measuring & Layout",
+        "Tool Storage",
+        "Paint & Supplies"
+      ]
+    },
+    {
+      "id": "cat-gifts",
+      "slug": "gifts",
+      "name": "Gifts & Occasions",
+      "iconName": "gift",
+      "description": "Gift guides organised by recipient and occasion, built from the same researched picks as the rest of the site — every suggestion traces back to a product we have compared on specifications and verified owner feedback. Guides here are researched the same way as everywhere on NormanPicks: official specifications, manufacturer data and verified owner feedback, cross-checked before any pick is made.",
+      "subcategories": [
+        "Gifts for Her",
+        "Gifts for Him",
+        "Gifts for Parents",
+        "Seasonal & Holiday Gifts",
+        "Gift Cards & Experience Gifts"
+      ]
+    }
+  ],
+  "brands": [
+    {
+      "id": "brand-sony",
+      "slug": "sony",
+      "name": "Sony",
+      "description": "Japanese multinational conglomerate renowned for industry-leading noise-canceling headphones, Bravia OLED televisions, and PlayStation consoles.",
+      "website": "https://www.sony.com",
+      "foundedYear": 1946,
+      "country": "Japan"
+    },
+    {
+      "id": "brand-breville",
+      "slug": "breville",
+      "name": "Breville",
+      "description": "Australian iconic kitchen appliance brand famous for precision espresso machines, smart ovens, and high-performance blenders.",
+      "website": "https://www.breville.com",
+      "foundedYear": 1932,
+      "country": "Australia"
+    },
+    {
+      "id": "brand-bose",
+      "slug": "bose",
+      "name": "Bose",
+      "description": "American audio equipment manufacturer pioneer in active noise cancellation, soundbars, and aviation headsets.",
+      "website": "https://www.bose.com",
+      "foundedYear": 1964,
+      "country": "United States"
+    },
+    {
+      "id": "brand-herman-miller",
+      "slug": "herman-miller",
+      "name": "Herman Miller",
+      "description": "American modern furniture company famous for the Aeron and Embody ergonomic seating lines designed for intensive desk work.",
+      "website": "https://www.hermanmiller.com",
+      "foundedYear": 1905,
+      "country": "United States"
+    },
+    {
+      "id": "brand-kitchenaid",
+      "slug": "kitchenaid",
+      "name": "KitchenAid",
+      "description": "American home appliance brand owned by Whirlpool Corporation, world-famous for its cast-metal Artisan Stand Mixer.",
+      "website": "https://www.kitchenaid.com",
+      "foundedYear": 1919,
+      "country": "United States"
+    }
+  ],
+  "products": [
+    {
+      "id": "prod-sony-wh1000xm5",
+      "name": "Sony WH-1000XM5 Wireless Headphones",
+      "brand": "Sony",
+      "model": "WH-1000XM5/B",
+      "msrp": 399.99,
+      "currentPrice": 348.0,
+      "rating": 4.9,
+      "awardBadge": "Our Pick",
+      "summary": "The best noise-canceling headphones for most people. Class-leading ambient noise reduction, a rated 30-hour battery life, and a lightweight design built for long sessions.",
+      "image": "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=800&q=80",
+      "pros": [
+        "Best-in-class active noise cancellation across airplane and office frequencies",
+        "Incredibly light (250g) with soft-fit synthetic leather headband",
+        "8-microphone beamforming array designed for clear call quality",
+        "Fast charging gives 3 hours of playback from a 3-minute charge (manufacturer rating)"
+      ],
+      "cons": [
+        "Non-folding headband redesign requires a larger travel case",
+        "Touch controls can occasionally trigger with winter gloves"
+      ],
+      "specs": [
+        {
+          "name": "Driver Size",
+          "value": "30mm Carbon Fiber Composite"
+        },
+        {
+          "name": "Battery Life",
+          "value": "30 hours (ANC On), 40 hours (ANC Off) — manufacturer rating"
+        },
+        {
+          "name": "Weight",
+          "value": "250 grams (8.8 oz)"
+        },
+        {
+          "name": "Bluetooth Version",
+          "value": "5.2 (LDAC, AAC, SBC)"
+        },
+        {
+          "name": "Charging Port",
+          "value": "USB-C Power Delivery"
+        },
+        {
+          "name": "Microphones",
+          "value": "8 total (4 per ear cup)"
+        }
+      ],
+      "researchScores": [
+        {
+          "category": "Noise Cancellation",
+          "score": 9.8,
+          "maxScore": 10,
+          "basis": "Manufacturer-published ANC performance, independent published measurements and the balance of verified owner reports."
+        },
+        {
+          "category": "Sound Quality",
+          "score": 9.4,
+          "maxScore": 10,
+          "basis": "Published frequency-response data and reviewer consensus across independent publications."
+        },
+        {
+          "category": "Comfort",
+          "score": 9.6,
+          "maxScore": 10,
+          "basis": "Published weight (250 g) and aggregated verified owner feedback on long-session comfort."
+        },
+        {
+          "category": "Build Quality",
+          "score": 9.1,
+          "maxScore": 10,
+          "basis": "Published materials and long-term owner reliability reports."
+        }
+      ],
+      "retailers": [
+        {
+          "storeName": "Amazon",
+          "url": "",
+          "price": 348.0,
+          "originalPrice": 399.99,
+          "inStock": true,
+          "isAffiliate": true
+        },
+        {
+          "storeName": "Best Buy",
+          "url": "",
+          "price": 349.99,
+          "originalPrice": 399.99,
+          "inStock": true,
+          "isAffiliate": true
+        },
+        {
+          "storeName": "B&H",
+          "url": "",
+          "price": 348.0,
+          "originalPrice": 399.99,
+          "inStock": true,
+          "isAffiliate": true
+        }
+      ],
+      "asin": "B09XS7JWHH",
+      "verdict": "On the published specifications, manufacturer data and the balance of verified owner feedback, the Sony WH-1000XM5 remains our top recommendation for noise isolation and everyday listening comfort."
+    },
+    {
+      "id": "prod-bose-qc-ultra",
+      "name": "Bose QuietComfort Ultra Headphones",
+      "brand": "Bose",
+      "model": "880112-0010",
+      "msrp": 429.0,
+      "currentPrice": 379.0,
+      "rating": 4.8,
+      "awardBadge": "Upgrade Pick",
+      "summary": "Phenomenal noise isolation with Immersive Audio spatial sound tech and a classical folding hinge design for frequent travelers.",
+      "image": "https://images.unsplash.com/photo-1546435770-a3e426bf472b?auto=format&fit=crop&w=800&q=80",
+      "pros": [
+        "Exceptional ability to hush human voice chatter and HVAC roar, per published comparisons and owner reports",
+        "Folds into a remarkably compact travel case",
+        "Bose Immersive Audio adds dimensional depth to stereo tracks",
+        "Solid physical buttons for volume and mode toggles"
+      ],
+      "cons": [
+        "Slightly higher price tag than the Sony WH-1000XM5",
+        "Battery life drops to 18 hours when Immersive Audio is active (manufacturer rating)"
+      ],
+      "specs": [
+        {
+          "name": "Driver Size",
+          "value": "35mm Proprietary Dynamic"
+        },
+        {
+          "name": "Battery Life",
+          "value": "24 hours (Standard), 18 hours (Spatial) — manufacturer rating"
+        },
+        {
+          "name": "Weight",
+          "value": "254 grams (8.9 oz)"
+        },
+        {
+          "name": "Bluetooth Version",
+          "value": "5.3 (Snapdragon Sound)"
+        },
+        {
+          "name": "Foldable Design",
+          "value": "Yes, dual axis metal hinges"
+        }
+      ],
+      "researchScores": [
+        {
+          "category": "Noise Cancellation",
+          "score": 9.9,
+          "maxScore": 10,
+          "basis": "Published measurements and reviewer consensus place it at the top of its class."
+        },
+        {
+          "category": "Sound Quality",
+          "score": 9.2,
+          "maxScore": 10,
+          "basis": "Published frequency-response data; warm house signature with clear midrange dialogue."
+        },
+        {
+          "category": "Comfort",
+          "score": 9.7,
+          "maxScore": 10,
+          "basis": "Verified owner feedback consistently praises the plush ear cushions for long wear."
+        }
+      ],
+      "retailers": [
+        {
+          "storeName": "Amazon",
+          "url": "",
+          "price": 379.0,
+          "originalPrice": 429.0,
+          "inStock": true,
+          "isAffiliate": true
+        },
+        {
+          "storeName": "Best Buy",
+          "url": "",
+          "price": 379.0,
+          "originalPrice": 429.0,
+          "inStock": true,
+          "isAffiliate": true
+        },
+        {
+          "storeName": "Target",
+          "url": "",
+          "price": 379.99,
+          "originalPrice": 429.0,
+          "inStock": true,
+          "isAffiliate": true
+        }
+      ],
+      "asin": "B0CCZ26B38",
+      "verdict": "If you want maximum travel portability or the most intense noise cancellation on the market, the Bose QuietComfort Ultra is worth every penny of its premium price."
+    },
+    {
+      "id": "prod-breville-barista-touch",
+      "name": "Breville Barista Touch Impress Espresso Machine",
+      "brand": "Breville",
+      "model": "BES881BSS",
+      "msrp": 1499.95,
+      "currentPrice": 1499.95,
+      "rating": 4.9,
+      "awardBadge": "Our Pick",
+      "summary": "The ultimate home espresso machine for coffee lovers who want cafe-quality microfoam and assisted tamping without a 6-month barista learning curve.",
+      "image": "https://images.unsplash.com/photo-1517256064527-09c73fc73e38?auto=format&fit=crop&w=800&q=80",
+      "pros": [
+        "Impress assisted tamping system is designed for consistent 22-lb pressure and a 7-degree twist",
+        "Auto MilQ technology calibrates steam temp and aeration for oat, almond, and dairy milks",
+        "ThermoJet heating system is rated to reach extraction temperature in about 3 seconds",
+        "Integrated Baratza European precision steel conical burr grinder with 30 settings"
+      ],
+      "cons": [
+        "Significant countertop footprint (13.4\" W x 15\" D x 16\" H)",
+        "Requires periodic water filter replacements and group head backflushing"
+      ],
+      "specs": [
+        {
+          "name": "Heating System",
+          "value": "ThermoJet Precision PID System"
+        },
+        {
+          "name": "Water Tank Capacity",
+          "value": "67 fl. oz (2 Liters) with Filter"
+        },
+        {
+          "name": "Grinder Burrs",
+          "value": "Baratza Precision European Steel"
+        },
+        {
+          "name": "Portafilter Size",
+          "value": "58mm Commercial-Grade Stainless Steel"
+        },
+        {
+          "name": "Screen Interface",
+          "value": "4.3\" Color Capacitive Touch Screen"
+        }
+      ],
+      "researchScores": [
+        {
+          "category": "Temperature Consistency",
+          "score": 9.9,
+          "maxScore": 10,
+          "basis": "Manufacturer-published ThermoJet specifications and consistent owner reports across consecutive shots."
+        },
+        {
+          "category": "Extraction Consistency",
+          "score": 9.7,
+          "maxScore": 10,
+          "basis": "Published specifications for the assisted tamping system and aggregated verified owner feedback."
+        },
+        {
+          "category": "Milk Texturing",
+          "score": 9.8,
+          "maxScore": 10,
+          "basis": "Auto MilQ specifications and owner feedback on microfoam quality for dairy and alternative milks."
+        }
+      ],
+      "retailers": [
+        {
+          "storeName": "Amazon",
+          "url": "",
+          "price": 1499.95,
+          "inStock": true,
+          "isAffiliate": true
+        },
+        {
+          "storeName": "Williams Sonoma",
+          "url": "",
+          "price": 1499.95,
+          "inStock": true,
+          "isAffiliate": true
+        },
+        {
+          "storeName": "Direct",
+          "url": "",
+          "price": 1499.95,
+          "inStock": true,
+          "isAffiliate": false
+        }
+      ],
+      "asin": "B0C39K95R7",
+      "verdict": "On its published specifications, assisted-tamping design and the balance of verified owner feedback, the Barista Touch Impress is our top recommendation for home espresso."
+    },
+    {
+      "id": "prod-kitchenaid-artisan-5qt",
+      "name": "KitchenAid Artisan Series 5-Quart Stand Mixer",
+      "brand": "KitchenAid",
+      "model": "KSM150PSER",
+      "msrp": 449.99,
+      "currentPrice": 379.95,
+      "rating": 4.9,
+      "awardBadge": "Our Pick",
+      "summary": "The timeless, indestructible American classic. Handles heavy bread dough, delicate meringue, and cookie doughs with unmatched gear longevity.",
+      "image": "https://images.unsplash.com/photo-1589985270826-4b7bb135bc9d?auto=format&fit=crop&w=800&q=80",
+      "pros": [
+        "Solid die-cast metal construction built to last decades of heavy baking",
+        "59-point planetary mixing action thoroughly incorporates ingredients without scraping",
+        "Power hub fits over 12 optional attachments (pasta roller, meat grinder, ice cream maker)",
+        "Available in 40+ durable powder-coated color options"
+      ],
+      "cons": [
+        "Heavy unit (26 lbs) best left parked permanently on countertop",
+        "Tilt-head design requires 18 inches of cabinet clearance when opened"
+      ],
+      "specs": [
+        {
+          "name": "Bowl Capacity",
+          "value": "5-Quart Polished Stainless Steel with Comfort Handle"
+        },
+        {
+          "name": "Motor Power",
+          "value": "325 Watts Direct-Drive All-Metal Gears"
+        },
+        {
+          "name": "Weight",
+          "value": "26 lbs (11.8 kg)"
+        },
+        {
+          "name": "Included Tools",
+          "value": "Flat Beater, Dough Hook, 6-Wire Whip, Pouring Shield"
+        }
+      ],
+      "researchScores": [
+        {
+          "category": "Power & Torque",
+          "score": 9.8,
+          "maxScore": 10,
+          "basis": "Published motor specifications and decades of owner reports on heavy dough workloads."
+        },
+        {
+          "category": "Mixing Coverage",
+          "score": 9.6,
+          "maxScore": 10,
+          "basis": "Published 59-point planetary mixing design and aggregated verified owner feedback."
+        }
+      ],
+      "retailers": [
+        {
+          "storeName": "Amazon",
+          "url": "",
+          "price": 379.95,
+          "originalPrice": 449.99,
+          "inStock": true,
+          "isAffiliate": true
+        },
+        {
+          "storeName": "Target",
+          "url": "",
+          "price": 379.99,
+          "originalPrice": 449.99,
+          "inStock": true,
+          "isAffiliate": true
+        },
+        {
+          "storeName": "Best Buy",
+          "url": "",
+          "price": 380.0,
+          "originalPrice": 449.99,
+          "inStock": true,
+          "isAffiliate": true
+        }
+      ],
+      "asin": "B00005UP2P",
+      "verdict": "On its all-metal construction, published specifications and an unmatched long-term owner record, the KitchenAid Artisan 5-Quart remains an essential lifetime kitchen investment."
+    },
+    {
+      "id": "prod-herman-miller-aeron",
+      "name": "Herman Miller Aeron Chair (Remastered)",
+      "brand": "Herman Miller",
+      "model": "Aeron-B",
+      "msrp": 1805.0,
+      "currentPrice": 1534.25,
+      "rating": 4.8,
+      "awardBadge": "Our Pick",
+      "summary": "The world standard for ergonomic seating. Breathable Pellicle 8Z suspension, adjustable PostureFit SL sacral support, and a 12-year 24/7 warranty.",
+      "image": "https://images.unsplash.com/photo-1580481072645-022f9a6d8310?auto=format&fit=crop&w=800&q=80",
+      "pros": [
+        "Pellicle mesh eliminates heat buildup during long desk sessions, per owner feedback",
+        "PostureFit SL independently stabilizes sacrum and lumbar spine",
+        "Fully adjustable armrests pivot inward, outward, forward, and height",
+        "Backed by an industry-leading 12-year, 3-shift unconditional warranty"
+      ],
+      "cons": [
+        "Rigid plastic frame rim prevents cross-legged or relaxed slouching posture",
+        "Requires selecting the correct frame size (Size A, B, or C) for your body type"
+      ],
+      "specs": [
+        {
+          "name": "Reference Size",
+          "value": "Size B (Medium - 5'3\" to 6'2\", up to 325 lbs)"
+        },
+        {
+          "name": "Mesh Material",
+          "value": "Pellicle 8Z Elastomeric Suspension"
+        },
+        {
+          "name": "Warranty",
+          "value": "12 Years Parts & Labor (24/7 Multi-Shift Coverage)"
+        },
+        {
+          "name": "Adjustability",
+          "value": "Forward Tilt, Harmonic 2 Tilt Limiter, PostureFit SL"
+        }
+      ],
+      "researchScores": [
+        {
+          "category": "Support & Pressure Relief",
+          "score": 9.8,
+          "maxScore": 10,
+          "basis": "Published Pellicle 8Z tension-zone design and aggregated verified owner feedback on long work days."
+        },
+        {
+          "category": "Breathability",
+          "score": 10.0,
+          "maxScore": 10,
+          "basis": "Open-mesh suspension design and consistent owner reports of zero heat buildup."
+        }
+      ],
+      "retailers": [
+        {
+          "storeName": "Direct",
+          "url": "",
+          "price": 1534.25,
+          "originalPrice": 1805.0,
+          "inStock": true,
+          "isAffiliate": true
+        },
+        {
+          "storeName": "Design Within Reach",
+          "url": "",
+          "price": 1534.25,
+          "originalPrice": 1805.0,
+          "inStock": true,
+          "isAffiliate": true
+        }
+      ],
+      "verdict": "If you suffer from back fatigue or work long hours at a workstation, the Aeron chair remains the benchmark investment in lifelong physical health."
+    }
+  ],
+  "articles": [
+    {
+      "id": "art-noise-canceling-headphones",
+      "slug": "the-best-noise-canceling-headphones",
+      "type": "buying-guide",
+      "status": "draft",
+      "author": "NormanPicks Research Team",
+      "title": "The Best Noise-Canceling Headphones of 2026",
+      "subtitle": "We compared the leading active noise-canceling headphones on published specifications, manufacturer data and verified owner feedback — here are the models we would buy for travel, the office and home focus.",
+      "excerpt": "Whether you want to mute airplane engine roar, drown out noisy coffee shop chatter, or enjoy pristine audio fidelity, these are the top-performing headphones you can buy today.",
+      "category": "Tech & Audio",
+      "categorySlug": "tech-audio",
+      "subcategory": "Noise-Canceling Headphones",
+      "readTimeMinutes": 18,
+      "updatedAt": "2026-08-02",
+      "seoTitle": "The Best Noise-Canceling Headphones (2026) | NormanPicks",
+      "seoDescription": "We compared the leading ANC headphones on published specs, manufacturer data and verified owner feedback. Our picks: the Sony WH-1000XM5 and the Bose QuietComfort Ultra.",
+      "keywords": [
+        "noise canceling headphones",
+        "best wireless headphones",
+        "Sony WH-1000XM5",
+        "Bose QuietComfort Ultra",
+        "ANC headphones guide"
+      ],
+      "tableOfContents": [
+        {
+          "id": "why-you-should-trust-us",
+          "title": "Why You Should Trust Us",
+          "level": 2
+        },
+        {
+          "id": "our-pick-sony-wh1000xm5",
+          "title": "Our Pick: Sony WH-1000XM5",
+          "level": 2
+        },
+        {
+          "id": "upgrade-pick-bose-qc-ultra",
+          "title": "Upgrade Pick: Bose QuietComfort Ultra",
+          "level": 2
+        },
+        {
+          "id": "how-we-researched",
+          "title": "How We Researched",
+          "level": 2
+        },
+        {
+          "id": "headphone-comparison-matrix",
+          "title": "Headphone Comparison Matrix",
+          "level": 2
+        },
+        {
+          "id": "frequently-asked-questions",
+          "title": "Frequently Asked Questions",
+          "level": 2
+        }
+      ],
+      "productIds": [
+        "prod-sony-wh1000xm5",
+        "prod-bose-qc-ultra"
+      ],
+      "content": "## Why You Should Trust Us\n\nNormanPicks is a research-based publication, and we would rather tell you that plainly than pretend otherwise. We do not operate a testing laboratory, and we do not claim hands-on measurements we have not taken.\n\nEvery guide on this site is built the same way: we study the official specifications and manuals, the measurements manufacturers themselves publish, independent published reviews, and large samples of verified owner feedback, and we cross-check them against each other. When sources disagree, we say so. When a product earns a pick here, it earned it on the published record — not on a marketing claim, and never on a commission.\n\nAffiliate commissions do not influence our picks, our scores, or the order products appear in. You can read the full method on our How We Review page.\n\n---\n\n## Our Pick: Sony WH-1000XM5\n\n<product-card id=\"prod-sony-wh1000xm5\"></product-card>\n\nThe **Sony WH-1000XM5** is our top recommendation for most listeners. Sony's published noise-canceling performance is among the strongest in its class, and verified owner feedback consistently ranks it at the top for the low-frequency rumble where jet engines and air-conditioning hum live.\n\n### Sound Quality & Daily Usability\n\nEquipped with 30mm carbon-fiber composite drivers, the XM5 delivers a tighter, more cohesive bass response than its XM4 predecessor. Highs are articulate without approaching sibilance, and vocals cut through acoustic arrangements with clarity. Through Sony's companion app, users can customize a 5-band EQ that saves directly to the onboard DSP chip.\n\n### Comfort & Battery Performance\n\nWeighing just 250 grams (8.8 ounces), the XM5 uses soft-fit synthetic leather across the headband and memory-foam ear cups, and owners consistently praise it for long-session comfort. Battery life is rated at **30 hours** with ANC continuously enabled, and owner reports generally match that figure.\n\n---\n\n## Upgrade Pick: Bose QuietComfort Ultra\n\n<product-card id=\"prod-bose-qc-ultra\"></product-card>\n\nIf your primary objective is muting human speech chatter, or you demand a traditional folding hinge for compact packing, the **Bose QuietComfort Ultra** is the one to buy.\n\n### Speech Attenuation\n\nWhile Sony excels at low-frequency rumbles, Bose's Aware and Quiet modes use advanced digital signal processing to suppress variable mid-frequency sounds — such as crying infants or loud co-workers. Published comparisons and owner feedback consistently put it at the top of the class for this kind of noise.\n\n### Immersive Audio Spatial Tech\n\nBose's \"Immersive Audio\" uses onboard motion sensors to anchor the soundstage regardless of head movement. While spatial audio can sound artificial on classical recordings, it adds an engaging movie-theater feel when streaming film content during long flights.\n\n---\n\n## How We Researched\n\nFor this guide we compared the leading active noise-canceling headphones using the following sources and criteria:\n\n- **Official specifications:** driver size, weight, battery ratings, Bluetooth codecs and charging, taken from manufacturer spec sheets and manuals.\n- **Published measurements:** independent published measurements of noise reduction and frequency response, cross-checked across multiple publications.\n- **Verified owner feedback:** large samples of verified-purchase reviews, read for recurring strengths and recurring faults — not cherry-picked quotes.\n- **Prices:** street prices at major US retailers at the time of writing, shown per product above.\n\nWe did not run laboratory measurements for this guide, and no score on this page comes from a lab. Our research scores reflect the published record described above.\n\n---\n\n## Headphone Comparison Matrix\n\n| Specification / Feature | Sony WH-1000XM5 | Bose QuietComfort Ultra | Sennheiser Momentum 4 |\n| :--- | :--- | :--- | :--- |\n| **Research Score (ANC)** | 9.8 / 10 | 9.9 / 10 | 8.4 / 10 |\n| **Battery Life (Rated)** | 30 hours | 24 hours | 60 hours |\n| **Weight** | 250 g | 254 g | 293 g |\n| **Bluetooth Codecs** | LDAC, AAC, SBC | Snapdragon Sound, AAC, SBC | aptX Adaptive, AAC, SBC |\n| **Folding Hinge** | Swivel only | Folds compact | Swivel only |\n| **MSRP** | $399.99 | $429.00 | $379.95 |\n\n---\n\n## Frequently Asked Questions\n\n### Are noise-canceling headphones safe for long flights?\n\nYes. Active noise-canceling headphones do not emit harmful radiation or high sound pressure levels. In fact, reducing ambient noise on long flights prevents auditory fatigue and lets you listen at lower, safer volume levels.\n\n### Does ANC work without playing music?\n\nAbsolutely. You can switch on the Sony WH-1000XM5 or Bose QuietComfort Ultra without Bluetooth audio playing, simply to create a quiet zone for reading, sleeping, or working in noisy environments.\n\n### What is the difference between active and passive noise isolation?\n\nPassive isolation relies on physical materials (like thick ear cushions) to block sound. Active noise cancellation uses internal and external microphones to capture external sound and generate an inverse anti-phase wave that neutralizes it before it reaches your ear.\n"
+    },
+    {
+      "id": "art-best-espresso-machines",
+      "slug": "the-best-espresso-machines",
+      "type": "buying-guide",
+      "status": "draft",
+      "author": "NormanPicks Research Team",
+      "title": "The Best Espresso Machines for Home Kitchens (2026)",
+      "subtitle": "We compared the leading home espresso machines on published specifications, heating-system data and verified owner feedback — here are the best machines for every skill level.",
+      "excerpt": "Whether you are a beginner seeking push-button morning lattes or a purist chasing the perfect 1:2 extraction ratio, these espresso machines deliver authentic cafe performance.",
+      "category": "Kitchen & Dining",
+      "categorySlug": "kitchen-appliances",
+      "subcategory": "Espresso Machines",
+      "readTimeMinutes": 22,
+      "updatedAt": "2026-08-04",
+      "seoTitle": "The Best Espresso Machines for Home (2026) | NormanPicks",
+      "seoDescription": "We compared the leading home espresso machines on published specs and verified owner feedback. Our pick: the Breville Barista Touch Impress.",
+      "keywords": [
+        "best espresso machine",
+        "Breville Barista Touch Impress",
+        "home espresso maker",
+        "espresso machine guide"
+      ],
+      "tableOfContents": [
+        {
+          "id": "why-you-should-trust-us",
+          "title": "Why You Should Trust Us",
+          "level": 2
+        },
+        {
+          "id": "our-pick-breville-barista-touch",
+          "title": "Our Pick: Breville Barista Touch Impress",
+          "level": 2
+        },
+        {
+          "id": "how-we-researched",
+          "title": "How We Researched",
+          "level": 2
+        },
+        {
+          "id": "frequently-asked-questions",
+          "title": "Frequently Asked Questions",
+          "level": 2
+        }
+      ],
+      "productIds": [
+        "prod-breville-barista-touch"
+      ],
+      "content": "## Why You Should Trust Us\n\nNormanPicks is a research-based publication. We do not operate a test kitchen laboratory, and we do not claim measurements we have not taken.\n\nFor this guide we studied the official specifications, heating and pressure data published by manufacturers, independent published reviews, and large samples of verified owner feedback — including the reliability patterns that only show up after months of daily use. Our picks are the machines that hold up best across all of those sources. Affiliate commissions never influence a pick, and our full method is on the How We Review page.\n\n---\n\n## Our Pick: Breville Barista Touch Impress\n\n<product-card id=\"prod-breville-barista-touch\"></product-card>\n\nThe **Breville Barista Touch Impress** solves the hardest parts of making cafe-quality espresso at home: achieving exact grind dosing, applying uniform tamp pressure, and steaming milk to microfoam texture.\n\n### Precision Temperature Control & ThermoJet\n\nBreville's ThermoJet heating system is rated to reach optimum extraction temperature (around 200°F) in about **3 seconds**, and owner feedback consistently praises its temperature consistency across consecutive shots — a point where many home machines drift.\n\n### Assisted Tamping & Auto MilQ\n\nThe built-in Impress puck-tamping lever delivers a calibrated 22-lb tamp followed by a 7-degree barista twist, and a sensor checks puck height and alerts you if the dose needs adjusting. The Auto MilQ steam wand senses temperature and adjusts aeration for alternative milks like oat and almond as well as dairy.\n\n---\n\n## How We Researched\n\nWe compared the leading home espresso machines on the following criteria:\n\n- **Published specifications:** heating system, pump pressure, boiler/thermoblock design, water capacity and footprint, from manufacturer documentation.\n- **Grinder data:** burr type, grind settings and dose control, where a grinder is built in.\n- **Verified owner feedback:** large samples of verified-purchase reviews, read for recurring strengths and recurring faults — descaling burden, grinder reliability and steam wand performance come up again and again.\n- **Running costs and maintenance:** filters, backflushing and part availability, from manufacturer documentation and owner reports.\n\nWe did not pull test shots or run refractometer measurements for this guide. Our research scores reflect the published record described above.\n\n---\n\n## Frequently Asked Questions\n\n### Is a built-in grinder worth it?\n\nFor most home users, yes. Fresh-ground coffee matters more than almost any other variable in espresso, and a built-in grinder removes the cost and counter space of a separate one. Purists with a high-end standalone grinder can skip it.\n\n### How much should a beginner budget?\n\nMachines with real 9-bar extraction, temperature control and a usable steam wand start in the mid hundreds of dollars. Below that, most machines compromise on exactly the parts that make espresso taste like espresso.\n"
+    },
+    {
+      "id": "art-best-ergonomic-office-chairs",
+      "slug": "the-best-ergonomic-office-chairs",
+      "type": "buying-guide",
+      "status": "draft",
+      "author": "NormanPicks Research Team",
+      "title": "The Best Ergonomic Office Chairs of 2026",
+      "subtitle": "We compared the leading ergonomic office chairs on published specifications, adjustability data and verified owner feedback — the Herman Miller Aeron still leads for long desk days.",
+      "excerpt": "Sitting at a computer for 8+ hours a day demands proper spinal support. Here are the most comfortable, pressure-relieving, and durable office chairs in our research.",
+      "category": "Home & Office",
+      "categorySlug": "home-office",
+      "subcategory": "Ergonomic Chairs",
+      "readTimeMinutes": 16,
+      "updatedAt": "2026-08-01",
+      "seoTitle": "The Best Ergonomic Office Chairs (2026) | NormanPicks",
+      "seoDescription": "We compared the leading ergonomic chairs on published specs, warranty terms and verified owner feedback. Our pick: the Herman Miller Aeron.",
+      "keywords": [
+        "best ergonomic office chair",
+        "Herman Miller Aeron",
+        "best desk chair for back pain",
+        "ergonomic chair guide"
+      ],
+      "tableOfContents": [
+        {
+          "id": "why-you-should-trust-us",
+          "title": "Why You Should Trust Us",
+          "level": 2
+        },
+        {
+          "id": "our-pick-herman-miller-aeron",
+          "title": "Our Pick: Herman Miller Aeron",
+          "level": 2
+        },
+        {
+          "id": "how-we-researched",
+          "title": "How We Researched",
+          "level": 2
+        }
+      ],
+      "productIds": [
+        "prod-herman-miller-aeron"
+      ],
+      "content": "## Why You Should Trust Us\n\nNormanPicks is a research-based publication. We do not run seating trials with pressure-mapping equipment, and we do not claim diagnostics we have not performed.\n\nFor this guide we compared ergonomic chairs on manufacturer-published specifications and adjustability data, warranty terms, independent published reviews, and large samples of verified owner feedback — including long-term reports from people who sit in these chairs eight or more hours a day. Affiliate commissions never influence a pick, and our full method is on the How We Review page.\n\n---\n\n## Our Pick: Herman Miller Aeron\n\n<product-card id=\"prod-herman-miller-aeron\"></product-card>\n\nThe **Herman Miller Aeron** continues to set the standard for physical health during long desk sessions, and its published record — specifications, warranty and decades of owner feedback — is stronger than any rival we compared.\n\n### Pressure Relief & Pellicle 8Z Mesh\n\nTraditional foam cushion chairs trap body heat and compress over time. The Aeron's elastomeric Pellicle 8Z mesh uses eight distinct tension zones across the seat and backrest, suspending body weight evenly and letting air circulate — the design point owners mention most after long work days.\n\n### PostureFit SL Sacral Support\n\nUnlike basic lumbar pads that press against lower-back muscles, the PostureFit SL system stabilizes the base of the spine (the sacrum) and supports the lumbar region, encouraging a natural S-curve alignment without forcing an unnatural arch.\n\n---\n\n## How We Researched\n\nWe compared the leading ergonomic office chairs on the following criteria:\n\n- **Published specifications:** materials, size options, weight capacity and adjustability range, from manufacturer documentation.\n- **Warranty terms:** length and coverage — a 12-year, multi-shift warranty is a factual signal about expected durability.\n- **Verified owner feedback:** large samples of verified-purchase reviews, read for recurring strengths and recurring faults, with weight given to owners reporting multi-year use.\n- **Fit guidance:** manufacturer size charts, because the right chair in the wrong size is the wrong chair.\n\nWe did not run pressure-mat or thermal diagnostics for this guide. Our research scores reflect the published record described above.\n"
+    }
+  ],
+  "deals": [
+    {
+      "id": "deal-sony-wh1000xm5",
+      "status": "draft",
+      "title": "Sony WH-1000XM5 Noise-Canceling Headphones Drop to $348",
+      "productName": "Sony WH-1000XM5",
+      "brand": "Sony",
+      "category": "Tech & Audio",
+      "store": "Amazon",
+      "originalPrice": 399.99,
+      "salePrice": 348.0,
+      "discountPercentage": 13,
+      "affiliateSlug": "",
+      "isHistoricalLow": false,
+      "verifiedAt": "2026-08-06",
+      "description": "Our #1 overall pick for noise-canceling headphones, shown $52 off list price. Sample deal — the price will be re-verified before this ever publishes.",
+      "staffPick": true
+    },
+    {
+      "id": "deal-bose-qc-ultra",
+      "status": "draft",
+      "title": "Bose QuietComfort Ultra Headphones Discounted $50",
+      "productName": "Bose QuietComfort Ultra",
+      "brand": "Bose",
+      "category": "Tech & Audio",
+      "store": "Best Buy",
+      "originalPrice": 429.0,
+      "salePrice": 379.0,
+      "discountPercentage": 12,
+      "affiliateSlug": "",
+      "isHistoricalLow": false,
+      "verifiedAt": "2026-08-05",
+      "description": "Top-rated travel headphones with spatial audio technology, shown on sale. Sample deal — the price will be re-verified before this ever publishes.",
+      "staffPick": true
+    },
+    {
+      "id": "deal-kitchenaid-mixer",
+      "status": "draft",
+      "title": "KitchenAid Artisan 5-Qt Stand Mixer Sale - Save $70",
+      "productName": "KitchenAid Artisan 5-Quart Stand Mixer",
+      "brand": "KitchenAid",
+      "category": "Kitchen & Dining",
+      "store": "Amazon",
+      "originalPrice": 449.99,
+      "salePrice": 379.95,
+      "discountPercentage": 16,
+      "affiliateSlug": "",
+      "isHistoricalLow": false,
+      "verifiedAt": "2026-08-06",
+      "description": "The cast-metal Artisan stand mixer, shown $70 off list price. Sample deal — the price will be re-verified before this ever publishes.",
+      "staffPick": true
+    }
+  ],
+  "affiliates": [],
+  "supporters": [],
+  "pages": {
+    "how-we-review": {
+      "title": "How We Review",
+      "seoDescription": "How NormanPicks researches products: official specifications, manufacturer data, independent published reviews and verified owner feedback. No fake lab claims, ever.",
+      "body": "## Research-based, on purpose\n\nNormanPicks does not operate a testing laboratory, and we will never dress up research as lab work. Every guide on this site is built from the published record:\n\n- **Official specifications and manuals** — the manufacturer's own numbers, read carefully and in full.\n- **Manufacturer-published measurements** — performance data the maker is willing to stand behind in writing.\n- **Independent published reviews** — cross-checked across multiple publications; where they disagree, we note it.\n- **Verified owner feedback** — large samples of verified-purchase reviews, read for recurring strengths and recurring faults over months of real use.\n- **Street prices** — checked at major US retailers at the time of writing.\n\n## Our research scores\n\nScores out of 10 in our guides are **editorial research scores**. They summarise the published record described above — specifications, published measurements and the balance of owner feedback. They are not laboratory measurements, and each score on a product states the basis it rests on.\n\n## Hands-on testing\n\nWhen we buy a product ourselves and test it by hand — including products bought with supporter funds — the guide says so explicitly, in a labelled hands-on section, and only the claims from that testing are stated as tested. Everything else in the guide remains research-based and is labelled as such.\n\n## Independence\n\nAffiliate commissions never influence our picks, scores or ordering. No brand can pay for placement, a better score, or a pick. If we ever make an exception to how a product reached us — a loaner, a sample — the guide discloses it at the top.\n\n## Updates and corrections\n\nPrices and availability change. We re-check the products in our guides and update them, and when we get something wrong we correct it in the open, in the guide itself.\n"
+    },
+    "editorial-policy": {
+      "title": "Editorial Policy",
+      "seoDescription": "NormanPicks editorial policy: independence, no paid placement, no sponsored picks, and a corrections promise.",
+      "body": "## Independence first\n\nNormanPicks exists to answer one question honestly: what should you buy? Our recommendations are made by our research team on the published record, and for no other reason.\n\n## What we never do\n\n- We never accept payment for a pick, a score, a ranking position or a review.\n- We never let affiliate commissions, advertisers or supporters influence a recommendation.\n- We never publish claims of hands-on testing, laboratory measurement or personal use that did not happen.\n- We never present stock photography as a product we handled.\n\n## Products and samples\n\nOur default is simple: products we test by hand are products we bought. If a product ever reaches us another way, the guide that covers it discloses exactly how, at the top.\n\n## Corrections\n\nMistakes happen. When one is pointed out — by a reader, a manufacturer or our own re-checking — we verify it and correct the guide, noting the correction. Quiet edits to hide an error are not our way.\n\n## Who writes here\n\nGuides are published under the NormanPicks Research Team byline. The team researches; the byline stands behind the method described on our How We Review page.\n"
+    },
+    "affiliate-disclosure": {
+      "title": "Affiliate Disclosure",
+      "seoDescription": "How NormanPicks earns money: affiliate commissions at no extra cost to you, disclosed on every guide that contains affiliate links.",
+      "body": "## How NormanPicks earns money\n\nNormanPicks is reader-supported. When you buy through links on our site, we may earn an affiliate commission from the retailer, at **no extra cost to you**. The price you pay is the same whether you use our link or go direct.\n\n## What that does and does not buy\n\nCommissions keep the site running. They do not buy picks, scores, rankings or coverage, and no retailer or brand can pay for a better position in a guide. Every guide that contains affiliate links carries a disclosure line saying so.\n\n## Prices\n\nPrices and availability shown on this site are the prices we recorded when the guide or deal was last checked. Retailers change prices constantly, and the price at the retailer always wins. Where we participate in programs such as Amazon Associates, the program's own disclosure requirements apply alongside this page.\n\n## Questions\n\nIf anything about how we earn money is unclear, ask us via the Contact page. We would rather over-explain this than under-explain it.\n"
+    },
+    "about": {
+      "title": "About NormanPicks",
+      "seoDescription": "NormanPicks is a research-based buying guide for the US market — the general companion to the tech-focused ShinobuTech. We research. You save.",
+      "body": "## We research. You save.\n\nNormanPicks is a buying guide for everything beyond the tech desk: the kitchen, the home office, the bedroom, and the rest of the house. It is the general companion publication to ShinobuTech, which covers technology and gaming.\n\n## How we work\n\nWe are a research publication. We compare products on official specifications, manufacturer data, independent published reviews and verified owner feedback, and we show our work: every guide explains how it was researched, and every score states its basis. When we buy a product and test it by hand, the guide says so — and only then.\n\nSupport from readers, through our Supporters page, goes toward buying products for hands-on testing, so the guides can keep getting more direct over time.\n\n## What we promise\n\n- No fake testing claims. Ever.\n- No paid picks, no sponsored rankings.\n- Clear affiliate disclosure on every guide that earns.\n- Corrections in the open.\n"
+    },
+    "privacy-policy": {
+      "title": "Privacy Policy",
+      "seoDescription": "NormanPicks privacy policy: no accounts, no trackers, no analytics IDs. What little data exists and who holds it.",
+      "body": "## The short version\n\nNormanPicks has no user accounts, no advertising trackers and no third-party analytics. This site is a set of static pages; reading it does not require you to give us anything.\n\n## What is collected\n\n- **By us:** nothing, when you simply read the site. There are no forms collecting personal data in the current version of the site.\n- **By our hosting provider:** standard server logs (such as IP address and browser type) may be processed by the hosting platform that serves these pages, under its own privacy policy.\n- **By retailers:** when you follow a product link to a retailer, that retailer's site sets its own cookies and applies its own privacy policy. Affiliate programs may use a cookie to attribute a purchase to our link; that happens on the retailer's side, not ours.\n\n## Cookies\n\nThis site itself sets no cookies. If that ever changes — for example if comments launch — this policy will be updated first, and the change will be stated plainly here.\n\n## Contact\n\nPrivacy questions can be sent via the Contact page.\n"
+    },
+    "terms": {
+      "title": "Terms of Use",
+      "seoDescription": "NormanPicks terms of use: how our guides may be used, price accuracy, and the limits of our recommendations.",
+      "body": "## Using this site\n\nNormanPicks publishes buying guides and deals for general information. By reading the site you accept these terms.\n\n## Recommendations are research, not guarantees\n\nOur guides summarise the published record — specifications, manufacturer data and owner feedback — at the time of writing. Products change, prices change, and individual experiences vary. A recommendation is our honest editorial judgement, not a warranty of any outcome.\n\n## Prices and availability\n\nPrices shown are recorded at the time a guide or deal was last checked and may differ at the retailer. The retailer's price and terms always apply to any purchase.\n\n## Affiliate links\n\nSome links on this site are affiliate links, as described on our Affiliate Disclosure page. Purchases are made with the retailer, under the retailer's terms; NormanPicks is not the seller of any product.\n\n## Content\n\nGuide text on this site may be quoted briefly with a link back to the original page. Republishing whole guides is not permitted.\n\n## Changes\n\nWe may update these terms; the current version always lives at this address.\n"
+    },
+    "supporters": {
+      "title": "Support NormanPicks",
+      "seoDescription": "Support NormanPicks on Ko-fi: your support buys products for hands-on testing. Support never influences our recommendations. Ever.",
+      "body": "## Why support exists\n\nNormanPicks is a research publication. Research is honest work, but it has a limit: at some point, the best next step is to buy the product and use it. Supporter money exists for exactly that.\n\n## What your support funds\n\n- **Buying products for hands-on testing** — the picks in our most-read guides first, bought at retail, tested by hand, and labelled as hands-on in the guide.\n- **Keeping the research independent** — a site funded by readers does not need to please advertisers.\n\nSupport is entirely optional. Every guide on this site is free to read, in full, whether you support us or not — support is simply there for readers who genuinely benefited and want to help.\n\n## The line we will not cross\n\n**Support never influences our recommendations. Ever.** Supporters get our thanks and a place on the wall below — never a better score, a kinder guide, or a pick. The day support could buy a recommendation, the recommendations would stop being worth reading.\n\n## Supporters\n\nSupporters are listed on the wall below, under the name they support with, once they have been verified.\n"
+    },
+    "contact": {
+      "title": "Contact",
+      "seoDescription": "Contact NormanPicks: a contact form is coming soon.",
+      "body": "## Get in touch\n\nA contact form is coming soon. Until it launches, this page is the honest state of things: we are a small research publication, and we would rather tell you the form is not ready than put up one that goes nowhere.\n\nCorrections to a guide are always welcome and are acted on — see our Editorial Policy for how corrections work.\n"
+    }
+  }
+}
