@@ -390,6 +390,7 @@ _ICON_PATHS = {
     "perfume": '<rect x="8" y="11" width="8" height="9.5" rx="1.6"/><path d="M10.3 11V8.2h3.4V11"/><rect x="9.4" y="3.6" width="5.2" height="4.6" rx="1"/><path d="M10.6 15.4h2.8"/>',
     "car": '<path d="M3.2 15.4v-2.2c0-.9.5-1.6 1.3-2l2.7-.9 2.3-3.3a2 2 0 0 1 1.7-1h1.6c.7 0 1.3.3 1.7.9l2.2 3.1 2.7 1c.8.4 1.4 1.1 1.4 2v2.5"/><circle cx="7.2" cy="15.9" r="1.9"/><circle cx="16.8" cy="15.9" r="1.9"/><path d="M2.6 15.9h2.7M9.1 15.9h5.8M18.7 15.9h2.7"/>',
     "gem": '<path d="M7 4h10l3.5 5L12 20 3.5 9 7 4Z"/><path d="M3.5 9h17"/><path d="M9.5 9 12 20 14.5 9"/><path d="M7 4l2.5 5L12 4l2.5 5L17 4"/>',
+    "download": '<path d="M12 3.5V14.5"/><path d="m6.8 9.8 5.2 5.2 5.2-5.2"/><path d="M4 19.5h16"/>',
 }
 
 
@@ -590,7 +591,7 @@ def nav_links():
     (dashboard-editable), the structural links are fixed."""
     cats = [(esc(c.get("menu") or c["name"]), f"/categories/{c['slug']}/") for c in CATS_ORDERED[:4]]
     return ([("Home", "/"), ("Categories", "/categories/"), ("Books & Manga", "/books/"),
-             ("Perfumes", "/perfumes/"), ("Cars", "/cars/")] + cats +
+             ("Perfumes", "/perfumes/"), ("Cars", "/cars/"), ("Digital", "/digital/")] + cats +
             [("Deals", "/deals/"), ("Brands", "/brands/"),
              ("How We Review", "/how-we-review/"), ("Support", "/supporters/")])
 
@@ -674,6 +675,8 @@ def build_search_index(shown_articles, shown_editorial=None):
                 "kw": "perfume fragrance designer niche dupe inspired scent cologne gift sets authentic"})
     idx.append({"t": "Cars & Auto Parts Hub", "u": "/cars/", "k": "Hub",
                 "kw": "cars auto parts ev hybrid tires wheels car care detailing garage news"})
+    idx.append({"t": "Digital Products Hub", "u": "/digital/", "k": "Hub",
+                "kw": "digital products software apps ai tools online courses ebooks downloads templates assets subscriptions licenses"})
     idx.append({"t": "Deals & Price Drops", "u": "/deals/", "k": "Deals"})
     idx.append({"t": "Brands We Cover", "u": "/brands/", "k": "Brands"})
     idx.append({"t": "How We Review", "u": "/how-we-review/", "k": "About"})
@@ -853,6 +856,7 @@ def page(title, desc, path, body, draft=False, noindex=False, head_extra="", og_
 <li><a href="/books/">Books &amp; Manga</a></li>
 <li><a href="/perfumes/">Perfumes</a></li>
 <li><a href="/cars/">Cars</a></li>
+<li><a href="/digital/">Digital</a></li>
 </ul></div>
 <div class="footer-col"><h5>Standards</h5><ul>
 <li><a href="/how-we-review/">How We Review</a></li>
@@ -1562,6 +1566,11 @@ CARS_SHELVES = [("News & Features", ["Car News"]),
                 ("Spare Parts", ["Spare Parts"]),
                 ("Entertainment", ["In-Car Entertainment"]),
                 ("Road Trip", ["Road Trip & Travel"])]
+DIGITAL_CAT = "digital-products"
+DIGITAL_SHELVES = [("Software & Apps", ["Software & Apps"]),
+                   ("AI Tools", ["AI Tools"]),
+                   ("Courses & Learning", ["Online Courses"]),
+                   ("Templates & Downloads", ["Templates & Assets", "Ebooks & Downloads"])]
 # Perfumes audience shelves: a second grouping over the same hub
 # items, by the item's `audience` field (default "unisex"). A men's
 # item shelves under For Him, a women's item under For Her, and a
@@ -1599,6 +1608,16 @@ HUBS = [
      "empty_icon": "car",
      "empty_title": "The garage is being built.",
      "empty_text": "Our first car news, parts and accessories guides are being researched now — on manufacturer data, specifications and verified owner feedback. Nothing appears here until it is researched, checked and published."},
+    {"key": "digital", "cat": DIGITAL_CAT, "flag": "hubDigital",
+     "feat": "hubDigitalFeatured", "path": "digital",
+     "title": "Digital Products",
+     "meta": "The NormanPicks hub for digital products: software and apps, AI tools, online courses, ebooks, templates and subscriptions — legitimate licenses from legitimate sellers only.",
+     "shelves": DIGITAL_SHELVES, "articles_first": set(),
+     "articles_strip": True,
+     "intro_note": "Every product we link here is a legitimate license from a legitimate seller — no cracked or pirated software, and no license keys from resellers of dubious origin.",
+     "empty_icon": "download",
+     "empty_title": "The download shelf is being built.",
+     "empty_text": "Our first digital product guides are being researched now — on published features, licensing terms, system requirements and verified user feedback, and only legitimate licenses from legitimate sellers are ever linked. Nothing appears here until it is researched, checked and published."},
 ]
 
 # Category-page entry bands for the hub categories (see build_category).
@@ -1615,6 +1634,10 @@ HUB_BANNERS = {
                "Our featured section for drivers — news and features first, "
                "then spare parts, in-car entertainment and road trip gear, shelf by shelf.",
                "/cars/"),
+    DIGITAL_CAT: ("download", "The Digital Products Hub",
+                  "Our featured section for software and downloads — the featured pick, "
+                  "shelves for Software &amp; Apps, AI Tools, courses and templates, and the latest articles.",
+                  "/digital/"),
 }
 
 
@@ -2923,7 +2946,7 @@ def build_go(affiliates):
 
 
 def build_sitemap(published_articles, published_editorial=None):
-    urls = ["/", "/categories/", "/articles/", "/books/", "/perfumes/", "/cars/", "/deals/", "/brands/", "/supporters/"]
+    urls = ["/", "/categories/", "/articles/", "/books/", "/perfumes/", "/cars/", "/digital/", "/deals/", "/brands/", "/supporters/"]
     urls += [f"/brands/{b['slug']}/" for b in DATA["brands"]]
     if DATA.get("authors"):
         urls.append("/team/")

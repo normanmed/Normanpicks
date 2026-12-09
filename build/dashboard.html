@@ -678,6 +678,7 @@ details.pick summary .hint{font-weight:400}
       <button data-sec="bookshub"><span class="ic">📚</span><span data-i18n="sec_bookshub">قسم الكتب</span></button>
       <button data-sec="perfumeshub"><span class="ic">🧴</span><span data-i18n="sec_perfumeshub">قسم العطور</span></button>
       <button data-sec="carshub"><span class="ic">🚗</span><span data-i18n="sec_carshub">قسم السيارات</span></button>
+      <button data-sec="digitalhub"><span class="ic">⬇️</span><span data-i18n="sec_digitalhub">قسم المنتجات الرقمية</span></button>
       <button data-sec="deals"><span class="ic">🏷️</span><span data-i18n="sec_deals">العروض</span></button>
       <button data-sec="comments"><span class="ic">💬</span><span data-i18n="sec_comments">التعليقات</span></button>
       <button data-sec="messages"><span class="ic">✉️</span><span data-i18n="sec_messages">الرسائل</span><span class="msg-badge hidden" id="msgNavBadge">0</span></button>
@@ -743,7 +744,7 @@ const LS_SNAP = "np_admin_snapshot";
 const LS_SEC = "np_admin_sec";
 const LS_WKEY = "np_admin_" + "wkey";
 
-const SECS = ["overview","articles","ed_article","authors","ed_author","bookshub","perfumeshub","carshub","seo","products","ed_product","deals","ed_deal","categories","tags","ed_category","brands","ed_brand","affiliates","ed_affiliate","supporters","ed_supporter","comments","messages","ed_message","pages","ed_page","settings","backup","activity","media","tasks","newsletter","systems","stats","trends","news"];
+const SECS = ["overview","articles","ed_article","authors","ed_author","bookshub","perfumeshub","carshub","digitalhub","seo","products","ed_product","deals","ed_deal","categories","tags","ed_category","brands","ed_brand","affiliates","ed_affiliate","supporters","ed_supporter","comments","messages","ed_message","pages","ed_page","settings","backup","activity","media","tasks","newsletter","systems","stats","trends","news"];
 const NAV_OF = { ed_article:"articles", ed_author:"authors", ed_product:"products", ed_deal:"deals", ed_category:"categories", ed_brand:"brands", ed_affiliate:"affiliates", ed_supporter:"supporters", ed_page:"pages", ed_message:"messages" };
 
 let LANG = localStorage.getItem("np_admin_lang") || "ar";
@@ -964,13 +965,17 @@ ar:{
   sub_bookshub:"مركز Books, Manga & Comics في /books/ — اختر ما يظهر فيه والمحتوى المميز.",
   sec_perfumeshub:"قسم العطور", sub_perfumeshub:"مركز Perfumes & Fragrances في /perfumes/ — اختر ما يظهر فيه والمحتوى المميز.",
   sec_carshub:"قسم السيارات", sub_carshub:"مركز Cars & Auto Parts في /cars/ — اختر ما يظهر فيه والمحتوى المميز.",
+  sec_digitalhub:"قسم المنتجات الرقمية", sub_digitalhub:"مركز Digital Products في /digital/ — اختر ما يظهر فيه والمحتوى المميز.",
   f_hubbooks:"إظهار في مركز الكتب — يظهر في /books/ إلا كان في قسم الكتب والمانغا والكوميكس ومنشوراً",
   f_hubperfumes:"إظهار في مركز العطور — يظهر في /perfumes/ إلا كان في قسم Perfumes & Fragrances ومنشوراً",
   f_hubcars:"إظهار في مركز السيارات — يظهر في /cars/ إلا كان في قسم Cars & Auto Parts ومنشوراً",
+  f_hubdigital:"إظهار في مركز المنتجات الرقمية — يظهر في /digital/ إلا كان في قسم Digital Products ومنشوراً",
   hub_intro_perfumes:"قاعدة المركز: المحتوى يظهر في /perfumes/ إلا كان في قسم «Perfumes & Fragrances» + مفعّل هنا + منشور. المميز واحد فقط — اختيار مميز جديد كيلغي القديم. كنربطو غير بالمنتجات الأصلية — الـdupes هنا إبداعات مستوحاة بعلاماتها الخاصة، أبداً ماشي تقليد.",
   hub_empty_perfumes:"لا يوجد محتوى في قسم Perfumes & Fragrances بعد — زيد دليلاً أو مقالاً في هاد القسم أولاً.",
   hub_intro_cars:"قاعدة المركز: المحتوى يظهر في /cars/ إلا كان في قسم «Cars & Auto Parts» + مفعّل هنا + منشور. المميز واحد فقط — اختيار مميز جديد كيلغي القديم.",
   hub_empty_cars:"لا يوجد محتوى في قسم Cars & Auto Parts بعد — زيد دليلاً أو مقالاً في هاد القسم أولاً.",
+  hub_intro_digital:"قاعدة المركز: المحتوى يظهر في /digital/ إلا كان في قسم «Digital Products» + مفعّل هنا + منشور. المميز واحد فقط — اختيار مميز جديد كيلغي القديم. كنربطو غير بالتراخيص القانونية من بائعين شرعيين — لا برامج مقرصنة ولا مفاتيح من مصادر مشبوهة.",
+  hub_empty_digital:"لا يوجد محتوى في قسم Digital Products بعد — زيد دليلاً أو مقالاً في هاد القسم أولاً.",
   hub_intro:"قاعدة المركز: المحتوى يظهر في /books/ إلا كان في قسم «Books, Manga & Comics» + مفعّل هنا + منشور. المميز واحد فقط — اختيار مميز جديد كيلغي القديم.",
   hub_empty:"لا يوجد محتوى في قسم Books, Manga & Comics بعد — زيد دليلاً أو مقالاً في هاد القسم أولاً.",
   hub_open:"فتح المركز ↗", hub_in_hub:"في المركز", hub_featured_l:"مميز المركز",
@@ -1271,13 +1276,17 @@ en:{
   sub_bookshub:"The Books, Manga & Comics hub at /books/ — choose what appears in it and its featured item.",
   sec_perfumeshub:"Perfumes Hub", sub_perfumeshub:"The Perfumes & Fragrances hub at /perfumes/ — choose what appears in it and its featured item.",
   sec_carshub:"Cars Hub", sub_carshub:"The Cars & Auto Parts hub at /cars/ — choose what appears in it and its featured item.",
+  sec_digitalhub:"Digital Hub", sub_digitalhub:"The Digital Products hub at /digital/ — choose what appears in it and its featured item.",
   f_hubbooks:"Show in Books hub — appears on /books/ when it is in the Books, Manga & Comics category and published",
   f_hubperfumes:"Show in Perfumes hub — appears on /perfumes/ when it is in the Perfumes & Fragrances category and published",
   f_hubcars:"Show in Cars hub — appears on /cars/ when it is in the Cars & Auto Parts category and published",
+  f_hubdigital:"Show in Digital hub — appears on /digital/ when it is in the Digital Products category and published",
   hub_intro_perfumes:"Hub rule: an item appears on /perfumes/ only when it is in the Perfumes & Fragrances category + switched on here + published. Only one featured item — choosing a new one clears the old. We link authentic products only — dupes here are inspired-by creations under their own brand names, never counterfeits.",
   hub_empty_perfumes:"Nothing in the Perfumes & Fragrances category yet — add a guide or article in that category first.",
   hub_intro_cars:"Hub rule: an item appears on /cars/ only when it is in the Cars & Auto Parts category + switched on here + published. Only one featured item — choosing a new one clears the old.",
   hub_empty_cars:"Nothing in the Cars & Auto Parts category yet — add a guide or article in that category first.",
+  hub_intro_digital:"Hub rule: an item appears on /digital/ only when it is in the Digital Products category + switched on here + published. Only one featured item — choosing a new one clears the old. We link legitimate licenses from legitimate sellers only — no pirated software and no keys from dubious sources.",
+  hub_empty_digital:"Nothing in the Digital Products category yet — add a guide or article in that category first.",
   hub_intro:"Hub rule: an item appears on /books/ only when it is in the Books, Manga & Comics category + switched on here + published. Only one featured item — choosing a new one clears the old.",
   hub_empty:"Nothing in the Books, Manga & Comics category yet — add a guide or article in that category first.",
   hub_open:"Open the hub ↗", hub_in_hub:"In hub", hub_featured_l:"Hub featured",
@@ -1740,6 +1749,7 @@ function render(){
   else if (section === "bookshub") renderBooksHub(c);
   else if (section === "perfumeshub") renderHubManager(c, HUB_DEFS.perfumes);
   else if (section === "carshub") renderHubManager(c, HUB_DEFS.cars);
+  else if (section === "digitalhub") renderHubManager(c, HUB_DEFS.digital);
   else if (section === "tags") renderTags(c);
   else if (section === "ed_author") renderAuthorEditor(c);
   else if (section === "seo") renderSEO(c);
@@ -2389,10 +2399,10 @@ function renderArticles(c){
 /* ---------------- creation flow: Guide vs Article, plus Quick guide ---------------- */
 function firstAuthorSlug(){ return (DATA.authors && DATA.authors[0] && DATA.authors[0].slug) || "kirito"; }
 function blankGuideRecord(){
-  return { id: "art-" + Date.now().toString(36), slug: "", type: "guide", status: "draft", author: firstAuthorSlug(), title: "", subtitle: "", excerpt: "", category: "", categorySlug: "", subcategory: "", readTimeMinutes: 10, updatedAt: today(), seoTitle: "", seoDescription: "", keywords: [], tableOfContents: [], productIds: [], content: "", blocks: [{ type: "verdict" }, { type: "prose", heading: "" }, { type: "updates" }], updates: [], publishAt: "", cover: "", ogImage: "", comparisonAuto: false, featured: false, hubBooks: false, hubFeatured: false, hubPerfumes: false, hubPerfumesFeatured: false, hubCars: false, hubCarsFeatured: false, audience: "unisex", closingLink: { label: "", url: "", note: "", affiliate: false } };
+  return { id: "art-" + Date.now().toString(36), slug: "", type: "guide", status: "draft", author: firstAuthorSlug(), title: "", subtitle: "", excerpt: "", category: "", categorySlug: "", subcategory: "", readTimeMinutes: 10, updatedAt: today(), seoTitle: "", seoDescription: "", keywords: [], tableOfContents: [], productIds: [], content: "", blocks: [{ type: "verdict" }, { type: "prose", heading: "" }, { type: "updates" }], updates: [], publishAt: "", cover: "", ogImage: "", comparisonAuto: false, featured: false, hubBooks: false, hubFeatured: false, hubPerfumes: false, hubPerfumesFeatured: false, hubCars: false, hubCarsFeatured: false, hubDigital: false, hubDigitalFeatured: false, audience: "unisex", closingLink: { label: "", url: "", note: "", affiliate: false } };
 }
 function blankArticleRecord(){
-  return { id: "art-" + Date.now().toString(36), slug: "", type: "article", status: "draft", author: firstAuthorSlug(), title: "", subtitle: "", excerpt: "", category: "", categorySlug: "", subcategory: "", readTimeMinutes: 5, updatedAt: today(), seoTitle: "", seoDescription: "", keywords: [], tableOfContents: [], productIds: [], content: "", blocks: [], updates: [], publishAt: "", cover: "", ogImage: "", comparisonAuto: false, featured: false, hubBooks: false, hubFeatured: false, hubPerfumes: false, hubPerfumesFeatured: false, hubCars: false, hubCarsFeatured: false, audience: "unisex", closingLink: { label: "", url: "", note: "", affiliate: false } };
+  return { id: "art-" + Date.now().toString(36), slug: "", type: "article", status: "draft", author: firstAuthorSlug(), title: "", subtitle: "", excerpt: "", category: "", categorySlug: "", subcategory: "", readTimeMinutes: 5, updatedAt: today(), seoTitle: "", seoDescription: "", keywords: [], tableOfContents: [], productIds: [], content: "", blocks: [], updates: [], publishAt: "", cover: "", ogImage: "", comparisonAuto: false, featured: false, hubBooks: false, hubFeatured: false, hubPerfumes: false, hubPerfumesFeatured: false, hubCars: false, hubCarsFeatured: false, hubDigital: false, hubDigitalFeatured: false, audience: "unisex", closingLink: { label: "", url: "", note: "", affiliate: false } };
 }
 function newContentFlow(){
   const root = $("#modalRoot");
@@ -2483,7 +2493,7 @@ function duplicateGuide(id){
   let nid = src.id + "-copy", n = 2;
   while (byId(DATA.articles, nid)) nid = src.id + "-copy-" + (n++);
   cp.id = nid; cp.slug = (src.slug || "guide") + "-copy"; cp.title = (src.title || "") + (LANG === "en" ? " (copy)" : " (نسخة)");
-  cp.status = "draft"; cp.publishAt = ""; cp.hubFeatured = false; cp.hubPerfumesFeatured = false; cp.hubCarsFeatured = false;
+  cp.status = "draft"; cp.publishAt = ""; cp.hubFeatured = false; cp.hubPerfumesFeatured = false; cp.hubCarsFeatured = false; cp.hubDigitalFeatured = false;
   DATA.articles.unshift(cp);
   logAction("Duplicated guide: " + src.title);
   setDirty(true);
@@ -3156,6 +3166,7 @@ function renderArticleEditor(c){
     "<label class='checkline'><span class='switch'><input type='checkbox' id='f-hubbooks' " + (a.hubBooks ? "checked" : "") + "><span class='tr'></span></span>" + esc(t("f_hubbooks")) + "</label>" +
     "<label class='checkline'><span class='switch'><input type='checkbox' id='f-hubperfumes' " + (a.hubPerfumes ? "checked" : "") + "><span class='tr'></span></span>" + esc(t("f_hubperfumes")) + "</label>" +
     "<label class='checkline'><span class='switch'><input type='checkbox' id='f-hubcars' " + (a.hubCars ? "checked" : "") + "><span class='tr'></span></span>" + esc(t("f_hubcars")) + "</label>" +
+    "<label class='checkline'><span class='switch'><input type='checkbox' id='f-hubdigital' " + (a.hubDigital ? "checked" : "") + "><span class='tr'></span></span>" + esc(t("f_hubdigital")) + "</label>" +
     "<div class='field'><label class='fl'>" + esc(t("f_slug")) + "</label><input class='inp' id='f-slug' dir='ltr' value='" + esc(a.slug) + "'><div class='hint' id='slugLive'></div></div>" +
     "<div class='field'><label class='fl'>" + esc(t("f_subtitle")) + "</label><input class='inp' id='f-subtitle' value='" + esc(a.subtitle) + "'></div>" +
     "<div class='grid2'><div class='field'><label class='fl'>" + esc(t("f_subcategory")) + "</label><input class='inp' id='f-subcategory' value='" + esc(a.subcategory) + "' list='subcatList'><datalist id='subcatList'></datalist></div>" +
@@ -3247,6 +3258,7 @@ function renderBlogArticleEditor(c, a){
     "<label class='checkline'><span class='switch'><input type='checkbox' id='f-hubbooks' " + (a.hubBooks ? "checked" : "") + "><span class='tr'></span></span>" + esc(t("f_hubbooks")) + "</label>" +
     "<label class='checkline'><span class='switch'><input type='checkbox' id='f-hubperfumes' " + (a.hubPerfumes ? "checked" : "") + "><span class='tr'></span></span>" + esc(t("f_hubperfumes")) + "</label>" +
     "<label class='checkline'><span class='switch'><input type='checkbox' id='f-hubcars' " + (a.hubCars ? "checked" : "") + "><span class='tr'></span></span>" + esc(t("f_hubcars")) + "</label>" +
+    "<label class='checkline'><span class='switch'><input type='checkbox' id='f-hubdigital' " + (a.hubDigital ? "checked" : "") + "><span class='tr'></span></span>" + esc(t("f_hubdigital")) + "</label>" +
     "<div class='field'><label class='fl'>" + esc(t("f_slug")) + "</label><input class='inp' id='f-slug' dir='ltr' value='" + esc(a.slug) + "'><div class='hint' id='slugLive'></div></div>" +
     "<div class='field'><label class='fl'>" + esc(t("f_subtitle")) + "</label><input class='inp' id='f-subtitle' value='" + esc(a.subtitle) + "'></div>" +
     "<div class='grid2'><div class='field'><label class='fl'>" + esc(t("f_subcategory")) + "</label><input class='inp' id='f-subcategory' value='" + esc(a.subcategory) + "' list='subcatList'><datalist id='subcatList'></datalist></div>" +
@@ -3311,6 +3323,7 @@ function collectBlogArticle(a){
   const hb = $("#f-hubbooks"); if (hb) a.hubBooks = hb.checked;
   const hp = $("#f-hubperfumes"); if (hp) a.hubPerfumes = hp.checked;
   const hc = $("#f-hubcars"); if (hc) a.hubCars = hc.checked;
+  const hd = $("#f-hubdigital"); if (hd) a.hubDigital = hd.checked;
   collectAudience(a);
   a.content = $("#f-body").value;
   a.productIds = [];
@@ -3340,6 +3353,7 @@ function collectArticle(a){
   const hb = $("#f-hubbooks"); if (hb) a.hubBooks = hb.checked;
   const hp = $("#f-hubperfumes"); if (hp) a.hubPerfumes = hp.checked;
   const hc = $("#f-hubcars"); if (hc) a.hubCars = hc.checked;
+  const hd = $("#f-hubdigital"); if (hd) a.hubDigital = hd.checked;
   collectAudience(a);
   syncGBFromDOM();
   a.updates = gbUpdates.slice();
@@ -4637,7 +4651,9 @@ const HUB_DEFS = {
               shelves: [["Designer", ["Designer Fragrances"]], ["Niche", ["Niche Fragrances"]], ["Dupes & Inspired", ["Dupes & Inspired"]]],
               audShelves: [["For Him", ["men", "unisex"]], ["For Her", ["women", "unisex"]]] },
   cars:     { cat: "cars-auto-parts",    flag: "hubCars",    feat: "hubCarsFeatured",    url: "/cars/",    intro: "hub_intro_cars",     empty: "hub_empty_cars",
-              shelves: [["News & Features", ["Car News"]], ["Spare Parts", ["Spare Parts"]], ["Entertainment", ["In-Car Entertainment"]], ["Road Trip", ["Road Trip & Travel"]]] }
+              shelves: [["News & Features", ["Car News"]], ["Spare Parts", ["Spare Parts"]], ["Entertainment", ["In-Car Entertainment"]], ["Road Trip", ["Road Trip & Travel"]]] },
+  digital:  { cat: "digital-products",   flag: "hubDigital", feat: "hubDigitalFeatured", url: "/digital/", intro: "hub_intro_digital", empty: "hub_empty_digital",
+              shelves: [["Software & Apps", ["Software & Apps"]], ["AI Tools", ["AI Tools"]], ["Courses & Learning", ["Online Courses"]], ["Templates & Downloads", ["Templates & Assets", "Ebooks & Downloads"]]] }
 };
 function hubGlanceHTML(def, items){
   const inHub = items.filter(a => a[def.flag]);
@@ -5119,7 +5135,8 @@ const TRENDS_MAP = [
   { slug: "books-manga-comics", label: "Books, Manga & Comics", amazonUrl: "https://www.amazon.com/Best-Sellers-Books/zgbs/books", note: "Manga and comics are sub-lists of Books." },
   { slug: "perfumes-fragrances", label: "Perfumes & Fragrances", amazonUrl: "https://www.amazon.com/Best-Sellers-Beauty-Personal-Care/zgbs/beauty", note: "Fragrances rank inside Beauty & Personal Care (the Fragrance sub-list)." },
   { slug: "cars-auto-parts", label: "Cars & Auto Parts", amazonUrl: "https://www.amazon.com/Best-Sellers-Automotive/zgbs/automotive", note: "The Automotive department list: parts, accessories and car care." },
-  { slug: "womens-jewelry", label: "Women's Jewelry", amazonUrl: "https://www.amazon.com/Best-Sellers-Jewelry/zgbs/jewelry", note: "The Jewelry department list: necklaces, earrings, rings, bracelets and women's watches." }
+  { slug: "womens-jewelry", label: "Women's Jewelry", amazonUrl: "https://www.amazon.com/Best-Sellers-Jewelry/zgbs/jewelry", note: "The Jewelry department list: necklaces, earrings, rings, bracelets and women's watches." },
+  { slug: "digital-products", label: "Digital Products", amazonUrl: "https://www.amazon.com/Best-Sellers-Software/zgbs/software", note: "The Software department list: applications, utilities and digital downloads." }
 ];
 function trendTitleKey(name){ return String(name || "").toLowerCase().replace(/\s+/g, " ").trim(); }
 function productNameExists(title){
