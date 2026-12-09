@@ -1290,10 +1290,6 @@ def cat_state_text(c):
 
 
 def build_home(published, shown_articles, published_editorial=None):
-    # --- hero icon strip: first 8 categories as compact icon cells
-    art_cells = "".join(
-        f'<a href="/categories/{esc(c["slug"])}/">{icon(c.get("iconName", "book-open"))}{esc(c.get("menu") or c["name"])}</a>'
-        for c in CATS_ORDERED[:8])
     # --- featured guide slot (S-21: settings.home.heroId wins when it
     # resolves to a visible guide; stale/draft/deleted IDs are skipped)
     _by_id = {a["id"]: a for a in shown_articles}
@@ -1307,10 +1303,10 @@ def build_home(published, shown_articles, published_editorial=None):
         fic = fcat.get("iconName", "book-open") if fcat else "book-open"
         draft_tag = state_tag(feat)
         _fcov = article_cover(feat)
-        _fplate = (f'<img src="{esc(_fcov)}" alt="" style="width:100%;height:100%;object-fit:cover">'
-                   if _fcov else plate("icon", "", "Lead Guide", icon_name=fic, ratio="ratio-4x3", icon_bound=64))
+        _fplate = (f'<img src="{esc(_fcov)}" alt="" class="feat-img">'
+                   if _fcov else plate("icon", "", "Lead Guide", icon_name=fic, ratio="ratio-16x9", icon_bound=64))
         featured = f"""<section class="featured"><div class="wrap"><div class="featured-grid">
-<a href="/reviews/{esc(feat['slug'])}/">{_fplate}</a>
+<a class="feat-media" href="/reviews/{esc(feat['slug'])}/">{_fplate}</a>
 <div class="featured-copy">
 <div class="meta-row"><span class="eyebrow"><b>{esc(cat_name(feat))}</b><span class="dot">&bull;</span>{feat['readTimeMinutes']} min read</span>{draft_tag}</div>
 <h2><a href="/reviews/{esc(feat['slug'])}/">{esc(feat['title'])}</a></h2>
@@ -1328,7 +1324,17 @@ def build_home(published, shown_articles, published_editorial=None):
 <div class="byline-strip"><div class="who"><b>{esc(S['siteName'])} Research Team</b><span>Published Record First, Always</span></div>
 <a class="btn" href="/how-we-review/">How we review</a></div>
 </div></div></div></section>"""
-    # --- beside-hero stories (S-22) + editor's picks (S-23)
+    # --- latest articles (owner priority: articles before guides)
+    latest_articles = ""
+    if published_editorial:
+        rows = "".join(article_row(a) for a in published_editorial[:4])
+        latest_articles = f"""<section class="block home-block"><div class="wrap">
+<div class="section-head"><h2>Latest articles</h2><a class="view-all" href="/articles/">All articles &rarr;</a></div>
+<div class="guide-list home-rows">{rows}</div>
+</div></section>"""
+    # --- guides & picks: the curated Editor's picks merged with the
+    # latest guides into ONE row section (the old "Beside the lead
+    # guide" block and the separate "The latest" section are gone).
     def _curated(ids):
         out = []
         for _id in (ids or []):
@@ -1336,105 +1342,73 @@ def build_home(published, shown_articles, published_editorial=None):
             if a and a is not feat and a not in out:
                 out.append(a)
         return out
-    side_items = _curated(HOME_CFG.get("side"))
-    side_html = ""
-    if side_items:
-        side_html = ('<section class="block"><div class="wrap">'
-                     '<div class="section-head"><h2>Beside the lead guide</h2></div>'
-                     '<div class="guide-list">'
-                     + "".join(guide_card(a) for a in side_items) + "</div></div></section>\n")
-    pick_items = _curated(HOME_CFG.get("picks"))
-    picks_html = ""
-    if pick_items:
-        picks_html = ('<section class="block"><div class="wrap">'
-                      '<div class="section-head"><h2>Editor\'s picks</h2></div>'
-                      '<div class="guide-list">'
-                      + "".join(guide_card(a) for a in pick_items) + "</div></div></section>\n")
-    # --- the latest
+    merged = []
+    for a in _curated(HOME_CFG.get("picks")) + list(shown_articles):
+        if a is not feat and a not in merged:
+            merged.append(a)
+        if len(merged) >= 4:
+            break
     shown_deals = [d for d in DATA["deals"] if visible(d)]
-    # S6: with nothing published at all, the latest/deals empty states
-    # merge into ONE combined notice instead of stacking.
-    nothing_yet = not shown_articles and not shown_deals
-    if shown_articles:
-        latest = ('<div class="guide-list">'
-                  + splice_listing_ad([guide_card(a) for a in shown_articles[:5]]) + "</div>")
-    elif nothing_yet:
-        latest = ('<div class="empty-state">' + icon("book-open", "ic ic-32") +
-                  '<strong>Nothing published yet — guides and deals are in research.</strong>'
-                  '<p>Our first guides are being researched now, and deals appear only once a '
-                  'price drop has been checked. Nothing appears here until it is researched, '
-                  'checked and ready.</p></div>')
-    else:
-        latest = ('<div class="empty-state">' + icon("book-open", "ic ic-32") +
-                  '<strong>No guides published yet.</strong>'
-                  '<p>Our first guides are in research now. Nothing appears here until it is '
-                  'researched, checked and ready.</p></div>')
-    # --- latest articles (B2): only when at least one published
-    # article exists; placed after the Latest Guides section.
-    latest_articles = ""
-    if published_editorial:
-        rows = "".join(article_row(a) for a in published_editorial[:5])
-        latest_articles = f"""<section class="block"><div class="wrap">
-<div class="section-head"><h2>Latest articles</h2><a class="view-all" href="/articles/">All articles &rarr;</a></div>
-<div class="guide-list">{rows}</div>
+    guides_html = ""
+    if merged:
+        grows = "".join(guide_card(a) for a in merged)
+        guides_html = f"""<section class="block home-block"><div class="wrap">
+<div class="section-head"><h2>Guides &amp; picks</h2><a class="view-all" href="/categories/">Browse categories &rarr;</a></div>
+<div class="guide-list home-rows">{grows}</div>
 </div></section>"""
-    # --- daily deals strip
+    elif not published_editorial and not shown_deals:
+        # Nothing published at all: ONE combined notice instead of
+        # stacked empty states (S6).
+        guides_html = f"""<section class="block home-block"><div class="wrap">
+<div class="empty-state">{icon("book-open", "ic ic-32")}<strong>Nothing published yet \u2014 guides and deals are in research.</strong>
+<p>Our first guides are being researched now, and deals appear only once a price drop has been checked. Nothing appears here until it is researched, checked and ready.</p></div>
+</div></section>"""
+    # --- daily deals: ONLY when at least one live deal exists; the
+    # homepage carries no deals empty state any more.
+    deals_section = ""
     if shown_deals:
-        deals_html = ('<div class="grid grid-3">'
-                      + "".join(deal_card(d, shown_articles) for d in shown_deals[:3]) + "</div>")
-    elif nothing_yet:
-        deals_html = ""  # covered by the combined notice above (S6)
-    else:
-        deals_html = f"""<div class="deals-note"><div>
-<h3>Checked price drops on products from our guides</h3>
-<p>We only list a deal once its price has been checked against the retailer's own listing. No checked drops right now — this section fills the moment a real one is verified.</p>
-</div><a class="btn" href="/deals/">Explore deals</a></div>"""
-    # --- ONE category section (S4): the hero strip above is the other
-    # category presentation; the per-category blocks stay compact here.
-    # S5: subcategory names are plain text, not links back to the same
-    # category page (matching the category pages themselves).
-    cat_sections = ""
-    for c in CATS_ORDERED:
-        subs = " &middot; ".join(esc(x) for x in c["subcategories"][:5])
-        _sec = str(c.get("section") or "").strip()
-        _sub = str(c.get("sectionSub") or "").strip()
-        _more = str(c.get("sectionMore") or "").strip()
-        cat_sections += f"""<div class="cat-section">
-<h3><a href="/categories/{esc(c['slug'])}/">{esc(_sec or c['name'])}</a></h3>
-<p class="cs-subs">{esc(_sub) if _sub else subs}</p>
-<p class="cs-state">{esc(cat_state_text(c))}</p>
-{f'<p><a class="gr-more" href="/categories/{esc(c["slug"])}/">{esc(_more)} &rarr;</a></p>' if _more else ""}
-</div>"""
+        dcards = "".join(deal_card(d, shown_articles) for d in shown_deals[:3])
+        deals_section = f"""<section class="block home-block"><div class="wrap">
+<div class="section-head"><h2>Daily deals</h2><a class="view-all" href="/deals/">All deals &rarr;</a></div>
+<div class="grid grid-3">{dcards}</div>
+</div></section>"""
+    # --- ONE compact categories strip: icon + name tiles only, max
+    # 12 categories + an "All categories" tile. The per-category
+    # sections that used to fill the homepage are deleted (category
+    # pages keep everything).
+    cat_tiles = "".join(
+        f'<a class="home-cat" href="/categories/{esc(c["slug"])}/">{icon(c.get("iconName", "book-open"))}<span>{esc(c.get("menu") or c["name"])}</span></a>'
+        for c in CATS_ORDERED[:12])
+    cat_tiles += '<a class="home-cat home-cat-all" href="/categories/"><span>All categories &rarr;</span></a>'
+    cats_section = f"""<section class="block home-block"><div class="wrap">
+<div class="section-head"><h2>Categories</h2><a class="view-all" href="/categories/">View all &rarr;</a></div>
+<div class="cat-strip">{cat_tiles}</div>
+</div></section>"""
+    # --- hubs line: one slim band with the three hub links.
+    hub_links = "".join(
+        f'<a class="home-hub" href="/{esc(h["path"])}/">{icon(h["empty_icon"])}<span>{esc(h["title"])}</span></a>'
+        for h in HUBS)
+    hubs_section = f"""<section class="block home-block"><div class="wrap">
+<div class="hub-line">{hub_links}</div>
+</div></section>"""
     body = f"""<section class="hero"><div class="wrap">
 <span class="eyebrow"><b>{esc(S['siteName'])}</b><span class="dot">&bull;</span>Research-Based Buying Guides</span>
 <h1>{esc(S['tagline'])}</h1>
 <p class="hero-dek">{esc(S['description'])}</p>
 </div>
-<div class="hero-art"><div class="wrap">{art_cells}</div></div>
 </section>
 {featured}
-{side_html}{picks_html}<section class="block"><div class="wrap">
-<div class="section-head"><h2>The latest</h2><a class="view-all" href="/categories/">Browse categories &rarr;</a></div>
-{latest}
-</div></section>
 {latest_articles}
-<section class="block"><div class="wrap">
-<div class="section-head"><h2>Daily deals</h2><a class="view-all" href="/deals/">All deals &rarr;</a></div>
-{deals_html}
+{guides_html}
+{deals_section}
+{cats_section}
+{hubs_section}
+<section class="block home-block"><div class="wrap">
+<div class="method-line"><h2>How a NormanPicks guide is made</h2>
+<p>Published record first, owner feedback at scale, scores with a stated basis.</p>
+<a class="view-all" href="/how-we-review/">Full methodology &rarr;</a></div>
 </div></section>
-<section class="block"><div class="wrap">
-<div class="section-head"><h2>Categories</h2><a class="view-all" href="/categories/">View all &rarr;</a></div>
-<div class="cat-sections">{cat_sections}</div>
-</div></section>
-<section class="block"><div class="wrap">
-<div class="section-head"><h2>How a NormanPicks guide is made</h2><a class="view-all" href="/how-we-review/">Full methodology &rarr;</a></div>
-<div class="method-grid">
-<div class="method-card"><div class="num">01</div>{icon("book-open", "ic ic-28")}<h3>Published record first</h3><p>Official specifications, manufacturer data and independent published reviews, cross-checked against each other.</p></div>
-<div class="method-card"><div class="num">02</div>{icon("users", "ic ic-28")}<h3>Owner feedback at scale</h3><p>Large samples of verified-purchase reviews, read for recurring strengths and recurring faults.</p></div>
-<div class="method-card"><div class="num">03</div>{icon("scale", "ic ic-28")}<h3>Scores with a stated basis</h3><p>Every research score says what it rests on. We never present research as laboratory testing.</p></div>
-</div>
-</div></section>
-<section class="block support-band"><div class="wrap">
+<section class="block home-block support-band"><div class="wrap">
 <div><h2 style="margin-bottom:.3em">Support the research</h2>
 <p style="color:var(--muted);max-width:560px;margin:0">Reader support buys products for hands-on testing, so guides can go beyond the published record. Support is optional, and it never influences a recommendation.</p>
 <p style="margin-top:12px"><a class="read-link" href="/supporters/">About supporting {esc(S['siteName'])} &rarr;</a></p>
