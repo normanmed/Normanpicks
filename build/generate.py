@@ -387,6 +387,9 @@ _ICON_PATHS = {
     "tv": '<rect x="3" y="7.5" width="18" height="12.5" rx="2"/><path d="m8.5 3 3.5 4.5L15.5 3"/>',
     "shopping-bag": '<path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/>',
     "library": '<path d="M4 4v16"/><path d="M8.5 5.5v14"/><path d="M12.5 5v14"/><path d="m16.8 5.2 3.4 13.5"/>',
+    "perfume": '<rect x="8" y="11" width="8" height="9.5" rx="1.6"/><path d="M10.3 11V8.2h3.4V11"/><rect x="9.4" y="3.6" width="5.2" height="4.6" rx="1"/><path d="M10.6 15.4h2.8"/>',
+    "car": '<path d="M3.2 15.4v-2.2c0-.9.5-1.6 1.3-2l2.7-.9 2.3-3.3a2 2 0 0 1 1.7-1h1.6c.7 0 1.3.3 1.7.9l2.2 3.1 2.7 1c.8.4 1.4 1.1 1.4 2v2.5"/><circle cx="7.2" cy="15.9" r="1.9"/><circle cx="16.8" cy="15.9" r="1.9"/><path d="M2.6 15.9h2.7M9.1 15.9h5.8M18.7 15.9h2.7"/>',
+    "gem": '<path d="M7 4h10l3.5 5L12 20 3.5 9 7 4Z"/><path d="M3.5 9h17"/><path d="M9.5 9 12 20 14.5 9"/><path d="M7 4l2.5 5L12 4l2.5 5L17 4"/>',
 }
 
 
@@ -586,7 +589,8 @@ def nav_links():
     """Mobile-menu links: the four lead categories come from data.json
     (dashboard-editable), the structural links are fixed."""
     cats = [(esc(c.get("menu") or c["name"]), f"/categories/{c['slug']}/") for c in CATS_ORDERED[:4]]
-    return ([("Home", "/"), ("Categories", "/categories/"), ("Books & Manga", "/books/")] + cats +
+    return ([("Home", "/"), ("Categories", "/categories/"), ("Books & Manga", "/books/"),
+             ("Perfumes", "/perfumes/"), ("Cars", "/cars/")] + cats +
             [("Deals", "/deals/"), ("Brands", "/brands/"),
              ("How We Review", "/how-we-review/"), ("Support", "/supporters/")])
 
@@ -666,6 +670,10 @@ def build_search_index(shown_articles, shown_editorial=None):
     idx.append({"t": "All Categories", "u": "/categories/", "k": "Index"})
     idx.append({"t": "Books, Manga & Comics Hub", "u": "/books/", "k": "Hub",
                 "kw": "books manga comics light novels graphic novels reading shelf box sets"})
+    idx.append({"t": "Perfumes & Fragrances Hub", "u": "/perfumes/", "k": "Hub",
+                "kw": "perfume fragrance designer niche dupe inspired scent cologne gift sets authentic"})
+    idx.append({"t": "Cars & Auto Parts Hub", "u": "/cars/", "k": "Hub",
+                "kw": "cars auto parts ev hybrid tires wheels car care detailing garage news"})
     idx.append({"t": "Deals & Price Drops", "u": "/deals/", "k": "Deals"})
     idx.append({"t": "Brands We Cover", "u": "/brands/", "k": "Brands"})
     idx.append({"t": "How We Review", "u": "/how-we-review/", "k": "About"})
@@ -843,6 +851,8 @@ def page(title, desc, path, body, draft=False, noindex=False, head_extra="", og_
 <li><a href="/categories/sleep-bedding/">Sleep &amp; Bedding</a></li>
 <li><a href="/categories/">All Categories</a></li>
 <li><a href="/books/">Books &amp; Manga</a></li>
+<li><a href="/perfumes/">Perfumes</a></li>
+<li><a href="/cars/">Cars</a></li>
 </ul></div>
 <div class="footer-col"><h5>Standards</h5><ul>
 <li><a href="/how-we-review/">How We Review</a></li>
@@ -1470,16 +1480,17 @@ def build_category(c, shown_articles, shown_editorial=None):
     topics = " &middot; ".join(esc(x) for x in c["subcategories"])
     crumbs = (f'<a href="/">Home</a><span class="sep">/</span>'
               f'<a href="/categories/">Categories</a><span class="sep">/</span>{esc(c["name"])}')
-    # The Books, Manga & Comics category page carries a prominent entry
-    # band to its featured hub at /books/ (the hub itself is built by
-    # build_books_hub; the category page keeps the full plain listing).
+    # A category with a featured hub carries a prominent entry band to
+    # that hub (the hubs themselves are built by build_hub; the
+    # category page keeps the full plain listing).
     hub_banner = ""
-    if c["slug"] == BOOKS_CAT:
-        hub_banner = (f'<div class="hub-banner">{icon("library")}<div>'
-                      f'<b>The Books, Manga &amp; Comics Hub</b>'
-                      f'<span>Our featured section for the reading shelf — the featured guide, '
-                      f'shelves for Books, Manga and Comics, and the latest articles.</span></div>'
-                      f'<a class="btn" href="/books/">Visit the hub</a></div>')
+    banner = HUB_BANNERS.get(c["slug"])
+    if banner:
+        b_icon, b_title, b_text, b_url = banner
+        hub_banner = (f'<div class="hub-banner">{icon(b_icon)}<div>'
+                      f'<b>{b_title}</b>'
+                      f'<span>{b_text}</span></div>'
+                      f'<a class="btn" href="{b_url}">Visit the hub</a></div>')
     body = f"""{light_head(crumbs, c['name'], c['description'])}
 <div class="wrap">
 {hub_banner}
@@ -1545,29 +1556,97 @@ def build_articles_index(shown_editorial):
                "/articles/", body, draft=has_draft))
 
 
-# ---------------------------------------------------------------- books hub
-# /books/ — the featured hub for the Books, Manga & Comics category,
-# modelled on ShinobuTech's /anime/ hub. HUB RULE (implemented here and
-# nowhere else): an item appears on the hub iff ALL of these hold —
-#   1. its categorySlug is "books-manga-comics",
-#   2. its hubBooks flag is true (dashboard: "Show in Books hub" switch
-#      in the editors, or the Books Hub manager section),
+# ---------------------------------------------------------------- hubs
+# Featured hubs, modelled on ShinobuTech's /anime/ hub. HUB RULE
+# (implemented here and nowhere else): an item appears on a hub iff
+# ALL of these hold —
+#   1. its categorySlug matches the hub's category,
+#   2. its hub flag for that hub is true (dashboard: the "Show in …
+#      hub" switch in the editors, or the hub's manager section),
 #   3. it is visible in this build (published; drafts only in preview).
-# The featured slot shows the hub item flagged hubFeatured (the dashboard
-# manager keeps that flag on at most one item); with no flagged item it
-# falls back to the most recently updated hub item. Shelves group hub
-# items by subcategory: Light Novels shelve under Manga and Graphic
-# Novels under Comics; items with any other subcategory of the category
-# appear in the full hub list only.
+# The featured slot shows the hub item flagged with the hub's featured
+# flag (each dashboard hub manager keeps that flag on at most one
+# item); with no flagged item it falls back to the most recently
+# updated hub item. Shelves group hub items by subcategory; items with
+# any other subcategory of the category appear in the full hub list
+# only. On the Books hub, Light Novels shelve under Manga and Graphic
+# Novels under Comics. On the Cars hub, the News & Features shelf
+# lists articles before guides (articles are the owner's priority).
+# The Perfumes hub adds audience shelves (For Him / For Her) grouping
+# the same items by their `audience` field — men under For Him, women
+# under For Her, unisex under both.
 BOOKS_CAT = "books-manga-comics"
 BOOKS_SHELVES = [("Books", ["Books"]),
                  ("Manga", ["Manga", "Light Novels"]),
                  ("Comics", ["Comics", "Graphic Novels"])]
+PERFUMES_CAT = "perfumes-fragrances"
+PERFUMES_SHELVES = [("Designer", ["Designer Fragrances"]),
+                    ("Niche", ["Niche Fragrances"]),
+                    ("Dupes & Inspired", ["Dupes & Inspired"])]
+CARS_CAT = "cars-auto-parts"
+CARS_SHELVES = [("News & Features", ["Car News"]),
+                ("Spare Parts", ["Spare Parts"]),
+                ("Entertainment", ["In-Car Entertainment"]),
+                ("Road Trip", ["Road Trip & Travel"])]
+# Perfumes audience shelves: a second grouping over the same hub
+# items, by the item's `audience` field (default "unisex"). A men's
+# item shelves under For Him, a women's item under For Her, and a
+# unisex item under BOTH.
+PERFUMES_AUDIENCE_SHELVES = [("For Him", ["men", "unisex"]),
+                             ("For Her", ["women", "unisex"])]
+
+HUBS = [
+    {"key": "books", "cat": BOOKS_CAT, "flag": "hubBooks",
+     "feat": "hubFeatured", "path": "books",
+     "title": "Books, Manga & Comics",
+     "meta": "The NormanPicks hub for books, manga and comics: featured guides, shelf by shelf — box sets, collected editions and the reading shelf.",
+     "shelves": BOOKS_SHELVES, "articles_first": set(),
+     "articles_strip": True, "intro_note": "",
+     "empty_icon": "library",
+     "empty_title": "The reading shelf is being built.",
+     "empty_text": "Our first books, manga and comics guides are being researched now — on publisher data, edition contents and verified reader feedback. Nothing appears here until it is researched, checked and published."},
+    {"key": "perfumes", "cat": PERFUMES_CAT, "flag": "hubPerfumes",
+     "feat": "hubPerfumesFeatured", "path": "perfumes",
+     "title": "Perfumes & Fragrances",
+     "meta": "The NormanPicks hub for perfumes and fragrances: designer and niche scents, legitimate inspired-by alternatives and gift sets — authentic products only, never counterfeits.",
+     "shelves": PERFUMES_SHELVES, "articles_first": set(),
+     "audience_shelves": PERFUMES_AUDIENCE_SHELVES,
+     "articles_strip": True,
+     "intro_note": "Every product we link here is authentic — designer and niche originals, and inspired-by creations sold honestly under their own brand names. We never link counterfeits.",
+     "empty_icon": "perfume",
+     "empty_title": "The fragrance shelf is being built.",
+     "empty_text": "Our first perfume and fragrance guides are being researched now — on notes, longevity, projection and verified wearer feedback, and only authentic products are ever linked. Nothing appears here until it is researched, checked and published."},
+    {"key": "cars", "cat": CARS_CAT, "flag": "hubCars",
+     "feat": "hubCarsFeatured", "path": "cars",
+     "title": "Cars & Auto Parts",
+     "meta": "The NormanPicks hub for cars and auto parts: news and features first, then spare parts, in-car entertainment and road trip gear — researched on manufacturer data and verified owner feedback.",
+     "shelves": CARS_SHELVES, "articles_first": {"News & Features"},
+     "articles_strip": False, "intro_note": "",
+     "empty_icon": "car",
+     "empty_title": "The garage is being built.",
+     "empty_text": "Our first car news, parts and accessories guides are being researched now — on manufacturer data, specifications and verified owner feedback. Nothing appears here until it is researched, checked and published."},
+]
+
+# Category-page entry bands for the hub categories (see build_category).
+HUB_BANNERS = {
+    BOOKS_CAT: ("library", "The Books, Manga &amp; Comics Hub",
+                "Our featured section for the reading shelf — the featured guide, "
+                "shelves for Books, Manga and Comics, and the latest articles.",
+                "/books/"),
+    PERFUMES_CAT: ("perfume", "The Perfumes &amp; Fragrances Hub",
+                   "Our featured section for fragrance — the featured pick, "
+                   "shelves for Designer, Niche and Dupes &amp; Inspired, and the latest articles.",
+                   "/perfumes/"),
+    CARS_CAT: ("car", "The Cars &amp; Auto Parts Hub",
+               "Our featured section for drivers — news and features first, "
+               "then spare parts, in-car entertainment and road trip gear, shelf by shelf.",
+               "/cars/"),
+}
 
 
-def hub_items(shown_articles, shown_editorial):
+def hub_items(cfg, shown_articles, shown_editorial):
     items = [a for a in list(shown_articles) + list(shown_editorial or [])
-             if a.get("categorySlug") == BOOKS_CAT and a.get("hubBooks")]
+             if a.get("categorySlug") == cfg["cat"] and a.get(cfg["flag"])]
     return sorted(items, key=lambda a: last_updated(a), reverse=True)
 
 
@@ -1597,20 +1676,29 @@ def hub_featured_html(a):
 </div></div></div></section>"""
 
 
-def build_books_hub(shown_articles, shown_editorial=None):
-    cat = CATEGORIES.get(BOOKS_CAT)
-    items = hub_items(shown_articles, shown_editorial)
-    feat = next((a for a in items if a.get("hubFeatured")), None) or (items[0] if items else None)
-    shelf_lists = [(name, [a for a in items if (a.get("subcategory") or "") in subs])
-                   for name, subs in BOOKS_SHELVES]
+def build_hub(cfg, shown_articles, shown_editorial=None):
+    cat = CATEGORIES.get(cfg["cat"])
+    cat_name_disp = cat["name"] if cat else cfg["title"]
+    items = hub_items(cfg, shown_articles, shown_editorial)
+    feat = next((a for a in items if a.get(cfg["feat"])), None) or (items[0] if items else None)
+    shelf_lists = []
+    for name, subs in cfg["shelves"]:
+        shelf = [a for a in items if (a.get("subcategory") or "") in subs]
+        if name in cfg["articles_first"]:
+            shelf = sorted(shelf, key=lambda a: 0 if is_article(a) else 1)
+        shelf_lists.append((name, shelf))
+    for name, auds in cfg.get("audience_shelves") or []:
+        shelf = [a for a in items if (a.get("audience") or "unisex") in auds]
+        shelf_lists.append((name, shelf))
     chips = "".join(f'<a href="#shelf-{slugify(name)}">{esc(name)}</a>'
                     for name, shelf in shelf_lists if shelf)
+    note = f'\n<p class="lede">{esc(cfg["intro_note"])}</p>' if cfg["intro_note"] else ""
     hero = f"""<div class="hub-hero"><div class="wrap">
-<p class="crumbs"><a href="/">Home</a><span class="sep">/</span><a href="/categories/{BOOKS_CAT}/">Books, Manga &amp; Comics</a><span class="sep">/</span>The Hub</p>
+<p class="crumbs"><a href="/">Home</a><span class="sep">/</span><a href="/categories/{cfg['cat']}/">{esc(cat_name_disp)}</a><span class="sep">/</span>The Hub</p>
 <span class="eyebrow"><b>{esc(S['siteName'])}</b><span class="dot">&bull;</span>Featured Section</span>
-<h1>Books, Manga &amp; Comics</h1>
-<p class="lede">{esc(cat['description']) if cat else ''}</p>
-<div class="hub-chips">{chips}<a href="/categories/{BOOKS_CAT}/">Full category &rarr;</a></div>
+<h1>{esc(cfg['title'])}</h1>
+<p class="lede">{esc(cat['description']) if cat else ''}</p>{note}
+<div class="hub-chips">{chips}<a href="/categories/{cfg['cat']}/">Full category &rarr;</a></div>
 </div></div>"""
     parts = [hero]
     if feat:
@@ -1621,13 +1709,14 @@ def build_books_hub(shown_articles, shown_editorial=None):
                 continue
             rows = "".join(hub_row(a) for a in shelf)
             parts.append(f"""<section class="block"><div class="wrap">
-<div class="section-head"><h2 id="shelf-{slugify(name)}">{esc(name)}</h2><a class="view-all" href="/categories/{BOOKS_CAT}/">All {esc(cat['name']) if cat else 'Books, Manga &amp; Comics'} &rarr;</a></div>
+<div class="section-head"><h2 id="shelf-{slugify(name)}">{esc(name)}</h2><a class="view-all" href="/categories/{cfg['cat']}/">All {esc(cat_name_disp)} &rarr;</a></div>
 <div class="guide-list">{rows}</div>
 </div></section>""")
-        editorial = [a for a in items if is_article(a)]
-        if editorial:
-            rows = "".join(article_row(a) for a in editorial[:4])
-            parts.append(f"""<section class="block"><div class="wrap">
+        if cfg["articles_strip"]:
+            editorial = [a for a in items if is_article(a)]
+            if editorial:
+                rows = "".join(article_row(a) for a in editorial[:4])
+                parts.append(f"""<section class="block"><div class="wrap">
 <div class="section-head"><h2>Latest articles</h2><a class="view-all" href="/articles/">All articles &rarr;</a></div>
 <div class="guide-list">{rows}</div>
 </div></section>""")
@@ -1638,14 +1727,15 @@ def build_books_hub(shown_articles, shown_editorial=None):
 </div></section>""")
     else:
         parts.append(f"""<div class="wrap"><section class="block">
-<div class="empty-state">{icon('library', 'ic ic-32')}<strong>The reading shelf is being built.</strong>
-<p>Our first books, manga and comics guides are being researched now — on publisher data, edition contents and verified reader feedback. Nothing appears here until it is researched, checked and published.</p></div>
+<div class="empty-state">{icon(cfg['empty_icon'], 'ic ic-32')}<strong>{esc(cfg['empty_title'])}</strong>
+<p>{esc(cfg['empty_text'])}</p></div>
 </section></div>""")
     has_draft = any(a["status"] != "published" for a in items)
-    write("books/index.html",
-          page(f"Books, Manga & Comics Hub | {S['siteName']}",
-               "The NormanPicks hub for books, manga and comics: featured guides, shelf by shelf — box sets, collected editions and the reading shelf.",
-               "/books/", "\n".join(parts), draft=has_draft))
+    write(f"{cfg['path']}/index.html",
+          page(f"{cfg['title']} Hub | {S['siteName']}",
+               cfg["meta"],
+               f"/{cfg['path']}/", "\n".join(parts), draft=has_draft))
+
 
 
 def generated_comparison(a):
@@ -2859,7 +2949,7 @@ def build_go(affiliates):
 
 
 def build_sitemap(published_articles, published_editorial=None):
-    urls = ["/", "/categories/", "/articles/", "/books/", "/deals/", "/brands/", "/supporters/"]
+    urls = ["/", "/categories/", "/articles/", "/books/", "/perfumes/", "/cars/", "/deals/", "/brands/", "/supporters/"]
     urls += [f"/brands/{b['slug']}/" for b in DATA["brands"]]
     if DATA.get("authors"):
         urls.append("/team/")
@@ -2972,7 +3062,8 @@ def main():
     build_home(published, shown_articles, published_editorial)
     build_categories_index()
     build_articles_index(shown_editorial)
-    build_books_hub(shown_articles, shown_editorial)
+    for hub_cfg in HUBS:
+        build_hub(hub_cfg, shown_articles, shown_editorial)
     for c in DATA["categories"]:
         build_category(c, shown_articles, shown_editorial)
     for a in shown_articles:

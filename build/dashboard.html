@@ -534,6 +534,8 @@ details.pick summary .hint{font-weight:400}
       <button data-sec="articles"><span class="ic">📰</span><span data-i18n="sec_articles">الأدلة والمقالات</span></button>
       <button data-sec="authors"><span class="ic">👤</span><span data-i18n="sec_authors">المؤلفون</span></button>
       <button data-sec="bookshub"><span class="ic">📚</span><span data-i18n="sec_bookshub">قسم الكتب</span></button>
+      <button data-sec="perfumeshub"><span class="ic">🧴</span><span data-i18n="sec_perfumeshub">قسم العطور</span></button>
+      <button data-sec="carshub"><span class="ic">🚗</span><span data-i18n="sec_carshub">قسم السيارات</span></button>
       <button data-sec="deals"><span class="ic">🏷️</span><span data-i18n="sec_deals">العروض</span></button>
       <button data-sec="comments"><span class="ic">💬</span><span data-i18n="sec_comments">التعليقات</span></button>
       <button data-sec="messages"><span class="ic">✉️</span><span data-i18n="sec_messages">الرسائل</span><span class="msg-badge hidden" id="msgNavBadge">0</span></button>
@@ -599,7 +601,7 @@ const LS_SNAP = "np_admin_snapshot";
 const LS_SEC = "np_admin_sec";
 const LS_WKEY = "np_admin_" + "wkey";
 
-const SECS = ["overview","articles","ed_article","authors","ed_author","bookshub","seo","products","ed_product","deals","ed_deal","categories","tags","ed_category","brands","ed_brand","affiliates","ed_affiliate","supporters","ed_supporter","comments","messages","ed_message","pages","ed_page","settings","backup","activity","media","tasks","newsletter","systems","stats","trends","news"];
+const SECS = ["overview","articles","ed_article","authors","ed_author","bookshub","perfumeshub","carshub","seo","products","ed_product","deals","ed_deal","categories","tags","ed_category","brands","ed_brand","affiliates","ed_affiliate","supporters","ed_supporter","comments","messages","ed_message","pages","ed_page","settings","backup","activity","media","tasks","newsletter","systems","stats","trends","news"];
 const NAV_OF = { ed_article:"articles", ed_author:"authors", ed_product:"products", ed_deal:"deals", ed_category:"categories", ed_brand:"brands", ed_affiliate:"affiliates", ed_supporter:"supporters", ed_page:"pages", ed_message:"messages" };
 
 let LANG = localStorage.getItem("np_admin_lang") || "ar";
@@ -818,11 +820,21 @@ ar:{
   sec_media:"الوسائط", sec_tasks:"المهام والملاحظات", sec_newsletter:"النشرة البريدية", sec_systems:"الأنظمة",
   sec_stats:"الإحصائيات", sec_trends:"الترند", sec_news:"آخر الأخبار", sec_bookshub:"قسم الكتب",
   sub_bookshub:"مركز Books, Manga & Comics في /books/ — اختر ما يظهر فيه والمحتوى المميز.",
+  sec_perfumeshub:"قسم العطور", sub_perfumeshub:"مركز Perfumes & Fragrances في /perfumes/ — اختر ما يظهر فيه والمحتوى المميز.",
+  sec_carshub:"قسم السيارات", sub_carshub:"مركز Cars & Auto Parts في /cars/ — اختر ما يظهر فيه والمحتوى المميز.",
   f_hubbooks:"إظهار في مركز الكتب — يظهر في /books/ إلا كان في قسم الكتب والمانغا والكوميكس ومنشوراً",
+  f_hubperfumes:"إظهار في مركز العطور — يظهر في /perfumes/ إلا كان في قسم Perfumes & Fragrances ومنشوراً",
+  f_hubcars:"إظهار في مركز السيارات — يظهر في /cars/ إلا كان في قسم Cars & Auto Parts ومنشوراً",
+  hub_intro_perfumes:"قاعدة المركز: المحتوى يظهر في /perfumes/ إلا كان في قسم «Perfumes & Fragrances» + مفعّل هنا + منشور. المميز واحد فقط — اختيار مميز جديد كيلغي القديم. كنربطو غير بالمنتجات الأصلية — الـdupes هنا إبداعات مستوحاة بعلاماتها الخاصة، أبداً ماشي تقليد.",
+  hub_empty_perfumes:"لا يوجد محتوى في قسم Perfumes & Fragrances بعد — زيد دليلاً أو مقالاً في هاد القسم أولاً.",
+  hub_intro_cars:"قاعدة المركز: المحتوى يظهر في /cars/ إلا كان في قسم «Cars & Auto Parts» + مفعّل هنا + منشور. المميز واحد فقط — اختيار مميز جديد كيلغي القديم.",
+  hub_empty_cars:"لا يوجد محتوى في قسم Cars & Auto Parts بعد — زيد دليلاً أو مقالاً في هاد القسم أولاً.",
   hub_intro:"قاعدة المركز: المحتوى يظهر في /books/ إلا كان في قسم «Books, Manga & Comics» + مفعّل هنا + منشور. المميز واحد فقط — اختيار مميز جديد كيلغي القديم.",
   hub_empty:"لا يوجد محتوى في قسم Books, Manga & Comics بعد — زيد دليلاً أو مقالاً في هاد القسم أولاً.",
   hub_open:"فتح المركز ↗", hub_in_hub:"في المركز", hub_featured_l:"مميز المركز",
   hub_status_pub_note:"غير المنشور ما كيظهرش في المركز العام، وكيبان في نسخة المعاينة فقط.",
+  f_audience:"الجمهور", aud_men:"رجال", aud_women:"نساء", aud_unisex:"للجنسين",
+  hub_glance:"نظرة عامة", hub_aud_l:"الجمهور (في المركز)", hub_in_n:"في المركز", hub_pub_n:"منشور",
   sub_media:"صور الموقع في مستودع GitHub (مجلد media/) — الرفع كيضغط الصور تلقائياً، والاستعمال كيتحسب من المنتجات والصفحات والأدلة.",
   sub_tasks:"سجل المهام — كيتحفظ في data.json مع باقي بيانات الموقع.",
   sub_newsletter:"المشتركون المخزّنون في data.json — البحث والحذف والتصدير من هنا.",
@@ -1115,11 +1127,21 @@ en:{
   sec_media:"Media", sec_tasks:"Tasks & notes", sec_newsletter:"Newsletter", sec_systems:"Systems",
   sec_stats:"Statistics", sec_trends:"Trends", sec_news:"Latest news", sec_bookshub:"Books Hub",
   sub_bookshub:"The Books, Manga & Comics hub at /books/ — choose what appears in it and its featured item.",
+  sec_perfumeshub:"Perfumes Hub", sub_perfumeshub:"The Perfumes & Fragrances hub at /perfumes/ — choose what appears in it and its featured item.",
+  sec_carshub:"Cars Hub", sub_carshub:"The Cars & Auto Parts hub at /cars/ — choose what appears in it and its featured item.",
   f_hubbooks:"Show in Books hub — appears on /books/ when it is in the Books, Manga & Comics category and published",
+  f_hubperfumes:"Show in Perfumes hub — appears on /perfumes/ when it is in the Perfumes & Fragrances category and published",
+  f_hubcars:"Show in Cars hub — appears on /cars/ when it is in the Cars & Auto Parts category and published",
+  hub_intro_perfumes:"Hub rule: an item appears on /perfumes/ only when it is in the Perfumes & Fragrances category + switched on here + published. Only one featured item — choosing a new one clears the old. We link authentic products only — dupes here are inspired-by creations under their own brand names, never counterfeits.",
+  hub_empty_perfumes:"Nothing in the Perfumes & Fragrances category yet — add a guide or article in that category first.",
+  hub_intro_cars:"Hub rule: an item appears on /cars/ only when it is in the Cars & Auto Parts category + switched on here + published. Only one featured item — choosing a new one clears the old.",
+  hub_empty_cars:"Nothing in the Cars & Auto Parts category yet — add a guide or article in that category first.",
   hub_intro:"Hub rule: an item appears on /books/ only when it is in the Books, Manga & Comics category + switched on here + published. Only one featured item — choosing a new one clears the old.",
   hub_empty:"Nothing in the Books, Manga & Comics category yet — add a guide or article in that category first.",
   hub_open:"Open the hub ↗", hub_in_hub:"In hub", hub_featured_l:"Hub featured",
   hub_status_pub_note:"Unpublished items never appear on the public hub; they show in the preview build only.",
+  f_audience:"Audience", aud_men:"Men", aud_women:"Women", aud_unisex:"Unisex",
+  hub_glance:"At a glance", hub_aud_l:"Audience (in hub)", hub_in_n:"in hub", hub_pub_n:"published",
   sub_media:"Site images in the GitHub repository (media/ folder) — uploads are compressed automatically, and usage is counted from products, pages and guides.",
   sub_tasks:"The tasks ledger — saved in data.json with the rest of the site's data.",
   sub_newsletter:"Subscribers stored in data.json — search, delete and export from here.",
@@ -1574,6 +1596,8 @@ function render(){
   else if (section === "news") renderNews(c);
   else if (section === "authors") renderAuthors(c);
   else if (section === "bookshub") renderBooksHub(c);
+  else if (section === "perfumeshub") renderHubManager(c, HUB_DEFS.perfumes);
+  else if (section === "carshub") renderHubManager(c, HUB_DEFS.cars);
   else if (section === "tags") renderTags(c);
   else if (section === "ed_author") renderAuthorEditor(c);
   else if (section === "seo") renderSEO(c);
@@ -2057,6 +2081,23 @@ function authorOptionsHTML(selected){
   if (!list.length) return "<option value=''>" + esc(selected || "") + "</option>";
   return list.map(x => "<option value='" + esc(x.slug) + "' " + (selected === x.slug ? "selected" : "") + ">" + esc(x.name) + (x.role ? " — " + esc(x.role) : "") + "</option>").join("");
 }
+/* Audience row (Perfumes & Fragrances only): shown in the content
+   editors when the category is perfumes-fragrances, hidden otherwise
+   (updAudRow toggles it on category change). Drives the /perfumes/
+   For Him / For Her shelves; unisex items appear in both. */
+function audienceRowHTML(a){
+  return "<div class='field' id='audRow' style='display:none'><label class='fl'>" + esc(t("f_audience")) + "</label>" +
+    "<select class='inp' id='f-audience'>" + ["men", "women", "unisex"].map(v =>
+      "<option value='" + v + "' " + ((a.audience || "unisex") === v ? "selected" : "") + ">" + esc(t("aud_" + v)) + "</option>").join("") +
+    "</select></div>";
+}
+function updAudRow(){
+  const r = $("#audRow"), c = $("#f-category");
+  if (r && c) r.style.display = c.value === "perfumes-fragrances" ? "" : "none";
+}
+function collectAudience(a){
+  const au = $("#f-audience"); if (au) a.audience = au.value;
+}
 function closingLinkHTML(a){
   const cl = a.closingLink || { label: "", url: "", note: "", affiliate: false };
   return "<label class='fl'>" + esc(t("cl_t")) + "</label>" +
@@ -2206,10 +2247,10 @@ function renderArticles(c){
 /* ---------------- creation flow: Guide vs Article, plus Quick guide ---------------- */
 function firstAuthorSlug(){ return (DATA.authors && DATA.authors[0] && DATA.authors[0].slug) || "kirito"; }
 function blankGuideRecord(){
-  return { id: "art-" + Date.now().toString(36), slug: "", type: "guide", status: "draft", author: firstAuthorSlug(), title: "", subtitle: "", excerpt: "", category: "", categorySlug: "", subcategory: "", readTimeMinutes: 10, updatedAt: today(), seoTitle: "", seoDescription: "", keywords: [], tableOfContents: [], productIds: [], content: "", blocks: [{ type: "verdict" }, { type: "prose", heading: "" }, { type: "updates" }], updates: [], publishAt: "", cover: "", ogImage: "", comparisonAuto: false, featured: false, hubBooks: false, hubFeatured: false, closingLink: { label: "", url: "", note: "", affiliate: false } };
+  return { id: "art-" + Date.now().toString(36), slug: "", type: "guide", status: "draft", author: firstAuthorSlug(), title: "", subtitle: "", excerpt: "", category: "", categorySlug: "", subcategory: "", readTimeMinutes: 10, updatedAt: today(), seoTitle: "", seoDescription: "", keywords: [], tableOfContents: [], productIds: [], content: "", blocks: [{ type: "verdict" }, { type: "prose", heading: "" }, { type: "updates" }], updates: [], publishAt: "", cover: "", ogImage: "", comparisonAuto: false, featured: false, hubBooks: false, hubFeatured: false, hubPerfumes: false, hubPerfumesFeatured: false, hubCars: false, hubCarsFeatured: false, audience: "unisex", closingLink: { label: "", url: "", note: "", affiliate: false } };
 }
 function blankArticleRecord(){
-  return { id: "art-" + Date.now().toString(36), slug: "", type: "article", status: "draft", author: firstAuthorSlug(), title: "", subtitle: "", excerpt: "", category: "", categorySlug: "", subcategory: "", readTimeMinutes: 5, updatedAt: today(), seoTitle: "", seoDescription: "", keywords: [], tableOfContents: [], productIds: [], content: "", blocks: [], updates: [], publishAt: "", cover: "", ogImage: "", comparisonAuto: false, featured: false, hubBooks: false, hubFeatured: false, closingLink: { label: "", url: "", note: "", affiliate: false } };
+  return { id: "art-" + Date.now().toString(36), slug: "", type: "article", status: "draft", author: firstAuthorSlug(), title: "", subtitle: "", excerpt: "", category: "", categorySlug: "", subcategory: "", readTimeMinutes: 5, updatedAt: today(), seoTitle: "", seoDescription: "", keywords: [], tableOfContents: [], productIds: [], content: "", blocks: [], updates: [], publishAt: "", cover: "", ogImage: "", comparisonAuto: false, featured: false, hubBooks: false, hubFeatured: false, hubPerfumes: false, hubPerfumesFeatured: false, hubCars: false, hubCarsFeatured: false, audience: "unisex", closingLink: { label: "", url: "", note: "", affiliate: false } };
 }
 function newContentFlow(){
   const root = $("#modalRoot");
@@ -2300,7 +2341,7 @@ function duplicateGuide(id){
   let nid = src.id + "-copy", n = 2;
   while (byId(DATA.articles, nid)) nid = src.id + "-copy-" + (n++);
   cp.id = nid; cp.slug = (src.slug || "guide") + "-copy"; cp.title = (src.title || "") + (LANG === "en" ? " (copy)" : " (نسخة)");
-  cp.status = "draft"; cp.publishAt = ""; cp.hubFeatured = false;
+  cp.status = "draft"; cp.publishAt = ""; cp.hubFeatured = false; cp.hubPerfumesFeatured = false; cp.hubCarsFeatured = false;
   DATA.articles.unshift(cp);
   logAction("Duplicated guide: " + src.title);
   setDirty(true);
@@ -2851,10 +2892,13 @@ function renderArticleEditor(c){
     "<div class='field' id='pubAtRow' style='margin-top:12px'><label class='fl'>" + esc(t("f_publish_at")) + "</label><input class='inp' id='f-publishAt' type='datetime-local' value='" + esc(toLocalInput(a.publishAt)) + "' style='max-width:280px'><div class='hint'>" + esc(t("publish_at_hint")) + "</div></div>" +
     "<label class='checkline'><span class='switch'><input type='checkbox' id='f-featured' " + (a.featured ? "checked" : "") + "><span class='tr'></span></span>" + esc(t("f_featured")) + "</label>" +
     "<label class='checkline'><span class='switch'><input type='checkbox' id='f-hubbooks' " + (a.hubBooks ? "checked" : "") + "><span class='tr'></span></span>" + esc(t("f_hubbooks")) + "</label>" +
+    "<label class='checkline'><span class='switch'><input type='checkbox' id='f-hubperfumes' " + (a.hubPerfumes ? "checked" : "") + "><span class='tr'></span></span>" + esc(t("f_hubperfumes")) + "</label>" +
+    "<label class='checkline'><span class='switch'><input type='checkbox' id='f-hubcars' " + (a.hubCars ? "checked" : "") + "><span class='tr'></span></span>" + esc(t("f_hubcars")) + "</label>" +
     "<div class='field'><label class='fl'>" + esc(t("f_slug")) + "</label><input class='inp' id='f-slug' dir='ltr' value='" + esc(a.slug) + "'><div class='hint' id='slugLive'></div></div>" +
     "<div class='field'><label class='fl'>" + esc(t("f_subtitle")) + "</label><input class='inp' id='f-subtitle' value='" + esc(a.subtitle) + "'></div>" +
     "<div class='grid2'><div class='field'><label class='fl'>" + esc(t("f_subcategory")) + "</label><input class='inp' id='f-subcategory' value='" + esc(a.subcategory) + "' list='subcatList'><datalist id='subcatList'></datalist></div>" +
     "<div class='field'><label class='fl'>" + esc(t("f_type")) + "</label><select class='inp' id='f-type'><option value='guide' " + (a.type === "guide" ? "selected" : "") + ">guide</option><option value='buying-guide' " + (a.type === "buying-guide" ? "selected" : "") + ">buying-guide</option></select></div></div>" +
+    audienceRowHTML(a) +
     "<div class='grid2'><div class='field'><label class='fl'>" + esc(t("f_read")) + "</label><input class='inp' id='f-read' type='number' value='" + esc(a.readTimeMinutes) + "' readonly><div class='hint'>" + esc(t("read_est_w")) + ": <span id='readEst'></span></div></div>" +
     "<div class='field'><label class='fl'>" + esc(t("f_updated")) + "</label><input class='inp' id='f-updated' type='date' value='" + esc(a.updatedAt) + "'></div></div>" +
     "</details>" +
@@ -2876,7 +2920,7 @@ function renderArticleEditor(c){
   $$("#statusSeg button").forEach(x => x.addEventListener("click", () => { a.status = x.dataset.st; banner(); markDirty(); }));
   banner();
   const fillSubs = () => { const cat = DATA.categories.find(x => x.slug === $("#f-category").value); $("#subcatList").innerHTML = cat ? cat.subcategories.map(s2 => "<option value='" + esc(s2) + "'>").join("") : ""; };
-  $("#f-category").addEventListener("change", fillSubs); fillSubs();
+  $("#f-category").addEventListener("change", () => { fillSubs(); updAudRow(); }); fillSubs(); updAudRow();
   const qcb = $("#quickCatBtn"); if (qcb) qcb.addEventListener("click", () => quickAddCategory($("#f-category")));
   bindAllSublists(c);
   renderGBList();
@@ -2939,10 +2983,13 @@ function renderBlogArticleEditor(c, a){
     "<details class='advbox'><summary>" + esc(t("adv_sched")) + "</summary>" +
     "<div class='field' id='pubAtRow' style='margin-top:12px'><label class='fl'>" + esc(t("f_publish_at")) + "</label><input class='inp' id='f-publishAt' type='datetime-local' value='" + esc(toLocalInput(a.publishAt)) + "' style='max-width:280px'><div class='hint'>" + esc(t("publish_at_hint")) + "</div></div>" +
     "<label class='checkline'><span class='switch'><input type='checkbox' id='f-hubbooks' " + (a.hubBooks ? "checked" : "") + "><span class='tr'></span></span>" + esc(t("f_hubbooks")) + "</label>" +
+    "<label class='checkline'><span class='switch'><input type='checkbox' id='f-hubperfumes' " + (a.hubPerfumes ? "checked" : "") + "><span class='tr'></span></span>" + esc(t("f_hubperfumes")) + "</label>" +
+    "<label class='checkline'><span class='switch'><input type='checkbox' id='f-hubcars' " + (a.hubCars ? "checked" : "") + "><span class='tr'></span></span>" + esc(t("f_hubcars")) + "</label>" +
     "<div class='field'><label class='fl'>" + esc(t("f_slug")) + "</label><input class='inp' id='f-slug' dir='ltr' value='" + esc(a.slug) + "'><div class='hint' id='slugLive'></div></div>" +
     "<div class='field'><label class='fl'>" + esc(t("f_subtitle")) + "</label><input class='inp' id='f-subtitle' value='" + esc(a.subtitle) + "'></div>" +
     "<div class='grid2'><div class='field'><label class='fl'>" + esc(t("f_subcategory")) + "</label><input class='inp' id='f-subcategory' value='" + esc(a.subcategory) + "' list='subcatList'><datalist id='subcatList'></datalist></div>" +
     "<div class='field'><label class='fl'>" + esc(t("f_updated")) + "</label><input class='inp' id='f-updated' type='date' value='" + esc(a.updatedAt) + "'></div></div>" +
+    audienceRowHTML(a) +
     "<div class='field'><label class='fl'>" + esc(t("f_read")) + "</label><input class='inp' id='f-read' type='number' value='" + esc(a.readTimeMinutes) + "' readonly><div class='hint'>" + esc(t("read_est_w")) + "</div></div>" +
     "</details>" +
     "<details class='advbox'><summary>" + esc(t("adv_kw")) + "</summary>" +
@@ -2961,7 +3008,7 @@ function renderBlogArticleEditor(c, a){
   $$("#statusSeg button").forEach(x => x.addEventListener("click", () => { a.status = x.dataset.st; banner(); markDirty(); }));
   banner();
   const fillSubs = () => { const cat = DATA.categories.find(x => x.slug === $("#f-category").value); $("#subcatList").innerHTML = cat ? cat.subcategories.map(s2 => "<option value='" + esc(s2) + "'>").join("") : ""; };
-  $("#f-category").addEventListener("change", fillSubs); fillSubs();
+  $("#f-category").addEventListener("change", () => { fillSubs(); updAudRow(); }); fillSubs(); updAudRow();
   const qcb = $("#quickCatBtn"); if (qcb) qcb.addEventListener("click", () => quickAddCategory($("#f-category")));
   bindAllSublists(c);
   bindImgField("og", () => seoCountsGuide());
@@ -2999,6 +3046,9 @@ function collectBlogArticle(a){
   const cvv = $("#coverUrl"); a.cover = cvv ? cvv.value.trim() : (a.cover || "");
   const pa = $("#f-publishAt"); if (pa) a.publishAt = fromLocalInput(pa.value);
   const hb = $("#f-hubbooks"); if (hb) a.hubBooks = hb.checked;
+  const hp = $("#f-hubperfumes"); if (hp) a.hubPerfumes = hp.checked;
+  const hc = $("#f-hubcars"); if (hc) a.hubCars = hc.checked;
+  collectAudience(a);
   a.content = $("#f-body").value;
   a.productIds = [];
   a.tableOfContents = tocFromContent(a.content);
@@ -3025,6 +3075,9 @@ function collectArticle(a){
   const pa = $("#f-publishAt"); if (pa) a.publishAt = fromLocalInput(pa.value);
   const fd = $("#f-featured"); if (fd) a.featured = fd.checked;
   const hb = $("#f-hubbooks"); if (hb) a.hubBooks = hb.checked;
+  const hp = $("#f-hubperfumes"); if (hp) a.hubPerfumes = hp.checked;
+  const hc = $("#f-hubcars"); if (hc) a.hubCars = hc.checked;
+  collectAudience(a);
   syncGBFromDOM();
   a.updates = gbUpdates.slice();
   a.comparisonAuto = gbComparisonAuto;
@@ -3194,7 +3247,7 @@ let prodFilter = "all";
    button and Trends "Start research": exactly the catalog key set, every
    detail field empty — only a name is ever needed. */
 function blankProduct(name){
-  return { id: "prod-" + Date.now().toString(36) + Math.floor(Math.random() * 1e5).toString(36), name: name || "", brand: "", model: "", msrp: 0, currentPrice: 0, rating: 0, awardBadge: "", summary: "", image: "", pros: [], cons: [], specs: [], researchScores: [], retailers: [], asin: "", verdict: "", researchStatus: "researching" };
+  return { id: "prod-" + Date.now().toString(36) + Math.floor(Math.random() * 1e5).toString(36), name: name || "", brand: "", model: "", msrp: 0, currentPrice: 0, rating: 0, awardBadge: "", summary: "", image: "", pros: [], cons: [], specs: [], researchScores: [], retailers: [], asin: "", verdict: "", researchStatus: "researching", audience: "unisex" };
 }
 /* The quick-create dialog, shared by the Products toolbar and the
    in-editor pickers (guide pick block, add-pick menu, product-card
@@ -3453,6 +3506,12 @@ function renderProductEditor(c){
   if (!p){ editingProductId = null; section = "products"; render(); return; }
   const brandOpts = DATA.brands.map(b => "<option " + (p.brand === b.name ? "selected" : "") + ">" + esc(b.name) + "</option>").join("");
   const badgeOpts = PICK_TYPES.map(x => "<option value='" + esc(x) + "' " + ((p.awardBadge || "") === x ? "selected" : "") + ">" + (x || esc(t("badge_none2"))) + "</option>").join("");
+  /* Audience select: products carry no category of their own — a
+     product is a fragrance product when Perfumes & Fragrances content
+     picks it. The select shows only then, mirroring the content
+     editors' category rule. */
+  const isPerfumeProd = DATA.articles.some(x => x.categorySlug === "perfumes-fragrances" && (x.productIds || []).includes(p.id));
+  const audRow = isPerfumeProd ? "<div class='field'><label class='fl'>" + esc(t("f_audience")) + "</label><select class='inp' id='p-audience'>" + ["men", "women", "unisex"].map(v => "<option value='" + v + "' " + ((p.audience || "unisex") === v ? "selected" : "") + ">" + esc(t("aud_" + v)) + "</option>").join("") + "</select></div>" : "";
   c.innerHTML =
     "<div class='toolbar'><button class='btn sm' id='backBtn'>← " + esc(t("sec_products")) + "</button></div>" +
     /* ---- SIMPLE MODE: one clean column, essentials only ---- */
@@ -3460,6 +3519,7 @@ function renderProductEditor(c){
     "<div class='field'><label class='fl'>" + esc(t("f_name")) + "</label><input class='inp' id='p-name' value='" + esc(p.name) + "'></div>" +
     "<div class='grid2'><div class='field'><label class='fl'>" + esc(t("f_brand")) + "</label><input class='inp' id='p-brand' value='" + esc(p.brand) + "' list='brandList'><datalist id='brandList'>" + brandOpts + "</datalist></div>" +
     "<div class='field'><label class='fl'>" + esc(t("f_research_status")) + "</label><select class='inp' id='p-rs'>" + RS_STATUSES.map(rs => "<option value='" + rs + "' " + ((p.researchStatus || "researching") === rs ? "selected" : "") + ">" + esc(t("rs_" + rs)) + "</option>").join("") + "</select></div></div>" +
+    audRow +
     "<div class='field'><label class='fl'>" + esc(t("f_summary")) + "</label><textarea class='inp' id='p-summary'>" + esc(p.summary) + "</textarea></div>" +
     "<div class='field'><label class='fl'>" + esc(t("f_verdict")) + "</label><textarea class='inp' id='p-verdict'>" + esc(p.verdict || "") + "</textarea></div>" +
     "<div class='field' style='margin-top:16px'><label class='fl'>🃏 " + esc(t("cb_t")) + "</label>" +
@@ -3518,6 +3578,7 @@ function collectProduct(p){
   p.researchStatus = $("#p-rs").value;
   p.priceCheckedAt = $("#p-checked").value;
   p.summary = $("#p-summary").value.trim(); p.verdict = $("#p-verdict").value.trim();
+  const pau = $("#p-audience"); if (pau) p.audience = pau.value;
   p.pros = collectSublist("prod-pros"); p.cons = collectSublist("prod-cons");
   p.specs = collectSublist("prod-specs"); p.researchScores = collectSublist("prod-scores");
   p.retailers = collectSublist("prod-retailers");
@@ -4272,47 +4333,78 @@ function renderTags(c){
 /* ---------------- Authors / Team (data.authors) ---------------- */
 let editingAuthorId = null;
 let authorOldSlug = "";
-/* ---------------- Books Hub manager ----------------
-   The /books/ hub (generator: build_books_hub). HUB RULE: an item
-   appears on the hub iff categorySlug is "books-manga-comics" AND
-   hubBooks is on AND it is published (drafts show in preview only).
-   hubFeatured marks the single featured item — choosing a new one
-   here clears the flag everywhere else, and featuring an item also
-   switches its hubBooks on. Un-ticking an item that is featured
-   clears its featured flag too. */
-function renderBooksHub(c){
-  const items = DATA.articles.filter(a => a.categorySlug === "books-manga-comics");
+/* ---------------- Hub managers ----------------
+   One manager per featured hub (generator: build_hub). HUB RULE: an
+   item appears on a hub iff its categorySlug matches the hub's
+   category AND its hub flag is on AND it is published (drafts show
+   in preview only). The featured flag marks the single featured
+   item — choosing a new one here clears the flag everywhere else in
+   that hub, and featuring an item also switches its hub flag on.
+   Un-ticking an item that is featured clears its featured flag too. */
+const HUB_DEFS = {
+  books:    { cat: "books-manga-comics", flag: "hubBooks",    feat: "hubFeatured",         url: "/books/",    intro: "hub_intro",          empty: "hub_empty",
+              shelves: [["Books", ["Books"]], ["Manga", ["Manga", "Light Novels"]], ["Comics", ["Comics", "Graphic Novels"]]] },
+  perfumes: { cat: "perfumes-fragrances", flag: "hubPerfumes", feat: "hubPerfumesFeatured", url: "/perfumes/", intro: "hub_intro_perfumes", empty: "hub_empty_perfumes",
+              shelves: [["Designer", ["Designer Fragrances"]], ["Niche", ["Niche Fragrances"]], ["Dupes & Inspired", ["Dupes & Inspired"]]],
+              audShelves: [["For Him", ["men", "unisex"]], ["For Her", ["women", "unisex"]]] },
+  cars:     { cat: "cars-auto-parts",    flag: "hubCars",    feat: "hubCarsFeatured",    url: "/cars/",    intro: "hub_intro_cars",     empty: "hub_empty_cars",
+              shelves: [["News & Features", ["Car News"]], ["Spare Parts", ["Spare Parts"]], ["Entertainment", ["In-Car Entertainment"]], ["Road Trip", ["Road Trip & Travel"]]] }
+};
+function hubGlanceHTML(def, items){
+  const inHub = items.filter(a => a[def.flag]);
+  const pub = items.filter(a => a.status === "published");
+  const shelfBits = (def.shelves || []).map(([name, subs]) =>
+    esc(name) + " " + inHub.filter(a => subs.includes(a.subcategory || "")).length);
+  (def.audShelves || []).forEach(([name, auds]) => {
+    shelfBits.push(esc(name) + " " + inHub.filter(a => auds.includes(a.audience || "unisex")).length);
+  });
+  let h = "<div class='card' style='margin-bottom:12px'><b>" + esc(t("hub_glance")) + ":</b> " +
+    inHub.length + " " + esc(t("hub_in_n")) + " · " + pub.length + " " + esc(t("hub_pub_n")) +
+    (shelfBits.length ? " · " + shelfBits.join(" · ") : "");
+  if (def.audShelves){
+    const cnt = v => inHub.filter(a => (a.audience || "unisex") === v).length;
+    h += "<div style='margin-top:6px'><b>" + esc(t("hub_aud_l")) + ":</b> " +
+      esc(t("aud_men")) + " " + cnt("men") + " · " + esc(t("aud_women")) + " " + cnt("women") + " · " + esc(t("aud_unisex")) + " " + cnt("unisex") + "</div>";
+  }
+  return h + "</div>";
+}
+function renderHubManager(c, def){
+  const items = DATA.articles.filter(a => a.categorySlug === def.cat);
   let rows = "";
   if (!items.length){
-    rows = "<div class='empty'>" + esc(t("hub_empty")) + "</div>";
+    rows = "<div class='empty'>" + esc(t(def.empty)) + "</div>";
   } else {
     rows = items.map(a =>
       "<div class='au-card'><div class='art-main'><div class='t'>" + esc(a.title || a.slug) + "</div>" +
       "<div class='art-meta'>" + typeChip(a) + statusChip(a.status) +
       (a.subcategory ? "<span>" + esc(a.subcategory) + "</span>" : "") +
+      (def.audShelves ? "<span>" + esc(t("aud_" + (a.audience || "unisex"))) + "</span>" : "") +
       "<span>" + esc(a.updatedAt || "") + "</span></div></div>" +
-      "<label class='checkline'><span class='switch'><input type='checkbox' data-hub='" + esc(a.id) + "' " + (a.hubBooks ? "checked" : "") + "><span class='tr'></span></span>" + esc(t("hub_in_hub")) + "</label>" +
-      "<label class='checkline'><input type='radio' name='hubfeat' data-hubfeat='" + esc(a.id) + "' " + (a.hubFeatured ? "checked" : "") + "> " + esc(t("hub_featured_l")) + "</label>" +
+      "<label class='checkline'><span class='switch'><input type='checkbox' data-hub='" + esc(a.id) + "' " + (a[def.flag] ? "checked" : "") + "><span class='tr'></span></span>" + esc(t("hub_in_hub")) + "</label>" +
+      "<label class='checkline'><input type='radio' name='hubfeat-" + esc(def.cat) + "' data-hubfeat='" + esc(a.id) + "' " + (a[def.feat] ? "checked" : "") + "> " + esc(t("hub_featured_l")) + "</label>" +
       "</div>").join("");
   }
   c.innerHTML =
-    "<div class='toolbar'><span class='grow' style='color:var(--ink2);font-size:13.5px'>" + esc(t("hub_intro")) + "</span><a class='btn sm' href='/books/' target='_blank' rel='noopener'>" + esc(t("hub_open")) + "</a></div>" +
+    "<div class='toolbar'><span class='grow' style='color:var(--ink2);font-size:13.5px'>" + esc(t(def.intro)) + "</span><a class='btn sm' href='" + def.url + "' target='_blank' rel='noopener'>" + esc(t("hub_open")) + "</a></div>" +
+    hubGlanceHTML(def, items) +
     "<div class='card'>" + rows + "</div>" +
     "<p class='hint' style='margin-top:10px'>" + esc(t("hub_status_pub_note")) + "</p>";
   $$("input[data-hub]", c).forEach(inp => inp.addEventListener("change", () => {
     const a = byId(DATA.articles, inp.dataset.hub); if (!a) return;
-    a.hubBooks = inp.checked;
-    if (!inp.checked && a.hubFeatured) a.hubFeatured = false;
+    a[def.flag] = inp.checked;
+    if (!inp.checked && a[def.feat]) a[def.feat] = false;
     markDirty(); render();
   }));
   $$("input[data-hubfeat]", c).forEach(inp => inp.addEventListener("change", () => {
     if (!inp.checked) return;
-    DATA.articles.forEach(x => { x.hubFeatured = false; });
+    DATA.articles.forEach(x => { x[def.feat] = false; });
     const a = byId(DATA.articles, inp.dataset.hubfeat); if (!a) return;
-    a.hubFeatured = true; a.hubBooks = true;
+    a[def.feat] = true; a[def.flag] = true;
     markDirty(); render();
   }));
 }
+function renderBooksHub(c){ renderHubManager(c, HUB_DEFS.books); }
+
 function renderAuthors(c){
   c.innerHTML =
     "<div class='toolbar'><span class='grow'></span><button class='btn primary' id='btnNewAu'>" + esc(t("au_new")) + "</button></div>" +
@@ -4735,7 +4827,10 @@ const TRENDS_MAP = [
   { slug: "tools-diy", label: "Tools & Home Improvement", amazonUrl: "https://www.amazon.com/Best-Sellers-Tools-Home-Improvement/zgbs/hi", note: "" },
   { slug: "gifts", label: "Gifts & Occasions", amazonUrl: "https://www.amazon.com/Best-Sellers/zgbs", note: "Amazon has no gift department — this is the all-departments Best Sellers hub." },
   { slug: "anime-entertainment", label: "Anime & Entertainment", amazonUrl: "https://www.amazon.com/Best-Sellers-Movies-TV/zgbs/movies-tv", note: "Closest department: Movies & TV for anime discs and streaming; figures and collectibles rank under Toys & Games." },
-  { slug: "books-manga-comics", label: "Books, Manga & Comics", amazonUrl: "https://www.amazon.com/Best-Sellers-Books/zgbs/books", note: "Manga and comics are sub-lists of Books." }
+  { slug: "books-manga-comics", label: "Books, Manga & Comics", amazonUrl: "https://www.amazon.com/Best-Sellers-Books/zgbs/books", note: "Manga and comics are sub-lists of Books." },
+  { slug: "perfumes-fragrances", label: "Perfumes & Fragrances", amazonUrl: "https://www.amazon.com/Best-Sellers-Beauty-Personal-Care/zgbs/beauty", note: "Fragrances rank inside Beauty & Personal Care (the Fragrance sub-list)." },
+  { slug: "cars-auto-parts", label: "Cars & Auto Parts", amazonUrl: "https://www.amazon.com/Best-Sellers-Automotive/zgbs/automotive", note: "The Automotive department list: parts, accessories and car care." },
+  { slug: "womens-jewelry", label: "Women's Jewelry", amazonUrl: "https://www.amazon.com/Best-Sellers-Jewelry/zgbs/jewelry", note: "The Jewelry department list: necklaces, earrings, rings, bracelets and women's watches." }
 ];
 function trendTitleKey(name){ return String(name || "").toLowerCase().replace(/\s+/g, " ").trim(); }
 function productNameExists(title){

@@ -309,6 +309,53 @@
     "Graphic Novels",
     "Book Accessories"
    ]
+  },
+  {
+   "id": "cat-perfumes",
+   "name": "Perfumes & Fragrances",
+   "slug": "perfumes-fragrances",
+   "description": "Designer and niche fragrances, legitimate inspired-by alternatives and gift sets — compared on notes, longevity, projection and verified wearer feedback. We only ever link authentic products.",
+   "iconName": "perfume",
+   "subcategories": [
+    "Designer Fragrances",
+    "Niche Fragrances",
+    "Dupes & Inspired",
+    "Fragrance Gift Sets",
+    "Home Fragrance"
+   ]
+  },
+  {
+   "id": "cat-cars",
+   "name": "Cars & Auto Parts",
+   "slug": "cars-auto-parts",
+   "description": "Car news and features, EVs and hybrids, and the spare parts, in-car entertainment, road trip gear, tires and care products worth your money — compared on manufacturer data, specifications and verified owner feedback.",
+   "iconName": "car",
+   "subcategories": [
+    "Car News",
+    "EVs & Hybrids",
+    "Spare Parts",
+    "In-Car Entertainment",
+    "Road Trip & Travel",
+    "Tires & Wheels",
+    "Car Care & Detailing",
+    "Garage Tools"
+   ]
+  },
+  {
+   "id": "cat-womens-jewelry",
+   "name": "Women's Jewelry",
+   "slug": "womens-jewelry",
+   "description": "Necklaces, earrings, rings, bracelets, women's watches and jewelry sets — compared on materials, plating and craftsmanship data, sizing and verified owner feedback on wear and tarnish over time.",
+   "iconName": "gem",
+   "subcategories": [
+    "Necklaces",
+    "Earrings",
+    "Rings",
+    "Bracelets",
+    "Women's Watches",
+    "Jewelry Sets",
+    "Fine Jewelry"
+   ]
   }
  ],
  "brands": [
@@ -5697,7 +5744,7 @@
   "editorial-policy": {
    "title": "Editorial Policy",
    "seoDescription": "NormanPicks editorial policy: independence, no paid placement, no sponsored picks, and a corrections promise.",
-   "body": "## Independence first\n\nNormanPicks exists to answer one question honestly: what should you buy? Our recommendations are made by our research team on the published record, and for no other reason.\n\n## What we never do\n\n- We never accept payment for a pick, a score, a ranking position or a review.\n- We never let affiliate commissions, advertisers or supporters influence a recommendation.\n- We never publish claims of hands-on testing, laboratory measurement or personal use that did not happen.\n- We never present stock photography as a product we handled.\n\n## Products and samples\n\nOur default is simple: products we test by hand are products we bought. If a product ever reaches us another way, the guide that covers it discloses exactly how, at the top.\n\n## Corrections\n\nMistakes happen. When one is pointed out — by a reader, a manufacturer or our own re-checking — we verify it and correct the guide, noting the correction. Quiet edits to hide an error are not our way.\n\n## Who writes here\n\nEvery guide and article is published under the name of the author shown on the page, linked to that author's page, and that author stands behind the method described on our How We Review page.\n"
+   "body": "## Independence first\n\nNormanPicks exists to answer one question honestly: what should you buy? Our recommendations are made by our research team on the published record, and for no other reason.\n\n## What we never do\n\n- We never accept payment for a pick, a score, a ranking position or a review.\n- We never let affiliate commissions, advertisers or supporters influence a recommendation.\n- We never publish claims of hands-on testing, laboratory measurement or personal use that did not happen.\n- We never present stock photography as a product we handled.\n- We never link counterfeit goods. Fragrance coverage links authentic products only, and \"dupes\" means original creations sold under their own brand names — never copies passed off as the real thing.\n\n## Products and samples\n\nOur default is simple: products we test by hand are products we bought. If a product ever reaches us another way, the guide that covers it discloses exactly how, at the top.\n\n## Corrections\n\nMistakes happen. When one is pointed out — by a reader, a manufacturer or our own re-checking — we verify it and correct the guide, noting the correction. Quiet edits to hide an error are not our way.\n\n## Who writes here\n\nEvery guide and article is published under the name of the author shown on the page, linked to that author's page, and that author stands behind the method described on our How We Review page.\n"
   },
   "affiliate-disclosure": {
    "title": "Affiliate Disclosure",
@@ -5737,7 +5784,7 @@
   "disclaimer": {
    "title": "Disclaimer",
    "seoDescription": "The limits of NormanPicks recommendations: research-based editorial judgement, not professional advice, not a guarantee — and why you should confirm prices and specifications before you buy.",
-   "body": "## What our recommendations are\n\nNormanPicks guides are editorial judgement built on research: official specifications, manufacturer data, independent published reviews and verified owner feedback, as described on our How We Review page. A research score is an editorial score with a stated basis — it is not a laboratory certification, a safety approval or a guarantee that a product will suit your home, body or needs.\n\n## Not professional advice\n\nNothing on this site is medical, financial, legal or other professional advice. Some categories touch on health, sleep, baby safety and similar subjects; in those guides we put published safety standards and certifications first, but a guide is never a substitute for a qualified professional, a product's own instructions, or current official safety guidance.\n\n## Products change\n\nManufacturers revise products, materials and specifications without notice, and a guide describes the product as documented at the time it was researched. Before you buy, confirm the specification that matters to you on the manufacturer's or retailer's current listing.\n\n## Prices and availability\n\nPrices shown were recorded when a guide or deal was last checked and can change at any time. The retailer's price, availability and terms at the moment of purchase are the ones that apply.\n\n## Your decision\n\nBuying decisions are yours. We work to make the published record easier to read honestly — what to check, what owners report, and where the trade-offs sit — and we correct mistakes openly when they are pointed out, as our Editorial Policy describes.\n"
+   "body": "## What our recommendations are\n\nNormanPicks guides are editorial judgement built on research: official specifications, manufacturer data, independent published reviews and verified owner feedback, as described on our How We Review page. A research score is an editorial score with a stated basis — it is not a laboratory certification, a safety approval or a guarantee that a product will suit your home, body or needs.\n\n## Not professional advice\n\nNothing on this site is medical, financial, legal or other professional advice. Some categories touch on health, sleep, baby safety and similar subjects; in those guides we put published safety standards and certifications first, but a guide is never a substitute for a qualified professional, a product's own instructions, or current official safety guidance.\n\n## Products change\n\nManufacturers revise products, materials and specifications without notice, and a guide describes the product as documented at the time it was researched. Before you buy, confirm the specification that matters to you on the manufacturer's or retailer's current listing.\n\n## Prices and availability\n\nPrices shown were recorded when a guide or deal was last checked and can change at any time. The retailer's price, availability and terms at the moment of purchase are the ones that apply.\n\n## Your decision\n\nBuying decisions are yours. We work to make the published record easier to read honestly — what to check, what owners report, and where the trade-offs sit — and we correct mistakes openly when they are pointed out, as our Editorial Policy describes.\n\n## Fragrances: authenticity only\n\nEvery fragrance we cover and link is an authentic product from a legitimate retailer. When our coverage discusses \"dupes\" or inspired-by scents, it means original creations sold under their own brand names — we never link to, recommend or present counterfeit products as the real thing. If a listing's origin looks doubtful, treat that as a reason not to buy, whoever is selling it.\n\nFragrance is personal: how a scent smells, how long it lasts and how far it projects vary with skin, weather and the wearer. Our notes on scent character, longevity and projection are editorial descriptions of the published record and wearer reports — not a promise of how a fragrance will perform on you. Sampling before a full bottle is the buyer's safest route, and a retailer's own authenticity and returns policies are worth reading before you order.\n\n## Cars and auto parts: fitment and safety\n\nOur car and auto parts coverage is editorial. Parts and accessories are rarely universal: fitment varies by make, model, year, trim and market, and a part that suits one version of a car may not suit another. Before buying any part or accessory, verify compatibility against your specific vehicle — in the manufacturer's or retailer's fitment data and your owner's manual — because the listing for your exact car is the one that decides.\n\nSafety-critical parts and work — brakes, steering, suspension, airbags, tyres and anything structural or electrical — belong with qualified professionals, for fitting as much as for choosing. Do not treat a guide, a video or this page as a substitute for a competent mechanic's judgement on your own car.\n\nSpecifications, standard equipment and prices change as manufacturers revise ranges, and car news reports a fast-moving record. When a reported fact turns out to be wrong, we correct it openly, as our Editorial Policy describes.\n"
   },
   "copyright": {
    "title": "Copyright Notice",
