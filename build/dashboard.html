@@ -692,6 +692,7 @@ details.pick summary .hint{font-weight:400}
       <button data-sec="brands"><span class="ic">🏢</span><span data-i18n="sec_brands">العلامات</span></button>
       <div class="nav-group" data-i18n="nav_g_commerce">التجارة</div>
       <button data-sec="affiliates"><span class="ic">🛒</span><span data-i18n="sec_affiliates">الأفيلييت وCPA</span></button>
+      <button data-sec="commerce"><span class="ic">🛍️</span><span data-i18n="sec_commerce">المنتجات الرقمية والاشتراكات</span></button>
       <button data-sec="supporters"><span class="ic">❤️</span><span data-i18n="sec_supporters">الداعمون</span></button>
       <div class="nav-group" data-i18n="nav_g_site">إدارة الموقع</div>
       <button data-sec="media"><span class="ic">🖼️</span><span data-i18n="sec_media">الوسائط</span></button>
@@ -744,8 +745,8 @@ const LS_SNAP = "np_admin_snapshot";
 const LS_SEC = "np_admin_sec";
 const LS_WKEY = "np_admin_" + "wkey";
 
-const SECS = ["overview","articles","ed_article","authors","ed_author","bookshub","perfumeshub","carshub","digitalhub","seo","products","ed_product","deals","ed_deal","categories","tags","ed_category","brands","ed_brand","affiliates","ed_affiliate","supporters","ed_supporter","comments","messages","ed_message","pages","ed_page","settings","backup","activity","media","tasks","newsletter","systems","stats","trends","news"];
-const NAV_OF = { ed_article:"articles", ed_author:"authors", ed_product:"products", ed_deal:"deals", ed_category:"categories", ed_brand:"brands", ed_affiliate:"affiliates", ed_supporter:"supporters", ed_page:"pages", ed_message:"messages" };
+const SECS = ["overview","articles","ed_article","authors","ed_author","bookshub","perfumeshub","carshub","digitalhub","seo","products","ed_product","deals","ed_deal","categories","tags","ed_category","brands","ed_brand","affiliates","ed_affiliate","commerce","ed_commerce","supporters","ed_supporter","comments","messages","ed_message","pages","ed_page","settings","backup","activity","media","tasks","newsletter","systems","stats","trends","news"];
+const NAV_OF = { ed_article:"articles", ed_author:"authors", ed_product:"products", ed_deal:"deals", ed_category:"categories", ed_brand:"brands", ed_affiliate:"affiliates", ed_commerce:"commerce", ed_supporter:"supporters", ed_page:"pages", ed_message:"messages" };
 
 let LANG = localStorage.getItem("np_admin_lang") || "ar";
 const STR = {
@@ -1466,6 +1467,47 @@ Object.assign(STR.en, {
   cmt_link_flag:"⚠ contains links", cmt_reply_to:"Reply to comment", cmt_page:"on",
   seo_open_hint:"Open in editor"
 });
+
+Object.assign(STR.ar, {
+  sec_commerce:"المنتجات الرقمية والاشتراكات", sec_ed_commerce:"محرر منتج رقمي",
+  sub_commerce:"منتجاتك الرقمية واشتراكاتك (Gumroad / Payhip / Patreon / Ko-fi) — كتظهر في قسم المتجر في صفحة /digital/ وببطاقة شراء داخل المقالات. ملي تكون مطفّية أو خاوية، حتى حاجة ما كتظهر في الموقع.",
+  sub_ed_commerce:"خمسة حقول أساسية فقط: الاسم، المنصة، الصورة، الثمن، ورابط الدفع. الباقي اختياري ومطويّ تحت.",
+  com_intro:"الخلاص والتسليم والاسترجاع كتديرهم المنصة (Gumroad / Payhip / Patreon / Ko-fi) — الموقع غير كيعرض بطاقة الشراء. الثمن اللي في صفحة الدفع هو الثمن الرسمي. رابط Ko-fi كيتحكم فيه من الإعدادات (settings.kofiUrl) وكيظهر حتى في صفحة الداعمين، بحال Patreon.",
+  com_master:"تفعيل المتجر في الموقع", com_master_hint:"ملي تكون مطفّية: لا قسم متجر، لا بطاقات، لا سكريبتات منصات — حتى لو كانت المنتجات معمّرة.",
+  com_gumroad_store:"رابط متجر Gumroad", com_payhip_store:"رابط متجر Payhip", com_patreon:"رابط Patreon",
+  com_store_hint:"روابط المتاجر كتظهر تحت المنتجات في /digital/ ملي تكون معمّرة وصحيحة (https وعلى نطاق المنصة). Patreon كيظهر حتى في صفحة الداعمين.",
+  com_new:"＋ منتج رقمي جديد", com_empty:"حتى منتج رقمي بعد. زيد أول منتج — ما غادي يظهر والو في الموقع حتى تفعّل المتجر ويكون المنتج مفعّلاً وبرابط دفع صحيح.",
+  com_platform:"المنصة", com_price_label:"الثمن (نص للعرض، مثال: $9 أو $5/شهر)", com_checkout:"رابط الدفع (Checkout URL)",
+  com_checkout_hint:"خاصو يكون https وعلى نطاق المنصة (gumroad.com / payhip.com / patreon.com / ko-fi.com) — «مخصص» كيقبل أي https. الرابط الغلط = المنتج ما كيظهرش.",
+  com_desc:"الوصف (اختياري)", com_button:"نص زر الشراء (اختياري)", com_enabled:"المنتج مفعّل (كيظهر في الموقع)",
+  com_featured:"مميّز (كيظهر الأول)", com_optional:"اختياري: الوصف، نص الزر، التفعيل، التمييز",
+  com_token:"رمز الإدراج في المقال", com_token_hint:"لصق هاد الرمز في أي مقال أو دليل باش تظهر بطاقة الشراء في بلاصتو. ملي يكون المتجر أو المنتج مطفّياً، الرمز ما كيعرض والو.",
+  com_copy_token:"نسخ الرمز", com_on:"مفعّل", com_off:"مطفّي", com_feat_chip:"مميّز", com_bad_url:"⚠ رابط الدفع غير صالح — ما غاديش يظهر",
+  com_del_t:"حذف هاد المنتج الرقمي؟", com_del_b:"غادي يتمسح نهائياً ملي تحفظ وتنشر، وأي رمز [[digital:…]] كيشير ليه ما غاديش يعرض والو.",
+  base_url_hint:"هادا هو العنوان الرسمي للموقع (canonical وخريطة الموقع وrobots). دابا هو عنوان Cloudflare Pages — ملي تشري الدومين الخاص وتربطو، بدّلو هنا للدومين الجديد وعاود التحقق في Google Search Console وBing، وصيّفط خريطة الموقع من جديد.",
+  seo_open_gsc:"فتح Google Search Console ↗", seo_open_bing:"فتح Bing Webmaster Tools ↗",
+  seo_verify_links_hint:"تحقق من الموقع هنا أولاً (بكود meta تحت)، من بعد صيّفط رابط خريطة الموقع (sitemap.xml) في نفس الأداة."
+});
+Object.assign(STR.en, {
+  sec_commerce:"Digital products & subscriptions", sec_ed_commerce:"Digital product editor",
+  sub_commerce:"Your own digital products and subscriptions (Gumroad / Payhip / Patreon / Ko-fi) — shown in the shop section on /digital/ and as buy cards inside articles. While off or empty, nothing renders on the site.",
+  sub_ed_commerce:"Five primary fields only: name, platform, image, price label and checkout URL. Everything else is optional and collapsed below.",
+  com_intro:"Checkout, payment, delivery and refunds are handled by the platform (Gumroad / Payhip / Patreon / Ko-fi) — the site only shows the buy card. The price at checkout is the authoritative price. The Ko-fi URL lives in Settings (settings.kofiUrl) and also appears on the supporters page, like Patreon.",
+  com_master:"Enable the shop on the site", com_master_hint:"While off: no shop section, no cards, no platform scripts — even if products are filled in.",
+  com_gumroad_store:"Gumroad store URL", com_payhip_store:"Payhip store URL", com_patreon:"Patreon URL",
+  com_store_hint:"Store links appear under the products on /digital/ when filled and valid (https on the platform's own host). Patreon also appears on the supporters page.",
+  com_new:"+ New digital product", com_empty:"No digital products yet. Add the first one — nothing appears on the site until the shop is enabled and the product is enabled with a valid checkout URL.",
+  com_platform:"Platform", com_price_label:"Price (display label, e.g. $9 or $5/month)", com_checkout:"Checkout URL",
+  com_checkout_hint:"Must be https on the platform's own host (gumroad.com / payhip.com / patreon.com / ko-fi.com) — Custom accepts any https. An invalid URL means the product does not render.",
+  com_desc:"Description (optional)", com_button:"Buy-button label (optional)", com_enabled:"Product enabled (shown on the site)",
+  com_featured:"Featured (shown first)", com_optional:"Optional: description, button label, enabled, featured",
+  com_token:"Insert token for articles", com_token_hint:"Paste this token into any article or guide to show the buy card there. While the shop or product is off, the token renders nothing.",
+  com_copy_token:"Copy token", com_on:"Enabled", com_off:"Off", com_feat_chip:"Featured", com_bad_url:"⚠ Invalid checkout URL — will not render",
+  com_del_t:"Delete this digital product?", com_del_b:"It will be permanently removed when you save & publish, and any [[digital:…]] token pointing at it will render nothing.",
+  base_url_hint:"This is the site's canonical address (canonical tags, sitemap and robots.txt). It is currently the Cloudflare Pages address — after buying and connecting the custom domain, change it here to the new domain, re-verify in Google Search Console and Bing, and resubmit the sitemap.",
+  seo_open_gsc:"Open Google Search Console ↗", seo_open_bing:"Open Bing Webmaster Tools ↗",
+  seo_verify_links_hint:"Verify the site there first (with the meta code below), then submit the sitemap.xml URL in the same tool."
+});
 function t(k){ return (STR[LANG] && STR[LANG][k]) || STR.ar[k] || k; }
 function applyI18n(){
   document.documentElement.lang = LANG;
@@ -1579,6 +1621,7 @@ async function loadData(){
   DATA.advertise = DATA.advertise || { hero_title: "", hero_intro: "", contact_intro: "", why: [], formats: [], steps: [], faq: [] };
   ["categories", "brands", "products", "articles", "deals", "affiliates", "supporters", "comments", "messages", "subscribers", "tasks", "authors"].forEach(k => { if (!Array.isArray(DATA[k])) DATA[k] = []; });
   DATA.pages = DATA.pages || {};
+  if (typeof ensureCommerce === "function") ensureCommerce();
   try { dataLoadedTs = Date.now(); } catch (e) {}
   /* Note: if data.json had no "comments" or "messages" key, it now exists
      in memory and will be created (empty) in the file on the first save. */
@@ -1674,7 +1717,7 @@ function go(sec){
   if (collectForm){ try { collectForm(); } catch (e) {} collectForm = null; }
   if (!String(sec).startsWith("ed_")){
     editingArticleId = editingProductId = editingDealId = editingCategoryId = null;
-    editingBrandId = editingAffiliateId = editingSupporterId = editingPageSlug = null; editingAuthorId = null; editingMessageId = null;
+    editingBrandId = editingAffiliateId = editingSupporterId = editingPageSlug = null; editingCommerceId = null; editingAuthorId = null; editingMessageId = null;
   }
   section = sec;
   try { localStorage.setItem(LS_SEC, sec); } catch (e) {}
@@ -1731,6 +1774,8 @@ function render(){
   else if (section === "ed_brand") renderBrandEditor(c);
   else if (section === "affiliates") renderAffiliates(c);
   else if (section === "ed_affiliate") renderAffiliateEditor(c);
+  else if (section === "commerce") renderCommerce(c);
+  else if (section === "ed_commerce") renderCommerceEditor(c);
   else if (section === "supporters") renderSupporters(c);
   else if (section === "ed_supporter") renderSupporterEditor(c);
   else if (section === "comments") renderComments(c);
@@ -4161,6 +4206,135 @@ function collectAffiliate(a){
   a.currency = $("#a-currency").value.trim() || "USD"; a.priceChecked = $("#a-pchecked").value;
 }
 
+
+/* ---------------- Digital products & subscriptions (commerce) ----------------
+   data.commerce {enabled, gumroadStoreUrl, payhipStoreUrl, patreonUrl,
+   products[]} — SEPARATE from data.products (affiliate research picks).
+   Ko-fi stays settings.kofiUrl. The generator renders the shop section
+   on /digital/ + [[digital:slug]] buy cards only when enabled with a
+   valid product; URL validation here mirrors the generator's. */
+let editingCommerceId = null;
+const COM_PLATFORMS = ["gumroad", "payhip", "patreon", "kofi", "custom"];
+const COM_HOSTS = { gumroad: "gumroad.com", payhip: "payhip.com", patreon: "patreon.com", kofi: "ko-fi.com" };
+function ensureCommerce(){
+  if (!DATA.commerce || typeof DATA.commerce !== "object" || Array.isArray(DATA.commerce))
+    DATA.commerce = { enabled: false, gumroadStoreUrl: "", payhipStoreUrl: "", patreonUrl: "", products: [] };
+  const C = DATA.commerce;
+  if (!Array.isArray(C.products)) C.products = [];
+  ["gumroadStoreUrl", "payhipStoreUrl", "patreonUrl"].forEach(k => { if (typeof C[k] !== "string") C[k] = ""; });
+  C.enabled = !!C.enabled;
+  return C;
+}
+function commerceUrlOk(platform, url){
+  let u; try { u = new URL(String(url || "").trim()); } catch (e) { return false; }
+  if (u.protocol !== "https:" || !u.hostname || u.username || u.password) return false;
+  const root = COM_HOSTS[platform];
+  if (root) return u.hostname === root || u.hostname.endsWith("." + root);
+  return platform === "custom";
+}
+function commerceToken(prod){ return "[[digital:" + (prod.slug || prod.id || "") + "]]"; }
+async function copyCommerceToken(prod){
+  const tok = commerceToken(prod);
+  try { await navigator.clipboard.writeText(tok); toast(t("p2_copied") + ": " + tok, "ok"); }
+  catch (e) { toast(tok, "ok"); }
+}
+function collectCommerceSettings(){
+  const C = ensureCommerce();
+  const on = $("#com-enabled"); if (!on) return;
+  C.enabled = on.checked;
+  C.gumroadStoreUrl = $("#com-gumroad").value.trim();
+  C.payhipStoreUrl = $("#com-payhip").value.trim();
+  C.patreonUrl = $("#com-patreon").value.trim();
+}
+function renderCommerce(c){
+  const C = ensureCommerce();
+  c.innerHTML =
+    "<div class='note'>" + esc(t("com_intro")) + "</div>" +
+    "<div class='card'><label class='checkline'><span class='switch'><input type='checkbox' id='com-enabled' " + (C.enabled ? "checked" : "") + "><span class='tr'></span></span>" + esc(t("com_master")) + "</label>" +
+    "<div class='hint'>" + esc(t("com_master_hint")) + "</div>" +
+    "<div class='grid3' style='margin-top:12px'>" +
+    "<div class='field'><label class='fl'>" + esc(t("com_gumroad_store")) + "</label><input class='inp' id='com-gumroad' dir='ltr' value='" + esc(C.gumroadStoreUrl) + "' placeholder='https://…gumroad.com'></div>" +
+    "<div class='field'><label class='fl'>" + esc(t("com_payhip_store")) + "</label><input class='inp' id='com-payhip' dir='ltr' value='" + esc(C.payhipStoreUrl) + "' placeholder='https://payhip.com/…'></div>" +
+    "<div class='field'><label class='fl'>" + esc(t("com_patreon")) + "</label><input class='inp' id='com-patreon' dir='ltr' value='" + esc(C.patreonUrl) + "' placeholder='https://www.patreon.com/…'></div></div>" +
+    "<div class='hint'>" + esc(t("com_store_hint")) + "</div></div>" +
+    "<div class='toolbar'><span class='grow'></span><button class='btn primary' id='btnNew'>" + esc(t("com_new")) + "</button></div>" +
+    (C.products.length ? C.products.map(prod => {
+      const ok = commerceUrlOk(prod.platform, prod.url);
+      const acts = "<button class='btn sm' data-copy='" + esc(prod.id) + "'>" + esc(t("com_copy_token")) + "</button>" + editDelBtns(prod.id);
+      return artRow(plateText(prod.name || prod.slug), prod.name || prod.slug || "—",
+        "<span class='chip cat'>" + esc(prod.platform || "") + "</span>" +
+        "<span class='chip " + (prod.enabled ? "pub" : "dft") + "'>" + esc(t(prod.enabled ? "com_on" : "com_off")) + "</span>" +
+        (prod.featured ? "<span class='chip'>" + esc(t("com_feat_chip")) + "</span>" : "") +
+        (prod.price ? "<span>" + esc(prod.price) + "</span>" : "") +
+        (ok ? "" : "<span class='chip due'>" + esc(t("com_bad_url")) + "</span>") +
+        "<span class='mono' dir='ltr'>" + esc(commerceToken(prod)) + "</span>",
+        acts, "");
+    }).join("") : "<div class='empty'>" + esc(t("com_empty")) + "</div>");
+  collectForm = collectCommerceSettings;
+  $("#btnNew").addEventListener("click", () => {
+    collectCommerceSettings();
+    const prod = { id: "dig-" + Date.now().toString(36), slug: "", name: "", platform: "gumroad",
+                   image: "", price: "", url: "", description: "", buttonLabel: "", enabled: true, featured: false };
+    C.products.push(prod); editingCommerceId = prod.id; setDirty(true); section = "ed_commerce"; render();
+  });
+  $$("[data-copy]", c).forEach(b => b.addEventListener("click", () => {
+    const prod = C.products.find(x => x.id === b.dataset.copy); if (prod) copyCommerceToken(prod);
+  }));
+  $$("[data-edit]", c).forEach(b => b.addEventListener("click", () => {
+    collectCommerceSettings(); editingCommerceId = b.dataset.edit; section = "ed_commerce"; render();
+  }));
+  $$("[data-del]", c).forEach(b => b.addEventListener("click", async () => {
+    collectCommerceSettings();
+    const prod = C.products.find(x => x.id === b.dataset.del); if (!prod) return;
+    if (!await confirmDlg(t("com_del_t"), t("com_del_b"), t("delete"), "danger")) return;
+    C.products = C.products.filter(x => x !== prod);
+    logAction("Deleted: digital product: " + (prod.name || prod.slug));
+    setDirty(true); render();
+    toast(t("deleted_ok") + ": " + (prod.name || prod.slug) + t("remind"), "ok");
+  }));
+}
+function renderCommerceEditor(c){
+  const C = ensureCommerce();
+  const prod = C.products.find(x => x.id === editingCommerceId);
+  if (!prod){ editingCommerceId = null; section = "commerce"; render(); return; }
+  c.innerHTML =
+    "<div class='toolbar'><button class='btn sm' id='backBtn'>← " + esc(t("sec_commerce")) + "</button></div>" +
+    "<div class='ed-panel'><h3>" + esc(t("sec_ed_commerce")) + "</h3>" +
+    "<div class='field'><label class='fl'>" + esc(t("f_name")) + "</label><input class='inp' id='cp-name' value='" + esc(prod.name || "") + "'></div>" +
+    "<div class='field'><label class='fl'>" + esc(t("com_platform")) + "</label><select class='inp' id='cp-platform'>" +
+      COM_PLATFORMS.map(pl => "<option value='" + pl + "' " + (prod.platform === pl ? "selected" : "") + ">" + pl + "</option>").join("") + "</select></div>" +
+    "<div class='field'><label class='fl'>" + esc(t("f_image")) + "</label><input class='inp' id='cp-image' dir='ltr' value='" + esc(prod.image || "") + "'></div>" +
+    "<div class='field'><label class='fl'>" + esc(t("com_price_label")) + "</label><input class='inp' id='cp-price' value='" + esc(prod.price || "") + "'></div>" +
+    "<div class='field'><label class='fl'>" + esc(t("com_checkout")) + "</label><input class='inp' id='cp-url' dir='ltr' value='" + esc(prod.url || "") + "'><div class='hint'>" + esc(t("com_checkout_hint")) + "</div></div>" +
+    "<div class='field'><label class='fl'>" + esc(t("com_token")) + "</label>" +
+    "<div class='row' style='gap:8px;align-items:center'><span class='mono' dir='ltr' id='cp-token'>" + esc(commerceToken(prod)) + "</span>" +
+    "<button type='button' class='btn sm' id='cp-copy'>" + esc(t("com_copy_token")) + "</button></div>" +
+    "<div class='hint'>" + esc(t("com_token_hint")) + "</div></div>" +
+    "<details class='advbox'><summary>" + esc(t("com_optional")) + "</summary>" +
+    "<div class='field'><label class='fl'>" + esc(t("com_desc")) + "</label><textarea class='inp' id='cp-desc'>" + esc(prod.description || "") + "</textarea></div>" +
+    "<div class='field'><label class='fl'>" + esc(t("com_button")) + "</label><input class='inp' id='cp-button' value='" + esc(prod.buttonLabel || "") + "'></div>" +
+    "<label class='checkline'><span class='switch'><input type='checkbox' id='cp-enabled' " + (prod.enabled ? "checked" : "") + "><span class='tr'></span></span>" + esc(t("com_enabled")) + "</label>" +
+    "<label class='checkline'><span class='switch'><input type='checkbox' id='cp-featured' " + (prod.featured ? "checked" : "") + "><span class='tr'></span></span>" + esc(t("com_featured")) + "</label>" +
+    "</details></div>";
+  $("#backBtn").addEventListener("click", () => { collectCommerceProduct(prod); editingCommerceId = null; go("commerce"); });
+  $("#cp-copy").addEventListener("click", () => { collectCommerceProduct(prod); copyCommerceToken(prod); });
+  collectForm = () => collectCommerceProduct(prod);
+}
+function collectCommerceProduct(prod){
+  if (!$("#cp-name")) return;
+  prod.name = $("#cp-name").value.trim();
+  prod.platform = $("#cp-platform").value;
+  prod.image = $("#cp-image").value.trim();
+  prod.price = $("#cp-price").value.trim();
+  prod.url = $("#cp-url").value.trim();
+  prod.description = $("#cp-desc").value.trim();
+  prod.buttonLabel = $("#cp-button").value.trim();
+  prod.enabled = $("#cp-enabled").checked;
+  prod.featured = $("#cp-featured").checked;
+  if (!prod.slug) prod.slug = slugify(prod.name || prod.id);
+  const tok = $("#cp-token"); if (tok) tok.textContent = commerceToken(prod);
+}
+
 /* ---------------- Supporters ---------------- */
 let editingSupporterId = null;
 function renderSupporters(c){
@@ -4803,7 +4977,7 @@ function svExtract(v){
   return (m ? m[1] : String(v || "")).trim();
 }
 function sitemapUrls(){
-  const urls = ["/", "/categories/", "/deals/", "/brands/", "/supporters/"];
+  const urls = ["/", "/categories/", "/articles/", "/books/", "/perfumes/", "/cars/", "/digital/", "/deals/", "/brands/", "/supporters/"];
   Object.keys(DATA.pages || {}).forEach(slug => urls.push("/" + slug + "/"));
   (DATA.categories || []).forEach(x => urls.push("/categories/" + x.slug + "/"));
   (DATA.brands || []).forEach(x => urls.push("/brands/" + x.slug + "/"));
@@ -4832,6 +5006,10 @@ function renderSEO(c){
     "<div class='grid2'><div class='field'><label class='fl'>" + esc(t("seo_google")) + "</label><input class='inp' id='seo-svg' dir='ltr' value='" + esc(S.searchVerification.google || "") + "'></div>" +
     "<div class='field'><label class='fl'>" + esc(t("seo_bing")) + "</label><input class='inp' id='seo-svb' dir='ltr' value='" + esc(S.searchVerification.bing || "") + "'></div></div>" +
     "<div class='hint'>" + esc(t("seo_sv_hint")) + "</div>" +
+    "<div class='row' style='flex-wrap:wrap;gap:8px;margin:10px 0'>" +
+    "<a class='btn sm' href='https://search.google.com/search-console' target='_blank' rel='noopener'>" + esc(t("seo_open_gsc")) + "</a>" +
+    "<a class='btn sm' href='https://www.bing.com/webmasters' target='_blank' rel='noopener'>" + esc(t("seo_open_bing")) + "</a></div>" +
+    "<div class='hint'>" + esc(t("seo_verify_links_hint")) + "</div>" +
     "<div class='kvline'><b>Sitemap</b><span dir='ltr'>" + esc(base + "/sitemap.xml") + "</span></div></div>" +
     "<div class='grid2'><div class='card'><h3>🤖 " + esc(t("seo_robots_t")) + "</h3><div class='hint' style='margin-bottom:8px'>" + esc(t("seo_generated")) + "</div><pre class='mono' dir='ltr' style='white-space:pre-wrap;font-size:13px;background:var(--paper2);border:1px solid var(--line);border-radius:10px;padding:12px'>" + esc(robotsTxt) + "</pre></div>" +
     "<div class='card'><h3>🗺️ " + esc(t("seo_sitemap_t")) + "</h3><div class='kvline'><b>" + urls.length + "</b><span>" + esc(t("seo_urls_n")) + "</span></div><div style='max-height:300px;overflow-y:auto;margin-top:8px'>" +
@@ -4938,7 +5116,7 @@ function renderSettings(c){
         "<div class='grid2'><div class='field'><label class='fl'>" + esc(t("f_site_name")) + "</label><input class='inp' id='set-name' value='" + esc(S.siteName || "") + "'></div>" +
         "<div class='field'><label class='fl'>" + esc(t("f_tagline")) + "</label><input class='inp' id='set-tagline' value='" + esc(S.tagline || "") + "'></div></div>" +
         "<div class='grid2'><div class='field'><label class='fl'>" + esc(t("st_suffix")) + "</label><input class='inp' id='set-suffix' value='" + esc(S.titleSuffix || "") + "'></div>" +
-        "<div class='field'><label class='fl'>" + esc(t("f_base_url")) + "</label><input class='inp' id='set-base' dir='ltr' value='" + esc(S.baseUrl || "") + "'></div></div>" +
+        "<div class='field'><label class='fl'>" + esc(t("f_base_url")) + "</label><input class='inp' id='set-base' dir='ltr' value='" + esc(S.baseUrl || "") + "'><div class='hint'>" + esc(t("base_url_hint")) + "</div></div></div>" +
         "<div class='field'><label class='fl'>" + esc(t("f_contact_email")) + "</label><input class='inp' id='set-email' value='" + esc(S.contactEmail || "") + "'></div>" +
         "<div class='field'><label class='fl'>" + esc(t("f_site_desc")) + "</label><textarea class='inp' id='set-desc'>" + esc(S.description || "") + "</textarea></div>" +
         "<div class='field'><label class='fl'>" + esc(t("st_footer_text")) + "</label><textarea class='inp' id='set-footer'>" + esc(S.footerText || "") + "</textarea></div>" +
@@ -4954,6 +5132,9 @@ function renderSettings(c){
         "<div class='grid2'><div class='field'><label class='fl'>" + esc(t("seo_google")) + "</label><input class='inp' id='set-svg' dir='ltr' value='" + esc(S.searchVerification.google || "") + "'></div>" +
         "<div class='field'><label class='fl'>" + esc(t("seo_bing")) + "</label><input class='inp' id='set-svb' dir='ltr' value='" + esc(S.searchVerification.bing || "") + "'></div></div>" +
         "<div class='hint'>" + esc(t("st_verify_note")) + "</div>" +
+        "<div class='row' style='flex-wrap:wrap;gap:8px;margin:10px 0'>" +
+        "<a class='btn sm' href='https://search.google.com/search-console' target='_blank' rel='noopener'>" + esc(t("seo_open_gsc")) + "</a>" +
+        "<a class='btn sm' href='https://www.bing.com/webmasters' target='_blank' rel='noopener'>" + esc(t("seo_open_bing")) + "</a></div>" +
         "<div class='kvline'><b>Sitemap</b><span id='setSvHelp' dir='ltr' style='text-align:start'></span></div>")) +
     grp("setHome", "setg_home", "setg_home_sub",
       card(t("setg_home"),
@@ -5174,6 +5355,7 @@ function normalizeData(){
   DATA.settings.vpnProtection = DATA.settings.vpnProtection || { enabled: false, mode: "clicks" };
   ["categories", "brands", "products", "articles", "deals", "affiliates", "supporters", "comments", "messages", "subscribers", "tasks", "authors"].forEach(k => { if (!Array.isArray(DATA[k])) DATA[k] = []; });
   DATA.pages = DATA.pages || {};
+  if (typeof ensureCommerce === "function") ensureCommerce();
   if (!DATA.trends || typeof DATA.trends !== "object" || Array.isArray(DATA.trends)) DATA.trends = {};
   TRENDS_MAP.forEach(m => {
     const e = DATA.trends[m.slug];

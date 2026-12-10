@@ -53,7 +53,8 @@ Clean editorial layout in the Wirecutter manner: white `#FFFFFF`, ink `#16181D`,
 ## Identity
 
 - Name: **NormanPicks** — Tagline: **We research. You save.**
-- Planned address: `normanpicks.com` (custom domain is a later decision).
+- Current canonical address: `https://normanpicks.pages.dev` (`settings.baseUrl` — canonical/sitemap/robots/feed all derive from it, so Search Console verifies the real live site). Planned custom domain: `normanpicks.com` (not bought yet); after buying/connecting it, change `baseUrl` in the dashboard Settings, re-verify in Google Search Console and Bing Webmaster Tools, and resubmit the sitemap.
+- Digital products & subscriptions: top-level `commerce` in `data.json` (separate from the affiliate `products`), managed in the dashboard's "Digital products & subscriptions" section. Ships disabled and empty — no shop section, cards or platform scripts render until enabled with a valid product. When live, the shop is a section on the existing `/digital/` hub, and `[[digital:slug]]` tokens embed buy cards in articles.
 - Settings live in `data.json` (`settings`): no postal address, no analytics ID, `amazonTag` and `kofiUrl` start empty and are set by the owner. `vpnProtection` is recorded as data (`enabled: true, mode: "clicks"`) — the click-protection layer itself is a later phase, not part of Phase 1.
 
 ## Phase plan

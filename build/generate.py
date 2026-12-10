@@ -436,6 +436,187 @@ def plate(kind, label, sub="", icon_name=None, ratio="ratio-16x10", cls="", icon
     return f'<div class="plate {ratio}{extra}" aria-hidden="true">{inner}{chip}</div>'
 
 
+
+# ---------------------------------------------------------------- commerce
+# Digital products & subscriptions (Gumroad / Payhip / Patreon / Ko-fi /
+# custom checkout links). data.commerce is SEPARATE from data.products
+# (the affiliate research picks). Everything is off/empty by default:
+# no shop section, no cards and no platform scripts render until the
+# owner enables commerce AND adds an enabled product with a valid
+# https checkout URL on the platform's own host.
+COMMERCE = DATA.get("commerce") if isinstance(DATA.get("commerce"), dict) else {}
+COMMERCE_HOSTS = {
+    "gumroad": "gumroad.com",
+    "payhip": "payhip.com",
+    "patreon": "patreon.com",
+    "kofi": "ko-fi.com",
+}
+COMMERCE_LABELS = {"gumroad": "Gumroad", "payhip": "Payhip",
+                   "patreon": "Patreon", "kofi": "Ko-fi", "custom": "Checkout"}
+COMMERCE_BUTTONS = {"gumroad": "Buy on Gumroad", "payhip": "Buy on Payhip",
+                    "patreon": "Join on Patreon", "kofi": "Support on Ko-fi",
+                    "custom": "Buy now"}
+COMMERCE_DISCLOSURE = ("Checkout, payment, delivery and refunds are handled by "
+                       "the platform named on the button. The price shown at "
+                       "checkout is the authoritative price.")
+
+
+def commerce_url_ok(platform, url):
+    """https only; named platforms must be on their own host (or a
+    subdomain of it, e.g. <creator>.gumroad.com); custom = any https."""
+    v = str(url or "").strip()
+    if not v:
+        return False
+    try:
+        u = urllib.parse.urlparse(v)
+        host = (u.hostname or "").lower()
+        _port = u.port  # raises on a malformed port
+    except Exception:
+        return False
+    if u.scheme != "https" or not host or u.username or u.password:
+        return False
+    root = COMMERCE_HOSTS.get(platform)
+    if root:
+        return host == root or host.endswith("." + root)
+    return platform == "custom"
+
+
+def _commerce_slug(prod):
+    return str(prod.get("slug") or prod.get("id") or "").strip()
+
+
+def commerce_products():
+    """Renderable digital products: commerce enabled + product enabled
+    + name + valid platform checkout URL. Featured first, stable."""
+    if not COMMERCE.get("enabled"):
+        return []
+    out = []
+    for prod in COMMERCE.get("products") or []:
+        if not isinstance(prod, dict) or not prod.get("enabled"):
+            continue
+        platform = str(prod.get("platform") or "").strip().lower()
+        if platform not in COMMERCE_LABELS:
+            continue
+        if not str(prod.get("name") or "").strip() or not _commerce_slug(prod):
+            continue
+        if not commerce_url_ok(platform, prod.get("url")):
+            continue
+        out.append(prod)
+    return sorted(out, key=lambda x: 0 if x.get("featured") else 1)
+
+
+def commerce_product_by_slug(slug):
+    for prod in commerce_products():
+        if slug in (_commerce_slug(prod), str(prod.get("id") or "")):
+            return prod
+    return None
+
+
+def _commerce_image(prod):
+    img = str(prod.get("image") or "").strip()
+    if img.startswith("https://") or (img.startswith("/") and not img.startswith("//")):
+        return img
+    return ""
+
+
+def commerce_card(prod):
+    """One buy card in the site design. Gumroad/Payhip links carry the
+    classes their overlay scripts hook onto; page() adds each platform
+    script once, only on pages that actually render such a card."""
+    platform = str(prod.get("platform") or "").strip().lower()
+    url = str(prod.get("url") or "").strip()
+    label = str(prod.get("buttonLabel") or "").strip() or COMMERCE_BUTTONS[platform]
+    img = _commerce_image(prod)
+    if img:
+        media = (f'<div class="commerce-media"><img src="{esc(img)}" '
+                 f'alt="{esc(prod["name"])}" loading="lazy"></div>')
+    else:
+        media = (f'<div class="commerce-media">'
+                 f'{plate("icon", "", COMMERCE_LABELS[platform], icon_name="download", ratio="")}</div>')
+    desc = str(prod.get("description") or "").strip()
+    desc_html = f'<p class="commerce-desc">{esc(desc)}</p>' if desc else ""
+    price = str(prod.get("price") or "").strip()
+    price_html = f'<span class="commerce-price">{esc(price)}</span>' if price else ""
+    featured = ('<span class="commerce-featured">Featured</span>'
+                if prod.get("featured") else "")
+    if platform == "gumroad":
+        btn = (f'<a class="btn accent commerce-buy gumroad-button" href="{esc(url)}" '
+               f'target="_blank" rel="noopener">{esc(label)}</a>')
+    elif platform == "payhip":
+        btn = (f'<a class="payhip-buy-button btn accent commerce-buy" data-theme="none" '
+               f'href="{esc(url)}" target="_blank" rel="noopener">{esc(label)}</a>')
+    else:
+        btn = (f'<a class="btn accent commerce-buy" href="{esc(url)}" '
+               f'target="_blank" rel="noopener">{esc(label)}</a>')
+    return (f'<article class="commerce-card" data-commerce-platform="{esc(platform)}">'
+            f'{media}<div class="commerce-body">'
+            f'<p class="commerce-platform">{esc(COMMERCE_LABELS[platform])}{featured}</p>'
+            f'<h3 class="commerce-name">{esc(prod["name"])}</h3>{desc_html}'
+            f'<div class="commerce-foot">{price_html}{btn}</div>'
+            f'<p class="commerce-note">{esc(COMMERCE_DISCLOSURE)}</p>'
+            f'</div></article>')
+
+
+def commerce_scripts_for(body):
+    """Each platform's embed script exactly once, and only when the
+    page body actually rendered a card for that platform."""
+    out = ""
+    if 'data-commerce-platform="gumroad"' in body:
+        out += '<script src="https://gumroad.com/js/gumroad.js"></script>\n'
+    if 'data-commerce-platform="payhip"' in body:
+        out += '<script src="https://payhip.com/payhip.js"></script>\n'
+    return out
+
+
+def valid_store_url(platform, url):
+    v = str(url or "").strip()
+    return v if commerce_url_ok(platform, v) else ""
+
+
+def kofi_url():
+    return valid_store_url("kofi", S.get("kofiUrl"))
+
+
+def patreon_url():
+    return valid_store_url("patreon", COMMERCE.get("patreonUrl"))
+
+
+def commerce_store_links_html():
+    links = []
+    for platform, key, label in (
+            ("gumroad", "gumroadStoreUrl", "Our Gumroad store"),
+            ("payhip", "payhipStoreUrl", "Our Payhip store"),
+            ("patreon", "patreonUrl", "Join us on Patreon")):
+        url = valid_store_url(platform, COMMERCE.get(key))
+        if url:
+            links.append(f'<a class="btn ghost" href="{esc(url)}" target="_blank" '
+                         f'rel="noopener">{label}</a>')
+    if kofi_url():
+        links.append(f'<a class="btn ghost" href="{esc(kofi_url())}" target="_blank" '
+                     f'rel="noopener">Support on Ko-fi</a>')
+    if not links:
+        return ""
+    return ('<div class="commerce-stores"><h3>Our stores &amp; subscriptions</h3>'
+            f'<div class="commerce-store-links">{"".join(links)}</div></div>')
+
+
+def commerce_section_html():
+    """The shop section for the existing /digital/ hub. Renders ONLY
+    when commerce is enabled with >=1 valid enabled product; otherwise
+    the hub is byte-for-byte the guides hub it already was."""
+    prods = commerce_products()
+    if not prods:
+        return ""
+    cards = "".join(commerce_card(x) for x in prods)
+    return f"""<section class="block" id="shop"><div class="wrap">
+<div class="section-head"><h2>Digital products &amp; subscriptions</h2></div>
+<p class="lede">Our own digital products and memberships, sold through the platforms below.</p>
+<div class="commerce-grid">{cards}</div>
+{commerce_store_links_html()}
+<p class="commerce-disclosure">{esc(COMMERCE_DISCLOSURE)}</p>
+</div></section>"""
+
+
 # ---------------------------------------------------------------- markdown
 def _affiliate_link_html(slug, text=None):
     """Safety net for legacy [[go:]] / [[product:]] tokens: the /go/
@@ -479,6 +660,17 @@ def _legacy_tokens(t):
 
 
 def inline(text):
+    # [[digital:slug]] -> buy card, or nothing when commerce/product is
+    # off or invalid (never raw token text). Cards are placeholder-
+    # protected so markdown formatting cannot mangle their HTML.
+    _cards = []
+
+    def _digital_repl(m):
+        prod = commerce_product_by_slug(m.group(1))
+        _cards.append(commerce_card(prod) if prod else "")
+        return "\x00%d\x00" % (len(_cards) - 1)
+
+    text = re.sub(r"\[\[digital:([\w-]+)\]\]", _digital_repl, str(text))
     t = _legacy_tokens(esc(text))
     t = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", t)
     t = re.sub(r"(?<!\w)\*(.+?)\*(?!\w)", r"<em>\1</em>", t)
@@ -486,6 +678,8 @@ def inline(text):
     t = re.sub(r"!\[([^\]]*)\]\((https?://[^)]+|/[^)]+)\)",
                r'<img src="\2" alt="\1" loading="lazy">', t)
     t = re.sub(r"\[([^\]]+)\]\((https?://[^)]+)\)", r'<a href="\2" rel="noopener">\1</a>', t)
+    for _i, _card in enumerate(_cards):
+        t = t.replace("\x00%d\x00" % _i, _card)
     return t
 
 
@@ -524,6 +718,12 @@ def md(text, toc_map=None, product_renderer=None):
             continue
         if b == "---":
             out.append("<hr>")
+            continue
+        dm = re.fullmatch(r'\[\[digital:([\w-]+)\]\]', b)
+        if dm:
+            prod = commerce_product_by_slug(dm.group(1))
+            if prod:
+                out.append(commerce_card(prod))
             continue
         m = re.fullmatch(r'<product-card\b([^>]*)></product-card>', b)
         if m and product_renderer:
@@ -888,6 +1088,9 @@ def page(title, desc, path, body, draft=False, noindex=False, head_extra="", og_
 </body>
 </html>
 """
+    _cs = commerce_scripts_for(body)
+    if _cs:
+        footer = footer.replace("</body>", _cs + "</body>")
     return head + header + (DRAFT_BANNER if draft else "") + body + footer
 
 
@@ -1416,7 +1619,7 @@ def build_home(published, shown_articles, published_editorial=None):
 <div><h2 style="margin-bottom:.3em">Support the research</h2>
 <p style="color:var(--muted);max-width:560px;margin:0">Reader support buys products for hands-on testing, so guides can go beyond the published record. Support is optional, and it never influences a recommendation.</p>
 <p style="margin-top:12px"><a class="read-link" href="/supporters/">About supporting {esc(S['siteName'])} &rarr;</a></p>
-{(f'<p style="margin-top:10px"><a class="btn accent" href="{esc(S["kofiUrl"])}" rel="noopener" target="_blank">Support on Ko-fi</a></p>') if S.get("kofiUrl") else ""}</div>
+{(f'<p style="margin-top:10px"><a class="btn accent" href="{esc(kofi_url())}" rel="noopener" target="_blank">Support on Ko-fi</a></p>') if kofi_url() else ""}</div>
 </div></section>
 """
     ws_ld = json.dumps({"@context": "https://schema.org", "@type": "WebSite",
@@ -1689,6 +1892,9 @@ def build_hub(cfg, shown_articles, shown_editorial=None):
         shelf_lists.append((name, shelf))
     chips = "".join(f'<a href="#shelf-{slugify(name)}">{esc(name)}</a>'
                     for name, shelf in shelf_lists if shelf)
+    shop = commerce_section_html() if cfg["key"] == "digital" else ""
+    if shop:
+        chips += '<a href="#shop">Shop</a>' 
     note = f'\n<p class="lede">{esc(cfg["intro_note"])}</p>' if cfg["intro_note"] else ""
     hero = f"""<div class="hub-hero"><div class="wrap">
 <p class="crumbs"><a href="/">Home</a><span class="sep">/</span><a href="/categories/{cfg['cat']}/">{esc(cat_name_disp)}</a><span class="sep">/</span>The Hub</p>
@@ -1698,6 +1904,8 @@ def build_hub(cfg, shown_articles, shown_editorial=None):
 <div class="hub-chips">{chips}<a href="/categories/{cfg['cat']}/">Full category &rarr;</a></div>
 </div></div>"""
     parts = [hero]
+    if shop:
+        parts.append(shop)
     if feat:
         parts.append(hub_featured_html(feat))
     if items:
@@ -2011,8 +2219,8 @@ def guide_support_block():
     a popup, banner or floating element). The Ko-fi button renders only
     when a Ko-fi URL is set in settings; otherwise the block links to
     the supporters page instead of showing a dead button."""
-    if S.get("kofiUrl"):
-        cta = (f'<p><a class="btn accent" href="{esc(S["kofiUrl"])}" rel="noopener" '
+    if kofi_url():
+        cta = (f'<p><a class="btn accent" href="{esc(kofi_url())}" rel="noopener" '
                f'target="_blank">Support on Ko-fi</a></p>')
     else:
         cta = (f'<p><a class="read-link" href="/supporters/">About supporting '
@@ -2281,7 +2489,9 @@ def build_article(a):
                     if h == "Frequently Asked Questions"), "")
     if faq_sec:
         qa = [{"@type": "Question", "name": q,
-               "acceptedAnswer": {"@type": "Answer", "text": " ".join(paras)}}
+               "acceptedAnswer": {"@type": "Answer",
+                                  "text": re.sub(r"\[\[digital:[\w-]+\]\]", "",
+                                                 " ".join(paras)).strip()}}
               for q, paras in parse_faq(faq_sec)]
         if qa:
             faq_ld = json.dumps({"@context": "https://schema.org", "@type": "FAQPage",
@@ -2706,9 +2916,13 @@ def newsletter_form_html(uid, with_script=False):
 def build_supporters():
     p = DATA["pages"]["supporters"]
     content_html = md(p["body"], product_renderer=product_mini_card)
-    kofi = ""
-    if S.get("kofiUrl"):
-        kofi = f'<p><a class="btn accent" href="{esc(S["kofiUrl"])}" rel="noopener" target="_blank">Support on Ko-fi</a></p>'
+    support_btns = ""
+    if patreon_url():
+        support_btns += (f'<p><a class="btn accent" href="{esc(patreon_url())}" '
+                         f'rel="noopener" target="_blank">Join on Patreon</a></p>')
+    if kofi_url():
+        support_btns += (f'<p><a class="btn accent" href="{esc(kofi_url())}" '
+                         f'rel="noopener" target="_blank">Support on Ko-fi</a></p>')
     if DATA["supporters"]:
         def wall_item(x):
             bits = [f"<b>{esc(x['name'])}</b>"]
@@ -2730,7 +2944,7 @@ def build_supporters():
 <div class="page-body article-body">
 {content_html}
 <p class="support-line">Support never influences our recommendations. Ever.</p>
-{kofi}
+{support_btns}
 <div class="nl-box"><h3>Get new guides by email</h3>
 {newsletter_form_html("supporters")}</div>
 {wall}

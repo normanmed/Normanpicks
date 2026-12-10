@@ -2,7 +2,7 @@
   "settings": {
     "siteName": "NormanPicks",
     "tagline": "We research. You save.",
-    "baseUrl": "https://normanpicks.com",
+    "baseUrl": "https://normanpicks.pages.dev",
     "description": "NormanPicks is a research-based buying guide. We compare products on official specifications, manufacturer data and verified owner feedback, and we tell you exactly how we reached every pick.",
     "titleSuffix": "",
     "footerText": "",
@@ -53,6 +53,13 @@
       "bing": ""
     },
     "disclosureLine": "We research everything we recommend. When you buy through links on our site, we may earn a commission."
+  },
+  "commerce": {
+    "enabled": false,
+    "gumroadStoreUrl": "",
+    "payhipStoreUrl": "",
+    "patreonUrl": "",
+    "products": []
   },
   "categories": [
     {
@@ -1138,7 +1145,7 @@
         },
         {
           "category": "Breathability",
-          "score": 10,
+          "score": 10.0,
           "maxScore": 10,
           "basis": "Open-mesh suspension design and consistent owner reports of zero heat buildup."
         }
@@ -1474,7 +1481,7 @@
           "basis": "Owner feedback consistently notes slow drying as the trade-off of the dense weave.",
           "category": "Drying Speed",
           "maxScore": 10,
-          "score": 8
+          "score": 8.0
         }
       ],
       "researchStatus": "published",
@@ -1530,7 +1537,7 @@
           "basis": "Published Supima fibre specifications and verified owner feedback on feel.",
           "category": "Plushness",
           "maxScore": 10,
-          "score": 9
+          "score": 9.0
         },
         {
           "basis": "Manufacturer-published wash testing and aggregated owner feedback over long ownership.",
@@ -1678,7 +1685,7 @@
           "basis": "Published format range (liquid, discs, powder) and retail availability data.",
           "category": "Availability & Formats",
           "maxScore": 10,
-          "score": 9
+          "score": 9.0
         }
       ],
       "researchStatus": "published",
@@ -1882,7 +1889,7 @@
           "basis": "Manufacturer battery rating corroborated by aggregated verified owner feedback.",
           "category": "Battery Life",
           "maxScore": 10,
-          "score": 9
+          "score": 9.0
         }
       ],
       "researchStatus": "published",
@@ -1950,7 +1957,7 @@
           "basis": "Published materials and warranty terms, and owner reports on stability.",
           "category": "Build Quality",
           "maxScore": 10,
-          "score": 9
+          "score": 9.0
         }
       ],
       "researchStatus": "published",
@@ -2284,7 +2291,7 @@
           "basis": "5-year warranty terms, die-cast base construction and aggregated verified owner feedback.",
           "category": "Durability",
           "maxScore": 10,
-          "score": 9
+          "score": 9.0
         },
         {
           "basis": "Published preset programs and self-clean cycle, and owner feedback on daily usability.",
@@ -2908,7 +2915,7 @@
           "basis": "Manufacturer ratings (6 hours ANC on, 30 with case) and owner reports that generally match them.",
           "category": "Battery Life",
           "maxScore": 10,
-          "score": 9
+          "score": 9.0
         }
       ],
       "researchStatus": "published",
@@ -3258,7 +3265,7 @@
           "basis": "Manufacturer-published weight (7.5 lbs) compared across the category.",
           "category": "Weight",
           "maxScore": 10,
-          "score": 9
+          "score": 9.0
         }
       ],
       "researchStatus": "published",
@@ -5705,7 +5712,7 @@
       "category": "Tech & Audio",
       "store": "Amazon",
       "originalPrice": 399.99,
-      "salePrice": 348,
+      "salePrice": 348.0,
       "discountPercentage": 13,
       "affiliateSlug": "",
       "isHistoricalLow": false,
@@ -5721,8 +5728,8 @@
       "brand": "Bose",
       "category": "Tech & Audio",
       "store": "Best Buy",
-      "originalPrice": 429,
-      "salePrice": 379,
+      "originalPrice": 429.0,
+      "salePrice": 379.0,
       "discountPercentage": 12,
       "affiliateSlug": "",
       "isHistoricalLow": false,
